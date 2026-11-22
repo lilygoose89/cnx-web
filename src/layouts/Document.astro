@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { title, description, bodyClass = '', themeColor = '#f5f0e8' } = Astro.props;
-const colorScheme = bodyClass.includes('pole-body') ? 'dark' : 'light';
+const colorScheme = bodyClass.includes('pole-dark') ? 'dark' : 'light';
 ---
 
 <!doctype html>

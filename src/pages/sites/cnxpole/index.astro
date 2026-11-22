@@ -1,112 +1,142 @@
 ---
 /**
  * DRAFT client site for CNX Pole.
- * Nothing on this page submits. noindex is set on the document.
- * Copy is taken from their Carrd site, Setmore booking page, and the
- * Google listing facts supplied for this draft. Missing facts are marked Placeholder.
+ * Nothing submits. noindex is on the document.
+ * Facts are from their Facebook page (22 Nov 2026), plus earlier Carrd/Setmore/Maps notes.
+ * Missing files and conflicting prices are marked Placeholder.
  */
-import '@fontsource/oswald/latin-400.css';
-import '@fontsource/oswald/latin-500.css';
-import '@fontsource/oswald/latin-ext-400.css';
-import '@fontsource/oswald/latin-ext-500.css';
-import '@fontsource/permanent-marker/latin-400.css';
+import '@fontsource/fredoka/latin-500.css';
+import '@fontsource/fredoka/latin-600.css';
+import '@fontsource/fredoka/latin-700.css';
+import '@fontsource/fredoka/latin-ext-500.css';
+import '@fontsource/fredoka/latin-ext-600.css';
 import '../../../styles/pole.css';
 import Document from '../../../layouts/Document.astro';
 
 const book = 'https://cnxpole.setmore.com/';
-const facebook = 'https://facebook.com/918255458352660';
-const maps = 'https://www.google.com/maps/search/?api=1&query=18.785079,98.999762';
+const facebook = 'https://www.facebook.com/cnxpole/';
+const messenger = 'https://m.me/918255458352660';
+const maps = 'https://maps.app.goo.gl/wCYdbWHLBXvv7nhW7';
 
-const regular = [
+const days = [
   {
-    name: 'Aerial Hoop Beginner',
-    time: '1 hr',
-    price: '฿450',
-    text: 'Our Beginner Aerial Hoop class is perfect for students who are completely new to aerial arts. We guide you step-by-step through the basics, helping you build strength, confidence, and safe body awareness. You will learn simple poses, smooth transitions, and foundational techniques that prepare you to progress comfortably to higher levels. Everyone is welcome—no experience needed.',
+    name: 'Sunday',
+    slots: [{ tone: 'tone-blue', name: 'Baby Low Flow', level: 'True Beginner', time: '11:00–12:00', who: 'Eugene' }],
   },
   {
-    name: 'Low Flow / Beginner-Intermediate',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'Low Flow pole dance focuses on grounded movement, basework, and fluid transitions around the base of the pole rather than aerial tricks or climbing. It is a contemporary and often sensual style that emphasizes body awareness, continuous movement, and level changes between the floor and standing.',
+    name: 'Monday',
+    slots: [
+      { tone: 'tone-pink', name: 'Pole Flow', level: 'Beginner–Inter', time: '17:30–19:00', who: 'Sam' },
+      { tone: 'tone-pink', name: 'Pole Beginner', level: 'Beginner', time: '19:00–20:00', who: 'Sam' },
+    ],
   },
   {
-    name: 'Pole Flow — Beginner / Intermediate',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'For students with a good grasp of the basics, or with previous training at another studio. The focus of this class is on expanding your range of moves, holds, poses, spins, and transitions. Classes may incorporate floor work, and will primarily use static pole. Beginner + students will focus on refining techniques, and getting off the ground with climbs, inverts, and combos. Classes will be more physically challenging, and will use both static and spinning pole.',
+    name: 'Tuesday',
+    slots: [
+      { tone: 'tone-blue', name: 'Low Flow', level: 'Beginner–Inter', time: '10:30–12:00', who: 'Eugene' },
+      { tone: 'tone-purple', name: 'Baby Exotic', level: 'Beginner', time: '19:00–20:00', who: 'Parn' },
+    ],
   },
   {
-    name: 'Pole Dance — Beginner / Intermediate',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'This class focuses on dancing and spinning on the pole while learning how to move your body gracefully and confidently. Students will explore flow, transitions, spins, and dance movements that help improve coordination, body awareness, flexibility, and self-expression. The class encourages students to build confidence, develop beautiful movement quality, and enjoy expressing themselves through dance in a fun and supportive environment.',
+    name: 'Wednesday',
+    slots: [
+      { tone: 'tone-navy', name: 'Pole Static', level: 'Beginner–Inter', time: '18:00–19:30', who: 'Baitong' },
+      { tone: 'tone-pink', name: 'Pole Flow', level: 'Beginner–Inter', time: '19:30–21:00', who: 'Baitong' },
+    ],
   },
   {
-    name: 'Pole Beginner',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'Our beginner class is designed for students who are completely new to pole, with 0 experience, or those who have been practicing for less than one year. In this class, we guide you gently through the fundamentals, helping you build confidence, develop skills, and progress naturally from basic to Beginner Plus level. Classes may incorporate floor work, and will primarily use static pole.',
+    name: 'Thursday',
+    slots: [
+      { tone: 'tone-pink', name: 'Pole Flow', level: 'Beginner–Inter', time: '18:00–19:30', who: 'Sam' },
+      { tone: 'tone-teal', name: 'Aerial Hoop', level: 'Beginner–Inter', time: '20:00–21:00', who: 'Sam' },
+    ],
   },
   {
-    name: 'Pole Static — Beginner / Intermediate',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'This class focuses on techniques and transitions performed on a stationary pole. Students will learn to control momentum, build strength, and explore both dynamic and flow-based movements. The class helps develop clean lines, precise execution, and strong foundations for more advanced tricks.',
+    name: 'Friday',
+    slots: [
+      { tone: 'tone-red', name: 'Exotic', level: 'Beginner–Inter', time: '17:00–18:30', who: 'Suki' },
+      { tone: 'tone-teal', name: 'Pole Dance', level: 'Beginner–Inter', time: '18:30–20:00', who: 'Parn' },
+    ],
   },
   {
-    name: 'Exotic — Beginner / Intermediate',
-    time: '1 hr 30 mins',
-    price: '฿500',
-    text: 'Join our Exotic Beginner–Intermediate class, danced on a static pole with new choreography and music every session. Heels are optional, so feel free to join us barefoot if you prefer.',
+    name: 'Saturday',
+    slots: [
+      { tone: 'tone-pink', name: 'Pole Beginner', level: 'Beginner', time: '14:30–16:00', who: 'Parn' },
+      { tone: 'tone-pink', name: 'Pole Flow', level: 'Beginner–Inter', time: '16:30–18:00', who: 'Parn' },
+      { tone: 'tone-red', name: 'Exotic', level: 'Beginner–Inter', time: '18:00–19:30', who: 'Carol' },
+    ],
   },
 ];
 
-const other = [
+const teachers = [
   {
-    name: 'Baby Exotic — Beginner',
-    time: '1 hr',
-    price: '฿360',
-    text: 'Explore a playful, beginner-friendly version of exotic pole dance with soft, cutesy moves and gentle transitions. This class is designed for those new to exotic dance, focusing on basic techniques in a fun, less intense moves. Perfect for beginners wanting to explore their expressive side.',
+    name: 'Eugene',
+    note: '',
+    classes: ['Baby Low Flow, True Beginner · Sunday 11:00–12:00', 'Low Flow, Beginner–Inter · Tuesday 10:30–12:00'],
   },
   {
-    name: 'Baby Low flow — 1 hour',
-    time: '1 hr',
-    price: '฿360',
-    text: '',
+    name: 'Sam',
+    note: '',
+    classes: [
+      'Pole Flow, Beginner–Inter · Monday 17:30–19:00',
+      'Pole Beginner · Monday 19:00–20:00',
+      'Pole Flow, Beginner–Inter · Thursday 18:00–19:30',
+      'Aerial Hoop, Beginner–Inter · Thursday 20:00–21:00',
+    ],
   },
-];
-
-const photos = [
-  { src: '/sites/cnxpole/g1.webp', alt: 'Gallery photo from CNX Pole' },
-  { src: '/sites/cnxpole/g2.webp', alt: 'Gallery photo from CNX Pole' },
-  { src: '/sites/cnxpole/g3.webp', alt: 'Gallery photo from CNX Pole' },
-  { src: '/sites/cnxpole/g4.webp', alt: 'Gallery photo from CNX Pole' },
-  { src: '/sites/cnxpole/g5.webp', alt: 'Gallery photo from CNX Pole' },
+  {
+    name: 'Parn',
+    note: '',
+    classes: [
+      'Baby Exotic, Beginner · Tuesday 19:00–20:00',
+      'Pole Dance, Beginner–Inter · Friday 18:30–20:00',
+      'Pole Beginner · Saturday 14:30–16:00',
+      'Pole Flow, Beginner–Inter · Saturday 16:30–18:00',
+    ],
+  },
+  {
+    name: 'Baitong',
+    note: '',
+    classes: ['Pole Static, Beginner–Inter · Wednesday 18:00–19:30', 'Pole Flow, Beginner–Inter · Wednesday 19:30–21:00'],
+  },
+  {
+    name: 'Suki',
+    note: 'Also listed as Suki Poth, Supple Suki. Teaches Exotic.',
+    classes: ['Exotic, Beginner–Inter · Friday 17:00–18:30'],
+  },
+  {
+    name: 'Carol',
+    note: '',
+    classes: ['Exotic, Beginner–Inter · Saturday 18:00–19:30'],
+  },
 ];
 ---
 
 <Document
-  title="CNX Pole — pole dance in Chiang Mai"
-  description="CNX Pole is a pole dance studio on the 2nd floor of the Night Bazaar building in Chiang Mai. Book classes at cnxpole.setmore.com."
+  title="CNX Pole — pole dance and fitness in Chiang Mai"
+  description="Pole dance and fitness in Chiang Mai. Classes at the Night Bazaar, 2nd floor. Book at cnxpole.setmore.com."
   bodyClass="pole-body"
-  themeColor="#07020d"
+  themeColor="#fff8fb"
 >
   <div class="pole-draft">
     <p>
-      <strong>CNX Web draft</strong> for cnxpole.[our-domain]. Nothing on this page submits. The domain is not chosen.
+      <strong>CNX Web draft.</strong> Nothing on this page submits.
       <a href="/">Back to CNX Web</a>
     </p>
   </div>
 
-  <header class="pole-header" id="top">
+  <header class="pole-header">
     <div class="pole-wrap pole-header-inner">
-      <a class="pole-brand" href="#top">CNX Pole</a>
+      <a class="pole-brand" href="#top">
+        <img src="/sites/cnxpole/logo-trim.png" alt="CNX Pole logo" width="200" height="200" />
+        CNX Pole
+      </a>
       <nav class="pole-nav-desktop" aria-label="CNX Pole">
-        <a href="#classes">Classes</a>
-        <a href="#start">Start</a>
+        <a href="#prices">Prices</a>
+        <a href="#week">Schedule</a>
+        <a href="#teachers">Instructors</a>
+        <a href="#studio">Studio</a>
         <a href="#visit">Visit</a>
-        <a href="#contact">Contact</a>
         <a class="pole-btn" href={book}>Book</a>
       </nav>
       <details class="pole-menu">
@@ -115,10 +145,11 @@ const photos = [
           <span class="when-open">Close</span>
         </summary>
         <div class="pole-menu-panel">
-          <a href="#classes">Classes</a>
-          <a href="#start">Start</a>
+          <a href="#prices">Prices</a>
+          <a href="#week">Schedule</a>
+          <a href="#teachers">Instructors</a>
+          <a href="#studio">Studio</a>
           <a href="#visit">Visit</a>
-          <a href="#contact">Contact</a>
           <a class="pole-btn" href={book}>Book</a>
         </div>
       </details>
@@ -126,283 +157,287 @@ const photos = [
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="pole-wrap pole-hero">
-      <div class="pole-hero-copy">
-        <p class="pole-kicker">Chiang Mai · since 2018</p>
-        <p class="pole-tag">Strong is the new sexy</p>
-        <h1>CNX Pole</h1>
-        <p class="pole-lead">
-          Learn pole dancing in a fun, friendly environment! Get fit while developing your abilities and confidence — at any level.
-        </p>
-        <p class="pole-lead">Our new studio is located in the Night Bazaar building, 2nd floor.</p>
-        <div class="logo-plate">
-          <img src="/sites/cnxpole/logo.webp" alt="CNX Pole logo" width="1080" height="1080" />
-        </div>
-        <div class="pole-actions">
-          <a class="pole-btn" href={book}>See classes and book</a>
-          <a class="pole-btn pole-btn--ghost" href={facebook}>Facebook</a>
-        </div>
-      </div>
-      <img
-        class="hero-photo"
-        src="/sites/cnxpole/hero.webp"
-        alt="CNX Pole dancers with the studio logo"
-        width="2560"
-        height="1168"
-      />
-    </section>
-
-    <section class="pole-section" aria-labelledby="about-heading">
-      <div class="pole-wrap">
-        <div class="pole-section-head">
-          <p class="pole-kicker">The studio</p>
-          <h2 id="about-heading">Chiang Mai’s first pole dance studio</h2>
-        </div>
-        <div class="about-copy">
-          <p>
-            CNX Pole is Chiang Mai’s first pole dance studio, proudly serving the community since 2018. We are dedicated to teaching with understanding, patience, and a gentle approach, helping students develop their skills, gain confidence, and build strength safely and progressively.
+    <section class="pole-hero" id="top">
+      <div class="pole-wrap pole-hero-grid">
+        <div class="pole-hero-copy">
+          <p class="pole-kicker">Chiang Mai · Thai and English</p>
+          <img class="hero-logo" src="/sites/cnxpole/logo-trim.png" alt="" width="400" height="400" />
+          <h1>Pole dance and fitness in Chiang Mai.</h1>
+          <p class="pole-lead">
+            Pole dance and fitness in Chiang Mai, Thailand. The studio is on the 2nd floor of the Chiang Mai Night Bazaar.
           </p>
-          <p>
-            Our studio offers group classes, private training, and self-practice sessions to suit every schedule and learning style. At CNX Pole, you’ll also have the opportunity to connect with pole dancers from around the world and become part of a warm, supportive community.
-          </p>
-          <p>
-            We welcome students of all levels from complete beginners to advanced practitioners to grow, move, and shine with us at CNX Pole.
-          </p>
+          <div class="pole-actions">
+            <a class="pole-btn" href={book}>Book on Setmore</a>
+            <a class="pole-btn pole-btn--line" href={facebook}>Facebook</a>
+          </div>
         </div>
+        <figure class="studio-hero">
+          <img src="/sites/cnxpole/studio-cover.png" alt="Three views of a dancer on a chrome pole in the bright CNX Pole studio" width="1200" height="750" />
+        </figure>
       </div>
     </section>
 
-    <section class="pole-section" id="classes" aria-labelledby="classes-heading">
+    <section class="pole-section" id="prices">
       <div class="pole-wrap">
-        <div class="pole-section-head">
+        <div class="section-intro">
           <p class="pole-kicker">Drop-in</p>
-          <h2 id="classes-heading">Classes and prices</h2>
-          <p class="pole-lead">
-            See available classes and register on the booking page. Please visit the Facebook page for news, announcements, and up-to-date class schedules.
-          </p>
-          <p class="placeholder-flag">Placeholder: a weekly timetable, with days and start times, is not in the source yet.</p>
+          <h2>Prices from the Facebook sheet</h2>
+          <p class="pole-lead">These three prices are the ones on the current Facebook drop-in graphic.</p>
         </div>
-        <h3 class="class-group">Regular classes</h3>
-        <div class="class-list">
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>True Beginner</h3>
+            <p class="baht">฿300</p>
+            <p>1 hour. Static pole and basic moves.</p>
+            <p>Welcome price <strong>฿250</strong> for a first-ever pole class.</p>
+          </article>
+          <article class="price-card">
+            <span class="badge">Most popular</span>
+            <h3>Beginner</h3>
+            <p class="baht">฿360</p>
+            <p>1 hour. Spin pole, easy and beautiful moves, and a step up in skill. For students with zero experience, and for students who have already been learning.</p>
+          </article>
+          <article class="price-card">
+            <span class="badge">Most popular</span>
+            <h3>Beginner and upper level</h3>
+            <p class="baht">฿500</p>
+            <p>1.5 hours. Spin pole, climbing, inverting, and spinning, for students who already train regularly.</p>
+          </article>
+        </div>
+        <p class="note-box" style="margin-top: 1rem;">
+          Placeholder for Lily: Setmore lists most classes at ฿500 (Aerial Hoop Beginner is ฿450 for 1 hour; Baby Exotic and Baby Low flow are ฿360). The Facebook sheet shows ฿300 and ฿360 for the 1-hour beginner classes. Please confirm which prices are current. Booking on this page still goes to Setmore.
+        </p>
+
+        <div class="section-intro" style="margin-top: 2rem;">
+          <p class="pole-kicker">90-minute lessons</p>
+          <h2>Packages</h2>
+        </div>
+        <div class="pack-grid">
+          <article class="pack-card">
+            <h3>5 classes · 1 month</h3>
+            <p class="baht">฿2,450</p>
+            <p>฿490 a class.</p>
+          </article>
+          <article class="pack-card">
+            <h3>10 classes · 2 months</h3>
+            <p class="baht">฿4,500</p>
+            <p>฿450 a class.</p>
+          </article>
+          <article class="pack-card">
+            <h3>15 classes · 3 months</h3>
+            <p class="baht">฿6,000</p>
+            <p>฿400 a class, plus 1 free Open Pole.</p>
+          </article>
+          <article class="pack-card">
+            <h3>20 classes · 4 months</h3>
+            <p class="baht">฿8,000</p>
+            <p>฿380 a class, plus 1 free class.</p>
+          </article>
+        </div>
+        <p class="pole-lead" style="margin-top: 0.9rem;">
+          Packages can be shared with friends. Validity is fixed. They are non-refundable: if a refund is needed, used classes are charged at the ฿500 drop-in rate. Packages are not for private sessions.
+        </p>
+      </div>
+    </section>
+
+    <section class="pole-section" id="week">
+      <div class="pole-wrap">
+        <div class="section-intro">
+          <p class="pole-kicker">November 2026</p>
+          <h2>This month’s classes</h2>
+          <p class="pole-lead">Times are 24-hour, from the November 2026 schedule post. Colour follows that grid: blue, pink, purple, teal, and red.</p>
+        </div>
+        <div class="week">
           {
-            regular.map((item) => (
-              <article class="class-row">
-                <h3>{item.name}</h3>
-                <div class="class-meta">
-                  <span class="class-time">{item.time}</span>
-                  <span class="class-price">{item.price}</span>
-                  <a class="pole-btn" href={book}>
-                    Book
-                  </a>
-                </div>
-                <p>{item.text}</p>
+            days.map((day) => (
+              <section class="day" aria-label={day.name}>
+                <h3>{day.name}</h3>
+                {day.slots.map((slot) => (
+                  <article class:list={['slot', slot.tone]}>
+                    <strong>{slot.name}</strong>
+                    <span>{slot.level}</span>
+                    <span>{slot.time}</span>
+                    <span>Instr. {slot.who}</span>
+                  </article>
+                ))}
+              </section>
+            ))
+          }
+        </div>
+        <p class="pole-lead" style="margin-top: 1rem;">
+          Open Pole self-practice: Monday 17:30–19:00 and Friday 17:00–18:30.
+        </p>
+        <p class="note-box">
+          Placeholder: Monday 17:30–19:00 is listed as both Pole Flow with Sam and Open Pole self-practice. Friday 17:00–18:30 is both Exotic with Suki and Open Pole. Please confirm how those overlap.
+        </p>
+      </div>
+    </section>
+
+    <section class="pole-section" id="teachers">
+      <div class="pole-wrap">
+        <div class="section-intro">
+          <p class="pole-kicker">The people you train with</p>
+          <h2>Instructors</h2>
+          <p class="pole-lead">Classes below are only the ones on the November 2026 grid. Photos and longer introductions are not in yet.</p>
+        </div>
+        <div class="teacher-grid">
+          {
+            teachers.map((teacher) => (
+              <article class="teacher">
+                <div class="teacher-photo">Photo placeholder</div>
+                <h3>{teacher.name}</h3>
+                {teacher.note ? <p>{teacher.note}</p> : null}
+                <ul>
+                  {teacher.classes.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
               </article>
             ))
           }
         </div>
-        <h3 class="class-group">Other</h3>
-        <div class="class-list">
-          {
-            other.map((item) => (
-              <article class="class-row">
-                <h3>{item.name}</h3>
-                <div class="class-meta">
-                  <span class="class-time">{item.time}</span>
-                  <span class="class-price">{item.price}</span>
-                  <a class="pole-btn" href={book}>
-                    Book
-                  </a>
-                </div>
-                {item.text ? <p>{item.text}</p> : <p class="placeholder-flag">Placeholder: this class has no description on the booking page.</p>}
-              </article>
-            ))
-          }
-        </div>
       </div>
     </section>
 
-    <section class="pole-section" id="start" aria-labelledby="start-heading">
+    <section class="pole-section" id="studio">
       <div class="pole-wrap">
-        <div class="pole-section-head">
-          <p class="pole-kicker">Beginners</p>
-          <h2 id="start-heading">How to start</h2>
-          <p class="pole-lead">
-            Learn pole dance with us. The studio lists three levels. What is taught in each level, beyond the name, is not written on the current pages.
-          </p>
+        <div class="section-intro">
+          <p class="pole-kicker">The room</p>
+          <h2>Studio and space</h2>
+          <p class="pole-lead">White walls, a light wood floor, chrome poles, and purple and teal light along the windows. More photos of the space can go in this grid.</p>
         </div>
-        <div class="level-grid">
-          <article class="level">
-            <span class="level-num">01</span>
-            <h3>Level 1 True Beginner</h3>
-            <p class="placeholder-flag">Placeholder: level description not in the source.</p>
-          </article>
-          <article class="level">
-            <span class="level-num">02</span>
-            <h3>Level 2 Beginner</h3>
-            <p class="placeholder-flag">Placeholder: level description not in the source.</p>
-          </article>
-          <article class="level">
-            <span class="level-num">03</span>
-            <h3>Level 3 Beginner Intermediate</h3>
-            <p class="placeholder-flag">Placeholder: level description not in the source.</p>
-          </article>
-        </div>
-        <div class="about-copy" style="margin-top: 1.5rem;">
-          <p>
-            Pole Beginner is 1 hr 30 mins, ฿500. It is for students who are completely new to pole, with 0 experience, or those who have been practicing for less than one year. The class uses primarily static pole, and may include floor work.
-          </p>
-          <p>Everyone is welcome at Aerial Hoop Beginner — no experience needed. That class is 1 hr, ฿450.</p>
-        </div>
-        <div class="pole-actions" style="margin-top: 1rem;">
-          <a class="pole-btn" href={book}>Book a beginner class</a>
-          <a class="pole-btn pole-btn--ghost" href={facebook}>Schedule on Facebook</a>
+        <div class="studio-grid">
+          <figure>
+            <img src="/sites/cnxpole/studio-cover.png" alt="A dancer training on a chrome pole in the bright CNX Pole studio" width="1200" height="800" />
+            <figcaption>Stand-in from the Facebook cover. Room for more facility photos.</figcaption>
+          </figure>
+          <figure>
+            <img src="/sites/cnxpole/studio-group.png" alt="Students together on the studio floor beside a pole, with coloured light along the windows" width="900" height="1100" />
+            <figcaption>Stand-in from a Facebook photo.</figcaption>
+          </figure>
+          <figure>
+            <div class="teacher-photo" style="aspect-ratio: 16/10;">Photo placeholder · another view of the space</div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="pole-section" id="private" aria-labelledby="private-heading">
+    <section class="pole-section" id="events">
       <div class="pole-wrap">
-        <div class="pole-section-head">
-          <p class="pole-kicker">Also available</p>
-          <h2 id="private-heading">Private classes and studio rental</h2>
+        <div class="section-intro">
+          <p class="pole-kicker">Coming up</p>
+          <h2>Workshop and a new course</h2>
         </div>
-        <div class="split-2">
-          <article class="offer">
-            <h3>Private training</h3>
-            <p>Private classes are available, along with private training to suit different schedules and learning styles.</p>
-            <p class="class-price">฿—</p>
-            <p class="placeholder-flag">Placeholder: price, length, and how to book a private class are not listed.</p>
-            <a class="pole-btn pole-btn--ghost" href="tel:+66640464595">Call the studio</a>
-          </article>
-          <article class="offer">
-            <h3>Studio rental</h3>
-            <p>Studio rental is available. The studio also offers self-practice sessions.</p>
-            <p class="class-price">฿—</p>
-            <p class="placeholder-flag">Placeholder: rental price and how a self-practice session is booked are not listed.</p>
-            <a class="pole-btn pole-btn--ghost" href="mailto:cnxpole@gmail.com">Email the studio</a>
-          </article>
-        </div>
+        <article class="event-card">
+          <h3>Pole workshop · Saturday 19 December 2026</h3>
+          <p>18:00–20:00.</p>
+          <p>Static Spin Trick, 18:00–19:00, ฿550. A basic invert is required.</p>
+          <p>SINful Christmas heels choreography, 19:00–20:00, ฿550. All levels.</p>
+          <a class="pole-btn" href={book}>Book</a>
+        </article>
+        <article class="event-card">
+          <h3>Baby Low Flow · new November course</h3>
+          <p>A one-month course in Low Flow foundations for true beginners. Bring socks and knee pads.</p>
+          <p>The Sunday class on the grid is Baby Low Flow, True Beginner, 11:00–12:00, with Eugene.</p>
+        </article>
       </div>
     </section>
 
-    <section class="pole-section" id="visit" aria-labelledby="visit-heading">
-      <div class="pole-wrap visit-grid">
-        <div>
+    <section class="pole-section" id="visit">
+      <div class="pole-wrap">
+        <div class="section-intro">
           <p class="pole-kicker">Night Bazaar</p>
-          <h2 id="visit-heading">Location and hours</h2>
-          <p class="pole-lead" style="margin-top: 0.75rem;">
-            2nd floor, Night Bazaar building, Chang Klan Road, Chang Khlan, Mueang Chiang Mai 50100.
-          </p>
-          <table class="pole-hours">
-            <caption class="visually-hidden">Opening hours in 24-hour time, from the Google listing</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Every day</th>
-                <td><time datetime="10:00">10:00</time>–<time datetime="20:00">20:00</time></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="pole-note">Hours as shown on the Google listing. 18.785079, 98.999762.</p>
-          <div class="pole-actions" style="margin-top: 1rem;">
-            <a class="pole-btn pole-btn--blue" href={maps}>Open in Google Maps</a>
+          <h2>Getting there</h2>
+          <p class="pole-lead">2nd floor, Chiang Mai Night Bazaar. A parking lot nearby is ฿30 for 3 hours. Free street parking is also possible.</p>
+          <div class="pole-actions">
+            <a class="pole-btn" href={maps}>Open in Google Maps</a>
           </div>
         </div>
         <div class="map-frame">
           <iframe
-            title="Map of CNX Pole on Chang Klan Road, Chiang Mai"
+            title="Map of CNX Pole at the Chiang Mai Night Bazaar"
             src="https://maps.google.com/maps?q=18.785079,98.999762&hl=en&z=16&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
+        <p class="note-box" style="margin-top: 0.75rem;">
+          The map pin uses 18.785079, 98.999762 from the earlier listing. The button uses the Facebook Maps link. Placeholder: confirm those are the same door.
+        </p>
       </div>
     </section>
 
-    <section class="pole-section" id="gallery" aria-labelledby="gallery-heading">
+    <section class="pole-section" id="reviews">
       <div class="pole-wrap">
-        <div class="pole-section-head">
-          <p class="pole-kicker">Studio</p>
-          <h2 id="gallery-heading">Photos</h2>
-          <p class="pole-lead">From the CNX Pole booking gallery and the Carrd share card.</p>
+        <div class="section-intro">
+          <p class="pole-kicker">Facebook · 100% recommend from 8 reviews</p>
+          <h2>What students wrote</h2>
+          <p class="pole-lead">These two quotes are public and about five years old. 1.4K people follow the page.</p>
         </div>
-        <figure class="gallery-wide">
-          <img src="/sites/cnxpole/card.jpg" alt="CNX Pole share card with the logo and studio photos" width="1200" height="630" />
-        </figure>
-        <div class="pole-gallery">
-          {
-            photos.map((photo) => (
-              <figure>
-                <img src={photo.src} alt={photo.alt} width="800" height="1067" />
-              </figure>
-            ))
-          }
-        </div>
+        <blockquote class="quote">
+          <p>I love the atmosphere, the instructor was very helpful. This is a great way to strengthen your body while having a good time doing it.</p>
+        </blockquote>
+        <blockquote class="quote">
+          <p lang="th">เป็นสตูดิโอที่ลงตัว มีความน่ารักทั้งราคาผู้คน และสถานที่</p>
+        </blockquote>
       </div>
     </section>
 
-    <section class="pole-section" id="reviews" aria-labelledby="reviews-heading">
-      <div class="pole-wrap rating-block">
-        <p class="pole-kicker">Google</p>
-        <h2 id="reviews-heading" class="visually-hidden">Reviews</h2>
-        <p class="rating-num">4.8</p>
-        <p class="pole-lead">About 41–43 Google reviews. No review quotes are included in this draft.</p>
-      </div>
-    </section>
-
-    <section class="pole-section" id="contact" aria-labelledby="contact-heading">
+    <section class="pole-section" id="policies">
       <div class="pole-wrap">
-        <div class="pole-section-head">
-          <p class="pole-kicker">Contact</p>
-          <h2 id="contact-heading">Call, write, or book</h2>
+        <div class="section-intro">
+          <p class="pole-kicker">Before you come</p>
+          <h2>A few rules</h2>
+        </div>
+        <details class="pole-faq" open>
+          <summary>Cancel at least 4 hours before</summary>
+          <p>If you cancel later than 4 hours before class, it is counted as attended.</p>
+        </details>
+        <details class="pole-faq">
+          <summary>Shoes off, then tidy the pole</summary>
+          <p>Take outdoor shoes off. Clean the pole and the mats after you use them.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pole-section" id="contact">
+      <div class="pole-wrap">
+        <div class="section-intro">
+          <p class="pole-kicker">Say hello</p>
+          <h2>Contact</h2>
         </div>
         <ul class="contact-list">
           <li>
-            <span class="contact-label">Phone</span>
-            <a href="tel:+66640464595">+66 64 046 4595</a>
+            <span>Phone</span>
+            <a href="tel:+66640464595">064 046 4595</a>
           </li>
           <li>
-            <span class="contact-label">Email</span>
-            <a href="mailto:cnxpole@gmail.com">cnxpole@gmail.com</a>
+            <span>Facebook</span>
+            <a href={facebook}>facebook.com/cnxpole</a>
           </li>
           <li>
-            <span class="contact-label">Book</span>
+            <span>Messenger</span>
+            <a href={messenger}>Message CNX Pole</a>
+          </li>
+          <li>
+            <span>Book</span>
             <a href={book}>cnxpole.setmore.com</a>
           </li>
-          <li>
-            <span class="contact-label">Facebook</span>
-            <a href={facebook}>facebook.com/918255458352660</a>
-          </li>
-          <li>
-            <span class="contact-label">Website</span>
-            <a href="https://www.cnxpole.com">cnxpole.com</a>
-          </li>
-          <li class="is-placeholder">
-            <span class="contact-label">Instagram · placeholder</span>
-            <span>Handle not on file.</span>
-          </li>
-          <li class="is-placeholder">
-            <span class="contact-label">LINE · placeholder</span>
-            <span>Not on file.</span>
-          </li>
-          <li class="is-placeholder">
-            <span class="contact-label">WhatsApp · placeholder</span>
-            <span>Not on file.</span>
-          </li>
         </ul>
+        <p class="note-box" style="margin-top: 1rem;">
+          Placeholder: the original high-resolution logo file is still needed. This draft uses the low-resolution Facebook crop, which includes the blue profile ring. Instagram, LINE, and WhatsApp are still not on file. Instructor photos are empty on purpose.
+        </p>
       </div>
     </section>
 
     <footer class="pole-footer">
       <div class="pole-wrap">
-        <p>
-          CNX Pole · 2nd floor, Night Bazaar building, Chiang Mai. A CNX Web draft. The public domain is not chosen.
-          <a href="/">CNX Web</a>
-        </p>
+        <p>CNX Pole · 2nd floor, Chiang Mai Night Bazaar. A CNX Web draft. <a href="/">CNX Web</a></p>
       </div>
     </footer>
   </main>
 
   <div class="pole-dock">
     <a class="pole-btn" href={book}>Book</a>
-    <a class="pole-btn pole-btn--blue" href="tel:+66640464595">Call</a>
+    <a class="pole-btn pole-btn--line" href="tel:+66640464595">Call</a>
   </div>
 </Document>
