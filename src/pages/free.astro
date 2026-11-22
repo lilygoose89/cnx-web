@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimForm from '../components/ClaimForm.astro';
+---
+
+<BaseLayout
+  title="Claim a free website — CNX Web"
+  description="What a free CNX Web site includes, why one is given away each month, and a mock application form."
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">One each month</p>
+      <h1 class="hero-title">Claim a free website.</h1>
+      <p class="lead">
+        CNX Web chooses one business each month. A free site is a one-time build at yourbusiness.[our-domain]. It sits alongside a CNXlocal directory listing. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is ฿—.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <h2>What a free site includes</h2>
+      <dl class="facts">
+        <div>
+          <dt>Address</dt>
+          <dd>yourbusiness.[our-domain]</dd>
+        </div>
+        <div>
+          <dt>Listing</dt>
+          <dd>It sits alongside a CNXlocal directory listing.</dd>
+        </div>
+        <div>
+          <dt>Content</dt>
+          <dd>The business’s Google Maps listing is the content source.</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd>Facebook, Instagram, WhatsApp, and LINE, in one place.</dd>
+        </div>
+        <div>
+          <dt>After it is live</dt>
+          <dd>The business maintains it. Managed for a year, for an upcharge (฿—).</dd>
+        </div>
+      </dl>
+      <p class="placeholder-flag">Placeholder: pages, hosting, SSL, languages, and revisions for the free tier are not set. They are marked Placeholder on the home tiers.</p>
+      <p><a href="/sites/cnxpole/">See the CNX Pole draft example</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <h2>Why it is free</h2>
+      <p class="lead">
+        Automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses.
+      </p>
+      <p>One business is chosen each month. This page does not list judging criteria.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <h2>If you are not chosen</h2>
+      <p class="placeholder-flag">
+        Placeholder: what CNX Web offers a business that is not chosen — another month, Basic, or something else — is not decided.
+      </p>
+      <p>Basic is the paid tier with a custom domain, multilingual pages, and about 5 pages. The price is ฿—. <a href="/custom/">Custom</a> is a separate full custom build, also ฿—.</p>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="section-inner stack">
+      <h2>Apply</h2>
+      <p class="lead">Six fields, then a consent line. The form is a mockup.</p>
+      <div class="form-wrap">
+        <ClaimForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

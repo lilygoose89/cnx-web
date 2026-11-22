@@ -1,0 +1,61 @@
+---
+/**
+ * MOCKUP. Contact details and the form do not send anything.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact — CNX Web" description="LINE first, then WhatsApp, email, and a form. All of those accounts are placeholders.">
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">Contact</p>
+      <h1 class="hero-title">LINE first.</h1>
+      <p class="lead">Then WhatsApp, then email, then the form. None of these accounts are set yet.</p>
+      <ol class="steps">
+        <li id="line">
+          <span class="step-num">01</span>
+          <h3>LINE</h3>
+          <p class="placeholder-flag">Placeholder: LINE ID or official account is not set.</p>
+        </li>
+        <li id="whatsapp">
+          <span class="step-num">02</span>
+          <h3>WhatsApp</h3>
+          <p class="placeholder-flag">Placeholder: WhatsApp number is not set.</p>
+        </li>
+        <li id="email">
+          <span class="step-num">03</span>
+          <h3>Email</h3>
+          <p class="placeholder-flag">Placeholder: email address is not set.</p>
+        </li>
+      </ol>
+      <h2>Form</h2>
+      <form class="form-paper" action="#" method="post" onsubmit="return false">
+        <div class="callout">
+          <p><strong>Design mockup.</strong> This form does not submit.</p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="name">Your name</label>
+          <input class="form-input" id="name" name="name" type="text" autocomplete="name" placeholder="Placeholder" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="reply">How should we reply</label>
+          <input class="form-input" id="reply" name="reply" type="text" placeholder="Placeholder" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-input" id="message" name="message" rows="4" placeholder="Placeholder"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="pdpa" />
+          <span>
+            I agree that CNX Web may use this message to reply.
+            <a href="/privacy/">Privacy notice</a>.
+            Placeholder: consent is not recorded.
+          </span>
+        </label>
+        <button class="btn btn--mint" type="button">Send</button>
+        <p class="form-help">This button is not wired up.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

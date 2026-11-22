@@ -1,0 +1,45 @@
+---
+const items = [
+  {
+    q: 'What’s the catch with a free website?',
+    open: true,
+    html: `A free site is a one-time build. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is not priced yet (฿—). The address looks like yourbusiness.[our-domain], and the site sits alongside a CNXlocal directory listing. It is free because automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses. One business is chosen each month. <span class="placeholder-flag">Placeholder: any other condition is not set yet.</span>`,
+  },
+  {
+    q: 'Do I own it? Can I leave? Who holds the domain?',
+    open: true,
+    html: `<span class="placeholder-flag">Placeholder: ownership, leaving, and whose name a domain is registered in are not decided yet.</span> A free address is written here as yourbusiness.[our-domain]. Basic includes a custom domain. This draft does not promise that you can export the site, or that CNX Web will not hold a login.`,
+  },
+  {
+    q: 'How does this use Google and my Maps listing?',
+    open: false,
+    html: `The Google Maps listing is the content source. The site also brings the business’s Facebook, Instagram, WhatsApp, and LINE together in one place. <span class="placeholder-flag">Placeholder: this draft does not promise a Google ranking, or that later edits on Maps update the site.</span>`,
+  },
+  {
+    q: 'Will it be in Thai and English?',
+    open: false,
+    html: `Basic includes multilingual. <span class="placeholder-flag">Placeholder: which languages, and who writes or checks the Thai, are not set.</span> This marketing site is English-first. Thai text is given extra line-height so vowel and tone marks are not clipped when it is added.`,
+  },
+  {
+    q: 'Can I change things later?',
+    open: false,
+    html: `On a free site, the business maintains it. For an upcharge, CNX Web manages it for a year (฿—). <span class="placeholder-flag">Placeholder: how you send a change, and how soon it is done, are not set.</span> LINE is the contact we expect to list first. The LINE account is still a placeholder.`,
+  },
+  {
+    q: 'Why a website if I already have Facebook or LINE?',
+    open: false,
+    html: `Facebook and LINE stay. The site is a page built from the Maps listing, with those links in one place, sitting alongside a CNXlocal directory listing. <span class="placeholder-flag">Placeholder: this draft does not claim the site replaces those apps.</span>`,
+  },
+];
+---
+
+<div>
+  {
+    items.map((item) => (
+      <details class="faq" open={item.open}>
+        <summary>{item.q}</summary>
+        <p set:html={item.html} />
+      </details>
+    ))
+  }
+</div>
