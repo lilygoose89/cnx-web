@@ -12,8 +12,8 @@ const { showCta = false } = Astro.props;
       showCta && (
         <div class="footer-cta stack">
           <h2>Claim a free website.</h2>
-          <p class="lead">Apply, and CNX Web chooses one winner each month.</p>
-          <a class="btn btn--mint" href="/claim/">
+          <p class="lead">One business is chosen each month.</p>
+          <a class="btn btn--mint" href="/free/">
             Claim a free website
           </a>
         </div>
@@ -26,20 +26,30 @@ const { showCta = false } = Astro.props;
           <span class="mark" aria-hidden="true"></span>
           CNX Web
         </a>
+        <p>CNX Web. Registered Thai sole proprietorship.</p>
         <p>
-          The web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>, run by Lily and Kris Szabo.
+          The web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>.
         </p>
+        <div class="lang-switch">
+          <button type="button" aria-current="true">EN</button>
+          <button type="button" disabled>TH</button>
+          <span>Placeholder: Thai pages are not written yet.</span>
+        </div>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/claim/">Claim a free website</a></li>
-          <li><a href="/sample/">Sample site</a></li>
+          <li><a href="/free/">Free website</a></li>
+          <li><a href="/custom/">Custom</a></li>
+          <li><a href="/how-we-build/">How we build</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/sites/cnxpole/">Draft example</a></li>
+          <li><a href="/privacy/">Privacy notice</a></li>
           <li><a href="/build-tracker/">Build tracker</a></li>
         </ul>
       </nav>
       <p>
-        Design draft for review. Nothing here is a live service. The claim form does not submit. Prices marked ฿— are placeholders.
+        Design draft. Forms do not submit. Prices marked ฿— are placeholders. The web address is written as yourbusiness.[our-domain] because the domain is not chosen.
       </p>
     </div>
   </div>

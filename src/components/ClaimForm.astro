@@ -2,81 +2,55 @@
 /**
  * MOCKUP ONLY.
  * Static design draft. This form has no backend.
- * It does not submit, store, validate on a server, or send email.
- * The onsubmit handler only stops the browser from navigating.
+ * It does not submit, store, or send anything.
  */
 ---
 
 <form class="form-paper" action="#" method="post" onsubmit="return false">
   <div class="callout">
-    <p>
-      <strong>Design mockup.</strong> This form does not submit, store, or send anything. It is here for design review.
-    </p>
+    <p><strong>Design mockup.</strong> This form does not submit, store, or send anything.</p>
   </div>
 
-  <fieldset>
-    <legend>Business</legend>
-    <div class="form-field">
-      <label class="form-label" for="business-name">Business name <abbr class="req" title="Shown as required">*</abbr></label>
-      <input class="form-input" id="business-name" name="business-name" type="text" autocomplete="organization" placeholder="Placeholder" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="maps-url">Google Maps link <abbr class="req" title="Shown as required">*</abbr></label>
-      <input class="form-input" id="maps-url" name="maps-url" type="url" inputmode="url" placeholder="Placeholder" spellcheck="false" />
-      <p class="form-help">The listing the free site would use as its content source.</p>
-    </div>
-  </fieldset>
+  <div class="form-field">
+    <label class="form-label" for="business-name">Business name</label>
+    <input class="form-input" id="business-name" name="business-name" type="text" autocomplete="organization" placeholder="Placeholder" />
+  </div>
+  <div class="form-field">
+    <label class="form-label" for="maps-url">Google Maps link</label>
+    <input class="form-input" id="maps-url" name="maps-url" type="url" inputmode="url" placeholder="Placeholder" spellcheck="false" />
+  </div>
+  <div class="form-field">
+    <label class="form-label" for="contact-name">Your name</label>
+    <input class="form-input" id="contact-name" name="contact-name" type="text" autocomplete="name" placeholder="Placeholder" />
+  </div>
+  <div class="form-field">
+    <label class="form-label" for="reach">LINE or WhatsApp</label>
+    <input class="form-input" id="reach" name="reach" type="text" placeholder="Placeholder" />
+  </div>
+  <div class="form-field">
+    <label class="form-label" for="language">Language</label>
+    <select class="form-input" id="language" name="language">
+      <option value="">Placeholder</option>
+      <option>English</option>
+      <option>Thai</option>
+      <option>Thai and English</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label class="form-label" for="business-type">Business type</label>
+    <input class="form-input" id="business-type" name="business-type" type="text" placeholder="Placeholder" />
+  </div>
 
-  <fieldset>
-    <legend>Social and messaging</legend>
-    <div class="form-field">
-      <label class="form-label" for="facebook">Facebook</label>
-      <input class="form-input" id="facebook" name="facebook" type="url" inputmode="url" placeholder="Placeholder" spellcheck="false" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="instagram">Instagram</label>
-      <input class="form-input" id="instagram" name="instagram" type="url" inputmode="url" placeholder="Placeholder" spellcheck="false" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="whatsapp">WhatsApp number or link</label>
-      <input class="form-input" id="whatsapp" name="whatsapp" type="text" placeholder="Placeholder" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="line">LINE ID or link</label>
-      <input class="form-input" id="line" name="line" type="text" placeholder="Placeholder" />
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Contact</legend>
-    <div class="form-field">
-      <label class="form-label" for="contact-name">Your name</label>
-      <input class="form-input" id="contact-name" name="contact-name" type="text" autocomplete="name" placeholder="Placeholder" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="email">Email <abbr class="req" title="Shown as required">*</abbr></label>
-      <input class="form-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Placeholder" />
-    </div>
-    <div class="form-field">
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Placeholder" />
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Consent</legend>
-    <label class="check">
-      <input type="checkbox" name="pdpa" />
-      <span>
-        I agree that CNX Web may use the information in this form to review this application. Placeholder: a full PDPA notice is not part of this draft, and this checkbox does not record consent.
-      </span>
-    </label>
-  </fieldset>
+  <label class="check">
+    <input type="checkbox" name="pdpa" />
+    <span>
+      I agree that CNX Web may use the information in this form to review this application.
+      <a href="/privacy/">Privacy notice</a>.
+      Placeholder: this checkbox does not record consent, and the notice is not finished.
+    </span>
+  </label>
 
   <div class="stack">
-    <p class="form-help">
-      Placeholder: which fields are required is not specified yet. This mockup marks business name, Google Maps link, email, and consent.
-    </p>
     <button class="btn btn--mint" type="button">Submit application</button>
     <p class="form-help">This button is not wired up. The form is a mockup.</p>
   </div>

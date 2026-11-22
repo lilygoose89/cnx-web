@@ -1,101 +1,19 @@
 ---
-/**
- * FICTIONAL EXAMPLE.
- * Not a client, not a real business, not a real address.
- * Photos, map, hours, and links are placeholders.
- */
-import SampleLayout from '../../layouts/SampleLayout.astro';
-
-const photos = [1, 2, 3, 4, 5, 6];
+import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<SampleLayout
-  title="Example Cafe — sample free website — CNX Web"
-  description="A fictional example of a free CNX Web business site. Not a real business."
+<BaseLayout
+  title="Draft example — CNX Web"
+  description="The draft example of a free CNX Web site is CNX Pole, a pole studio in Chiang Mai."
 >
-  <div class="sample-banner">
-    <p>
-      <strong>Example template.</strong> Example Cafe is fictional. Not a real business.
-      <a href="/">Back to CNX Web</a>
-    </p>
-  </div>
-
-  <div class="sample-wrap">
-    <div class="sample-grid">
-      <div class="sample-intro stack">
-        <p class="kicker">Fictional example</p>
-        <h1>Example Cafe</h1>
-        <p class="lead">Example address: examplecafe.cnxweb.com</p>
-        <p class="kicker">Placeholder copy</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis.</p>
-      </div>
-
-      <section class="sample-hours panel" aria-labelledby="hours-heading">
-        <p class="kicker">Example hours</p>
-        <h2 id="hours-heading">Hours</h2>
-        <table class="hours">
-          <caption class="visually-hidden">Example opening hours in 24-hour time</caption>
-          <tbody>
-            <tr>
-              <th scope="row">Monday–Friday</th>
-              <td><time datetime="08:00">08:00</time>–<time datetime="17:00">17:00</time></td>
-            </tr>
-            <tr>
-              <th scope="row">Saturday</th>
-              <td><time datetime="09:00">09:00</time>–<time datetime="15:00">15:00</time></td>
-            </tr>
-            <tr>
-              <th scope="row">Sunday</th>
-              <td>Closed</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="sample-actions stack" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Contact</h2>
-        <div class="contact-grid">
-          <a class="btn btn--outline-dark btn--sm" href="https://example.com" rel="nofollow noopener">Facebook<span class="visually-hidden"> (placeholder)</span></a>
-          <a class="btn btn--outline-dark btn--sm" href="https://example.com" rel="nofollow noopener">Instagram<span class="visually-hidden"> (placeholder)</span></a>
-          <a class="btn btn--dark btn--sm" href="https://example.com" rel="nofollow noopener">WhatsApp<span class="visually-hidden"> (placeholder)</span></a>
-          <a class="btn btn--mint btn--sm" href="https://example.com" rel="nofollow noopener">LINE<span class="visually-hidden"> (placeholder)</span></a>
-        </div>
-        <p class="form-help">Placeholder links. Not real profiles.</p>
-      </section>
-
-      <section class="sample-map stack" aria-labelledby="map-heading">
-        <h2 id="map-heading">Map</h2>
-        <div class="map-ph" role="img" aria-label="Map embed placeholder. A free site links to the business Google Maps listing.">
-          <p class="map-label"><span class="pin" aria-hidden="true"></span> Map embed placeholder</p>
-        </div>
-      </section>
-
-      <section class="sample-gallery stack" aria-labelledby="photos-heading">
-        <div>
-          <p class="kicker">Placeholder gallery</p>
-          <h2 id="photos-heading">Photos</h2>
-        </div>
-        <ul class="gallery">
-          {
-            photos.map((n) => (
-              <li>
-                <span class="ph-num">{String(n).padStart(2, '0')}</span>
-                <span class="ph-label">Placeholder photo {n}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <p class="sample-credit">
-        This is an example of a free CNX Web site. Not a real business.
-        <a href="/">CNX Web</a>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">Draft example</p>
+      <h1 class="hero-title">CNX Pole</h1>
+      <p class="lead">
+        The example of a free site is the CNX Pole draft. It is a real studio page in progress, not a finished launch, and it is labeled as a draft on that page.
       </p>
+      <a class="btn btn--mint" href="/sites/cnxpole/">Open the CNX Pole draft</a>
     </div>
-  </div>
-
-  <div class="dock">
-    <a class="btn btn--dark" href="https://example.com" rel="nofollow noopener">WhatsApp<span class="visually-hidden"> (placeholder)</span></a>
-    <a class="btn btn--mint" href="https://example.com" rel="nofollow noopener">LINE<span class="visually-hidden"> (placeholder)</span></a>
-  </div>
-</SampleLayout>
+  </section>
+</BaseLayout>
