@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClaimForm from '../components/ClaimForm.astro';
+---
+
+<BaseLayout
+  title="Claim a free website — CNX Web"
+  description="Apply to claim a free website. CNX Web chooses one winner each month. This page is a non-working form mockup."
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">Monthly winner</p>
+      <h1>Claim a free website.</h1>
+      <p class="lead">
+        Businesses apply here. CNX Web chooses one winner each month. A free site is a one-time build at businessname.cnxweb.com, alongside a CNXlocal directory listing. The business then maintains it. For an upcharge, CNX Web manages it for a year.
+      </p>
+      <div class="form-wrap">
+        <ClaimForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

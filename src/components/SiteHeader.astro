@@ -1,0 +1,61 @@
+---
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/sample/', label: 'Sample' },
+  { href: '/build-tracker/', label: 'Build tracker' },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+        <span class="mark" aria-hidden="true"></span>
+        CNX Web
+      </a>
+      <a class="parent-link" href="https://cnxlocal.com">Part of CNXlocal</a>
+    </div>
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--mint btn--sm" href="/claim/" aria-current={path === '/claim/' ? 'page' : undefined}>
+        Claim a free website
+      </a>
+    </nav>
+    <details class="nav-disclosure">
+      <summary class="nav-toggle">
+        <span class="when-closed">Menu</span>
+        <span class="when-open">Close</span>
+      </summary>
+      <div class="nav-panel">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <a class="btn btn--mint btn--sm" href="/claim/" aria-current={path === '/claim/' ? 'page' : undefined}>
+          Claim a free website
+        </a>
+      </div>
+    </details>
+  </div>
+</header>

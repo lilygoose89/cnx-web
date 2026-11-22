@@ -1,0 +1,16 @@
+---
+import Document from './Document.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Document title={title} description={description}>
+  <main id="main" tabindex="-1" class="sample">
+    <slot />
+  </main>
+</Document>

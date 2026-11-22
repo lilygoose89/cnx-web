@@ -1,0 +1,21 @@
+---
+import Document from './Document.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  showCta?: boolean;
+}
+
+const { title, description, showCta = false } = Astro.props;
+---
+
+<Document title={title} description={description}>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <SiteFooter showCta={showCta} />
+</Document>

@@ -1,0 +1,325 @@
+---
+import '@fontsource/reenie-beanie/latin-400.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-ext-400.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const appliedInk = [
+  ['--color-dark', '#00272b', 'Ink. Text, rules, footer, primary structure.'],
+  ['--color-ink-mid', '#3a5a5e', 'Secondary text. 6.60:1 on parchment.'],
+  ['--color-ink-light', '#557073', 'Meta text only. 4.68:1 on parchment, so not for long copy.'],
+];
+
+const appliedMint = [
+  ['--color-highlight', '#afe3c0', 'Mint fill. Buttons, the free tier, callouts, selection. CNXlocal uses this as jade / highlight.'],
+  ['--color-season-wet', '#95daac', 'Mint mark. The small square in the wordmark. CNXlocal’s tracker calls this the mint highlight.'],
+];
+
+const neutrals = [
+  ['--color-bg', '#f5f0e8', 'Parchment page background. Kept as the neutral surface, not as an accent.'],
+  ['--color-white', '#ffffff', 'Cards, form, gallery tiles.'],
+  ['--color-border', '#00272b1a', 'Hairline rules and input borders.'],
+];
+
+const held = [
+  ['--color-primary', '#057080', 'Teal. Not painted on CNX Web pages.'],
+  ['--color-primary-dark', '#044d57', 'Teal hover. Catalog only.'],
+  ['--color-primary-light', '#3ab0bf', 'Also --color-focus. Catalog only.'],
+  ['--color-accent', '#e8aa14', 'Gold. Catalog only.'],
+  ['--color-accent-dark', '#d09a0f', 'Gold hover. Catalog only.'],
+  ['--color-error', '#d64933', 'Not used. This draft has no error state.'],
+  ['--color-season-cool', 'primary', 'Alias of teal. Not used.'],
+  ['--color-season-hot', 'accent', 'Alias of gold. Not used.'],
+  ['--highlighter', 'accent 60%', 'Gold link wash. Defined, not applied.'],
+];
+
+const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'];
+---
+
+<BaseLayout
+  title="Build tracker — CNX Web"
+  description="CNX Web tokens and components, and what was kept, changed, or stripped from CNXlocal."
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">Design draft</p>
+      <h1>Build tracker.</h1>
+      <p class="lead">
+        Same substrate as CNXlocal: the tokens, type scale, spacing, grid, and component names. The paint is stripped back. CNX Web should read as the quieter, sharper sibling — associated, not the same brand.
+      </p>
+      <p>
+        Token values were copied from the live CNXlocal stylesheet and the public tracker at cnxlocal.com/build-tracker on 22 Nov 2026. Hex values below are those exact values. Nothing here was recolored.
+      </p>
+      <ul class="toc">
+        <li><a href="#fonts">Fonts</a></li>
+        <li><a href="#color">Color</a></li>
+        <li><a href="#type">Type scale</a></li>
+        <li><a href="#space">Space and shape</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#objects">Objects</a></li>
+        <li><a href="#chrome">Chrome</a></li>
+        <li><a href="#stripped">Stripped</a></li>
+        <li><a href="#pages">Pages</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="fonts">
+    <div class="section-inner stack">
+      <h2>Fonts</h2>
+      <p>
+        <span class="status status--kept">Kept</span>
+        Headings and display stay in <strong>League Gothic</strong>, the CNXlocal heading face. Uppercase, letter-spacing 0.02em, line-height 1, same size steps.
+      </p>
+      <p>
+        <span class="status status--changed">Changed</span>
+        Body text is <strong>IBM Plex Sans</strong>, with <strong>IBM Plex Sans Thai</strong> as the next family in the stack. CNXlocal body text is Source Serif 4.
+      </p>
+      <h3>Why IBM Plex Sans</h3>
+      <p>
+        It is a modern grotesque with open apertures and a large x-height, so it stays readable at small UI sizes (labels, 0.82rem help text) and in longer paragraphs. That is the sharper, more professional step away from CNXlocal’s serif body.
+      </p>
+      <p>
+        Licensing: SIL Open Font License 1.1. Both families are on Google Fonts. This draft self-hosts the Fontsource copies, so the pages do not call Google at runtime.
+      </p>
+      <p>
+        Thai: IBM Plex Sans does not include Thai. IBM Plex Sans Thai is the companion cut from the same IBM Plex family, designed to share weight, proportion, and tone, also OFL and on Google Fonts. The body stack is <code>IBM Plex Sans, IBM Plex Sans Thai</code>, so Thai words fall through without a second design. League Gothic has no Thai and no baht sign. The heading stack falls through to IBM Plex Sans Thai for those glyphs. Prices are set in IBM Plex Sans so ฿ and the dash are the same face. English is the language of these pages. The Thai files are loaded now so a later multilingual Basic site is not a new font decision.
+      </p>
+      <div class="specimen">
+        <p class="kicker">CNX Web body</p>
+        <p>A website for a Chiang Mai business, set in IBM Plex Sans at 1rem.</p>
+        <p class="thai-specimen" lang="th">เชียงใหม่ — เว็บไซต์สำหรับธุรกิจท้องถิ่น</p>
+        <p class="delta">Type specimen, not page copy. The Thai line is IBM Plex Sans Thai.</p>
+      </div>
+      <div class="specimen">
+        <p class="kicker">Heading stack, including a Thai word</p>
+        <p class="h-sample" lang="th">Chiang Mai · เชียงใหม่</p>
+        <p class="delta">League Gothic sets the Latin. The Thai glyphs come from IBM Plex Sans Thai.</p>
+      </div>
+      <div class="specimen">
+        <p class="kicker">CNXlocal body — not used on CNX Web pages</p>
+        <p class="serif-specimen">The same sentence in Source Serif 4, which is what cnxlocal.com sets body copy in.</p>
+      </div>
+      <div class="specimen">
+        <p class="kicker">Decorative face — stripped from product pages</p>
+        <p class="eyebrow">from the notebook</p>
+        <p class="delta">
+          <strong>Stripped.</strong> CNXlocal’s .eyebrow is Reenie Beanie. CNX Web pages use .kicker (League Gothic, uppercase, --tracking-eyebrow 0.22em) instead. The class and the font stay on this page only, so the difference is visible.
+        </p>
+      </div>
+      <p class="delta">
+        <strong>Changed.</strong> Body line-height is 1.7, not CNXlocal’s 1.75. IBM Plex Sans has a larger x-height than Source Serif 4, and 1.75 reads loose. The size steps are unchanged. .lead stays at 1.0625rem / 1.7, which already matched.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="color">
+    <div class="section-inner">
+      <h2>Color</h2>
+      <p>
+        The shared colors are CNXlocal’s ink and mint. Everything else in the palette stays in the file and off the pages. Mint is a fill only: #afe3c0 on parchment is about 1.27:1, so it cannot be text or a thin line. Mint shapes get a 1.5px ink border so the edge stays sharp.
+      </p>
+      <h3>Ink, applied</h3>
+      <div class="swatches">
+        {appliedInk.map(([name, hex, note]) => (
+          <div class="swatch" style={`background: var(${name})`}>
+            <span>{name}</span>
+            <code>{hex}</code>
+            <span>{note}</span>
+          </div>
+        ))}
+      </div>
+      <h3>Mint, applied</h3>
+      <div class="swatches">
+        {appliedMint.map(([name, hex, note]) => (
+          <div class="swatch" style={`background: var(${name})`}>
+            <span>{name}</span>
+            <code>{hex}</code>
+            <span>{note}</span>
+          </div>
+        ))}
+      </div>
+      <h3>Neutrals, applied</h3>
+      <div class="swatches">
+        {neutrals.map(([name, hex, note]) => (
+          <div class="swatch" style={`background: var(${name})`}>
+            <span>{name}</span>
+            <code>{hex}</code>
+            <span>{note}</span>
+          </div>
+        ))}
+      </div>
+      <h3>Kept in the file, not used on pages</h3>
+      <p class="delta"><strong>Stripped from the paint, not from the token list.</strong> Teal and gold are how CNXlocal signals action. CNX Web does not use them, so the two brands do not wear the same accents.</p>
+      <div class="swatches">
+        {held.map(([name, hex, note]) => (
+          <div class="swatch" style={`background: var(${name})`}>
+            <span>{name}</span>
+            <code>{hex}</code>
+            <span>{note}</span>
+          </div>
+        ))}
+      </div>
+      <h3>Gray ramp</h3>
+      <p class="delta"><strong>Kept, unused.</strong> CNXlocal’s --color-gray-50 through --color-gray-900. Pages use ink, parchment, white, and the border token instead.</p>
+      <div class="swatches">
+        {gray.map((step) => (
+          <div class="swatch" style={`background: var(--color-gray-${step})`}>
+            <span>--color-gray-{step}</span>
+          </div>
+        ))}
+      </div>
+      <p class="delta"><strong>Not ported.</strong> Gaia and flood palettes from CNXlocal tool pages. They are not part of the shared brand.</p>
+    </div>
+  </section>
+
+  <section class="section" id="type">
+    <div class="section-inner stack">
+      <h2>Type scale</h2>
+      <p class="delta"><strong>Kept.</strong> Marketing pages use the CNXlocal heading sizes. h1 is clamp(3.5rem, 7vw, 6rem). h2 is clamp(2rem, 4vw, 3rem). h3 1.9rem, h4 1.5rem, h5 1.3rem, h6 1rem. --text-h1-landing (clamp(2.8rem, 6vw, 5rem)) is defined and not used; these pages are not photo landings.</p>
+      <div class="specimen">
+        <p class="kicker">Kicker · 0.75rem · tracking 0.22em</p>
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <p class="lead">Lead at 1.0625rem, ink-mid, line-height 1.7.</p>
+        <p>Body at 1rem. A <a href="/build-tracker/">prose link</a> is ink with an underline. CNXlocal’s gold highlighter is not applied.</p>
+      </div>
+      <p class="delta">
+        <strong>Changed.</strong> The sample business template sets its h1 to clamp(2.6rem, 7vw, 4.25rem) so the name, hours, and contact fit on a phone. Marketing pages keep the full display scale.
+      </p>
+      <p class="delta">
+        <strong>Kept, lightly used.</strong> --text-2xs 0.7rem, --text-3xs 0.65rem, --text-4xs 0.6rem, --tracking-hero 0.28em. The hero tracking belonged to photo heroes, which are gone. Kickers use --tracking-eyebrow.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="section-inner stack">
+      <h2>Space, grid, radius, shadow, motion</h2>
+      <p class="delta"><strong>Kept.</strong> Section padding is 2.5rem / 4rem from 48rem, inline 1rem / 2rem. .section + .section zeros the following top padding so adjacent blocks don’t double up. Hero padding uses --hero-pad (4rem, 5rem from 48rem) below the 4rem header, and the same --hero-pad below the hero. Containers match CNXlocal: 400, 420, 540, 640, 760, 800, 900, 960, 1000, 1100, 1200, 1440. Pages use 640 (the form), 760 (the lead), and 1100 (the page). Breakpoints are 40rem, 48rem (md), and 64rem (lg).</p>
+      <p class="delta"><strong>Not ported.</strong> The Tailwind utility layer. Spacing is the same rem rhythm, written as component CSS rather than utility classes. --spacing-sticky-offset (6.25rem) is defined and unused.</p>
+      <h3>Radius</h3>
+      <div class="radius-row">
+        <div class="radius-demo" style="border-radius: 0">Sharp 0 · used</div>
+        <div class="radius-demo" style="border-radius: var(--radius-card)">--radius-card · not used</div>
+        <div class="radius-demo" style="border-radius: var(--radius-organic)">--radius-organic · not used</div>
+      </div>
+      <p class="delta"><strong>Changed.</strong> Every control, card, and button is square (radius 0). CNXlocal’s organic card radius and the irregular --radius-card are kept as tokens and not applied. --radius-minimal was already banished on CNXlocal and stays unused.</p>
+      <h3>Shadow</h3>
+      <div class="shadow-row">
+        <div class="shadow-demo" style="box-shadow: var(--shadow-card); border: 0">--shadow-card</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-lift); border: 0">--shadow-lift</div>
+        <div class="shadow-demo">Hairline border · used</div>
+      </div>
+      <p class="delta"><strong>Stripped from use.</strong> Cards and the form do not use --shadow-card or --shadow-lift, and nothing translates on hover. Depth is a 1px ink border. The shadow tokens remain so the values are not lost.</p>
+      <p class="delta"><strong>Kept.</strong> Motion is --motion-fast 0.15s, --motion-base 0.2s, --motion-slow 0.3s. Buttons animate background and border only. prefers-reduced-motion removes transitions.</p>
+    </div>
+  </section>
+
+  <section class="section" id="buttons">
+    <div class="section-inner">
+      <h2>Buttons</h2>
+      <p class="delta"><strong>Kept.</strong> .btn is League Gothic, uppercase, letter-spacing 0.08em, 1.5px border, min-height 44px. Sizes .btn--sm and .btn--lg. Disabled state is 40% opacity.</p>
+      <p class="delta"><strong>Added.</strong> .btn--mint. Fill is --color-highlight, text and border are ink. This is the CNX Web primary button. Pages use it, .btn--dark, and .btn--outline-dark.</p>
+      <div class="specimen">
+        <p class="kicker">Used on pages</p>
+        <div class="specimen-row">
+          <button class="btn btn--mint" type="button">Mint</button>
+          <button class="btn btn--dark" type="button">Ink</button>
+          <a class="btn btn--outline-dark" href="#buttons">Outline</a>
+          <button class="btn btn--mint btn--sm" type="button">Small</button>
+          <button class="btn btn--mint" type="button" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="specimen">
+        <p class="kicker">Catalog only — not used on CNX Web pages</p>
+        <div class="specimen-row">
+          <button class="btn btn--gold" type="button">Gold</button>
+          <button class="btn btn--teal" type="button">Teal</button>
+          <button class="btn btn--outline" type="button">Teal outline</button>
+        </div>
+        <p class="delta">.btn--gold, .btn--teal, and .btn--outline keep CNXlocal’s colors so this catalog cannot drift. The pages do not reference them.</p>
+      </div>
+      <div class="specimen specimen--ink">
+        <p class="kicker" style="color: var(--color-bg)">Catalog only, on ink</p>
+        <button class="btn btn--ghost" type="button">Ghost</button>
+      </div>
+      <p class="delta"><strong>Changed.</strong> Focus is a 2px ink outline, offset 3px. CNXlocal’s button focus is a gold ring (--color-accent). --color-focus still points at primary-light; the components just don’t use it. On ink surfaces the outline switches to parchment.</p>
+    </div>
+  </section>
+
+  <section class="section" id="forms">
+    <div class="section-inner">
+      <h2>Forms</h2>
+      <p class="delta"><strong>Kept.</strong> .form-field, .form-label (League Gothic, uppercase, 0.78rem), .form-input (1rem, square, border #00272b26, 44px min-height), .form-help. The checkbox is an 18px ink square with a parchment tick, the same plain box CNXlocal uses on the shop form.</p>
+      <p class="delta"><strong>Changed.</strong> .form-paper loses its shadow and gains a 1px ink border. Focus on fields is an ink outline, not teal.</p>
+      <div class="specimen">
+        <p class="kicker">Specimen, not a form</p>
+        <div class="form-field">
+          <label class="form-label" for="specimen-name">Business name</label>
+          <input class="form-input" id="specimen-name" type="text" value="Placeholder" readonly />
+          <p class="form-help">Help text at 0.82rem, ink-light.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="objects">
+    <div class="section-inner stack">
+      <h2>Cards, tags, callout</h2>
+      <div class="card">
+        <p class="kicker">Card</p>
+        <h3>Square, bordered, flat</h3>
+        <p>CNXlocal’s .card uses --radius-card and --shadow-card, and .card-lift raises it on hover. Both of those are stripped. The name .card stays.</p>
+      </div>
+      <p>
+        <span class="tag">Tag</span>
+        <span class="badge badge--success">Kept</span>
+      </p>
+      <p class="delta"><strong>Changed.</strong> .tag was a teal outline. It is now an ink outline. .badge--success still uses --color-highlight, which now reads as the mint accent. .badge--warn (gold) and .badge--error are in the CSS and unused on pages.</p>
+      <div class="callout">
+        <p>Callout. CNXlocal tints this with 15% highlight and a highlight left border. CNX Web fills it solid mint and boxes it in ink, so it stays visible on parchment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chrome">
+    <div class="section-inner stack">
+      <h2>Chrome</h2>
+      <p class="delta"><strong>Kept.</strong> Fixed header, 4rem tall, content on the 1100 container. Skip link. Footer on --color-dark. Primary nav in League Gothic, uppercase, 0.08em tracking. The nav opens at the lg breakpoint (64rem), same moment CNXlocal shows its desktop nav.</p>
+      <p class="delta"><strong>Changed.</strong> The header surface is parchment, not ink, and it does not turn transparent over a photograph. The logo image is a text wordmark plus a mint square. There is no mega-menu. The skip link is mint with an ink border, not gold. The footer has no white logo lockup. The home page’s closing call to action sits in the footer instead of a gold or teal .cta-band.</p>
+      <p class="delta"><strong>Changed.</strong> List markers are ink, not teal. Prose links are an ink underline, not the gold highlighter.</p>
+    </div>
+  </section>
+
+  <section class="section" id="stripped">
+    <div class="section-inner stack">
+      <h2>Stripped</h2>
+      <p>These are part of CNXlocal’s scrapbook language. They are not in the CNX Web pages.</p>
+      <ul>
+        <li>Paper grain, tape corners, torn edges, brush strokes</li>
+        <li>Polaroid and postcard frames, tilts, stamps</li>
+        <li>Watercolor maps, sketch arrows, decorative illustrations</li>
+        <li>Photo heroes, dimmed hero video, gradient overlays</li>
+        <li>Reenie Beanie on product pages</li>
+        <li>Gold link highlighter, gold focus ring, gold and teal buttons on pages</li>
+        <li>Organic and card radii, card-lift, form-paper shadow</li>
+        <li>Teal instructional bands and phone-mock step sections</li>
+      </ul>
+      <p class="delta">An atom that only existed for one CNXlocal page (cafe modal, map aside, cinema, shop puzzle, exit offer) was not ported. This draft has four pages.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pages">
+    <div class="section-inner stack">
+      <h2>Pages</h2>
+      <p><a href="/">Home</a> — what it is, how it works, three tiers, and the claim call to action. Facts only. Prices are ฿—.</p>
+      <p><a href="/claim/">Claim</a> — a form mockup. The component file says MOCKUP. The button does not submit.</p>
+      <p><a href="/sample/">Sample</a> — Example Cafe, labeled fictional. Hours use 24-hour time. Map, photos, and social links are placeholders. Its h1 is the smaller template size. It does not use the marketing header.</p>
+      <p>English-first. No analytics. Static output, so Kris can host the <code>dist/</code> folder on Cloudflare later.</p>
+    </div>
+  </section>
+</BaseLayout>
