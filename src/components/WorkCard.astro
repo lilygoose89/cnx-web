@@ -25,8 +25,8 @@ const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
       <span class="tag">{kind}</span>
     </div>
     <h3>{item.name}</h3>
-    <p>{item.youGet}</p>
-    <a href={u(`/work/${item.slug}/`)}>Case study</a>
+    <p>{item.pages}</p>
+    <a href={u(`/work/${item.slug}/`)}>{item.kind === 'draft' ? 'About this draft' : 'About this sample'}</a>
     <a href={u(item.liveHref)}>Open the site</a>
   </div>
 </article>

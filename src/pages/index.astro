@@ -22,8 +22,8 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
     <div class="section-inner">
       <div class="stack stack--hero">
         <p class="kicker">Chiang Mai</p>
-        <h1 class="hero-title">Websites for Chiang Mai businesses, built from your Google Maps listing.</h1>
-        <p class="lead">Your name, your photos, and a page people can send on LINE. We build it from the Google Maps listing you already have.</p>
+        <h1 class="hero-title">A website for your Chiang Mai business, built from your Google Maps listing.</h1>
+        <p class="lead">Each month we choose one local business and build a free one-page site. After that, you look after it. If you want more pages and your own domain, we do that too.</p>
         <div class="hero-actions">
           <a class="btn btn--mint" href={u('/free/')}>Claim a free website</a>
           <a class="btn btn--outline-dark" href="#tiers">See the tiers</a>
@@ -34,14 +34,14 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
       <div class="flow" aria-label="From a Google Maps listing to a website">
         <article class="flow-step">
           <p class="kicker">1 · Listing</p>
-          <strong>Your Google Maps card</strong>
-          <p>Name, hours, photos. The listing is the content source.</p>
+          <strong>Your Google Maps listing</strong>
+          <p>We start with the name, hours, and photos you already have.</p>
         </article>
         <p class="flow-arrow" aria-hidden="true">→</p>
         <article class="flow-step">
           <p class="kicker">2 · Website</p>
-          <strong>yourbusiness.[our-domain]</strong>
-          <p>A page for the business, alongside a CNXlocal directory listing.</p>
+          <strong>A simple website</strong>
+          <p>You get a page at an address like yourbusiness.[our-domain], plus a listing on CNXlocal.</p>
         </article>
         <p class="flow-arrow" aria-hidden="true">→</p>
         <article class="flow-step">
@@ -51,6 +51,7 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
             <span>LINE</span>
             <span>WhatsApp</span>
             <span>Instagram</span>
+            <span>Facebook</span>
           </div>
         </article>
       </div>
@@ -60,14 +61,14 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
   <section class="section" id="work">
     <div class="section-inner stack">
       <p class="kicker">Work</p>
-      <h2>Your colors, not ours.</h2>
+      <h2>Their brand, not ours.</h2>
       <p class="lead">
-        The page uses your name, your photos, and your colors. We sign it with one small line.
+        Your site keeps your colors and type. These cards are just a frame. Open one and our header disappears.
       </p>
       <div class="work-grid work-grid--3">
         {strip.map((item) => <WorkCard item={item} />)}
       </div>
-      <a class="btn btn--outline-dark" href={u('/work/')}>All the work</a>
+      <a class="btn btn--outline-dark" href={u('/work/')}>See all the samples</a>
     </div>
   </section>
 
@@ -90,26 +91,25 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
       <ol class="steps">
         <li>
           <span class="step-num">01</span>
-          <h3>Send the listing</h3>
-          <p>You send the business’s Google Maps link.</p>
+          <h3>Send your Maps link</h3>
+          <p>You send the business's Google Maps link.</p>
         </li>
         <li>
           <span class="step-num">02</span>
-          <h3>A draft is built</h3>
-          <p>The site is drafted from that listing, including Facebook, Instagram, WhatsApp, and LINE in one place.</p>
+          <h3>We build a draft</h3>
+          <p>We turn that listing into a site, with your Facebook, Instagram, WhatsApp, and LINE in one place.</p>
         </li>
         <li>
           <span class="step-num">03</span>
           <h3>Checked by a person</h3>
-          <p>A person checks the draft before it goes live. The list is on <a href={u('/how-we-build/')}>How we build</a>.</p>
+          <p>A person checks the draft before it goes live. <a href={u('/how-we-build/')}>See what we check</a>.</p>
         </li>
         <li>
           <span class="step-num">04</span>
-          <h3>You are live</h3>
-          <p>The address looks like yourbusiness.[our-domain]. It sits alongside a CNXlocal directory listing.</p>
+          <h3>You're live</h3>
+          <p>The site goes up at an address like yourbusiness.[our-domain], and you also get a listing on CNXlocal.</p>
         </li>
       </ol>
-      <p class="placeholder-flag">Placeholder: a turnaround range, in days, is not set yet.</p>
     </div>
   </section>
 
@@ -117,54 +117,51 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
     <div class="section-inner stack">
       <div class="stack">
         <h2>Three tiers</h2>
-        <p class="lead">Prices are placeholders, shown as ฿—. Anything still marked “not set” is not decided, and it is not a quote.</p>
+        <p class="lead">Prices are still being set, so they're shown as ฿—. We'll confirm the price with you before you pay.</p>
       </div>
       <div class="tier-grid">
         <article class="tier tier--free">
           <p class="kicker">Free</p>
-          <h3>Directory page</h3>
+          <h3>A free one-page site</h3>
           <p class="price">฿—</p>
-          <p class="price-note">Placeholder price. Not a quote.</p>
           <p>One business a month. A one-time build. You maintain it after that.</p>
           <ul>
             <li>yourbusiness.[our-domain]</li>
-            <li>Alongside a CNXlocal listing</li>
+            <li>A listing on CNXlocal too</li>
             <li>Built from the Maps listing</li>
             <li>LINE, WhatsApp, Instagram, Facebook in one place</li>
           </ul>
-          <p class="form-help">Not set: hosting, SSL, languages, revisions, and a page count past the directory page. A managed year is a separate upcharge, also ฿—.</p>
+          <p class="form-help">If you'd rather we look after the site for a year, that's a separate fee (฿—). We'll confirm hosting and languages with you.</p>
         </article>
         <article class="tier tier--basic">
           <p class="kicker">Basic</p>
           <h3>Your own site</h3>
           <p class="price">฿—</p>
-          <p class="price-note">Placeholder price. Not a quote.</p>
-          <p>The paid step up from the free page. About five pages, in more than one language.</p>
+          <p>About five pages, your own domain, and more than one language.</p>
           <ul>
-            <li>Custom domain</li>
-            <li>Multilingual</li>
+            <li>Your own domain</li>
+            <li>More than one language</li>
             <li>About 5 pages</li>
             <li>A person checks it before it goes live</li>
           </ul>
-          <p class="form-help">Not set: which languages, hosting, SSL, revisions, and year-two care. Who the domain is registered to is not decided.</p>
+          <p class="form-help">We'll confirm languages, hosting, and whose name the domain is registered in before we start.</p>
         </article>
         <article class="tier tier--ink">
           <p class="kicker">Custom</p>
           <h3>Full custom build</h3>
           <p class="price">฿—</p>
-          <p class="price-note">Placeholder price. Not a quote.</p>
-          <p>Its own project, separate from the monthly free site. Scope is agreed per job.</p>
+          <p>A project we scope with you, not a template. We'll agree the work before we start.</p>
           <ul>
-            <li>Not the directory template</li>
-            <li>Not limited to about 5 pages</li>
-            <li>A person checks it before it goes live</li>
+            <li>Built around what you need</li>
+            <li>As many pages as the job requires</li>
+            <li>We check it before it goes live</li>
           </ul>
-          <p class="form-help">Not set: domain, hosting, SSL, languages, revisions, and year two. There is no budget floor.</p>
+          <p class="form-help">Price is set per project (฿—). We'll talk through scope and cost before any work begins.</p>
         </article>
       </div>
       <div class="hero-actions">
-        <a class="btn btn--mint" href={u('/free/')}>Free, in detail</a>
-        <a class="btn btn--outline-dark" href={u('/custom/')}>Custom, on its own page</a>
+        <a class="btn btn--mint" href={u('/free/')}>See the free offer</a>
+        <a class="btn btn--outline-dark" href={u('/custom/')}>See custom work</a>
       </div>
     </div>
   </section>
@@ -174,21 +171,20 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
       <p class="kicker">From the team behind CNXlocal</p>
       <h2>Who this is</h2>
       <p class="lead">
-        CNX Web is the web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>, a Chiang Mai local-guide business run by Lily and Kris Szabo.
+        We're Lily and Kris Szabo. We run <a href="https://cnxlocal.com">CNXlocal</a>, a Chiang Mai local guide, and we build websites for local businesses.
       </p>
       <ul class="faces">
         <li>
-          <div class="face">Photo placeholder</div>
+          <div class="face" aria-hidden="true"></div>
           <h3>Lily Szabo</h3>
           <p>CNXlocal</p>
         </li>
         <li>
-          <div class="face">Photo placeholder</div>
+          <div class="face" aria-hidden="true"></div>
           <h3>Kris Szabo</h3>
           <p>CNXlocal</p>
         </li>
       </ul>
-      <p class="placeholder-flag">Placeholder: portraits, and any longer bio, are not in this draft.</p>
     </div>
   </section>
 

@@ -358,9 +358,27 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <p><a href={u('/free/')}>Free</a> and <a href={u('/claim/')}>/claim/</a> — the application. The form posts to the Pages Function when that host is configured.</p>
       <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is the real-business draft. It stays out of the primary nav. Free addresses are still written as yourbusiness.[our-domain] because no domain is chosen.</p>
       <p>
-        English-first. GA4 loads only after the cookie banner, and only if <code>PUBLIC_GA_MEASUREMENT_ID</code> is set. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
+        English-first. The cookie banner is not mounted. GA4 code stays in <code>ConsentBanner.astro</code> until a real measurement ID exists. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
       </p>
       <p class="delta">This page stays noindex with the rest of the draft. The sitemap leaves it out.</p>
+      <h2>Decisions to lock</h2>
+      <p>These stay off the public pages. Public copy says what is already true and leaves the rest out. It does not narrate the gap, and it does not publish a judging rubric even after one is chosen.</p>
+      <ul>
+        <li>Prices. Public pages show ฿— and say we will confirm the price before anyone pays.</li>
+        <li>The domain.</li>
+        <li>How the monthly business is chosen.</li>
+        <li>What happens if a business is not chosen, beyond pointing at Basic and Custom, which already exist as offers.</li>
+        <li>Languages on each tier, and who checks the Thai.</li>
+        <li>File ownership, leaving with a copy, and whose name is on a custom domain.</li>
+        <li>Hosting, revisions, year-two care, and the managed-year fee.</li>
+        <li>A turnaround time. Do not invent a number of days.</li>
+        <li>Legal entity and the privacy controller’s name. The public privacy notice does not name the email provider. When that is locked, name it here and on the notice.</li>
+        <li>LINE, WhatsApp, and email accounts for CNX Web. The sticky LINE button is off until an account exists. Contact leads with the form.</li>
+        <li>Whether a later Maps edit will ever update a site. The live answer is no.</li>
+      </ul>
+      <p>
+        The cookie banner and GA4 loader stay in <code>src/components/ConsentBanner.astro</code> and are not mounted. Turn them on only when <code>PUBLIC_GA_MEASUREMENT_ID</code> is a real ID. See the README.
+      </p>
     </div>
   </section>
 </BaseLayout>

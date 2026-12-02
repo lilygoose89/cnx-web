@@ -88,7 +88,11 @@ The consent checkbox is required. The privacy notice is `/privacy/`.
 
 ### Analytics
 
-`PUBLIC_GA_MEASUREMENT_ID` is read at build time (see `.env.example`). Empty means the consent banner never loads Google. Allow / No thanks is stored in `localStorage` under `cnx-analytics`. Google’s script is added only after Allow, and only when an ID was present at build time.
+The consent banner is not on the site. The component is still in `src/components/ConsentBanner.astro`, and it is not imported by `BaseLayout`. Google does not load.
+
+When analytics should actually run: set `PUBLIC_GA_MEASUREMENT_ID` at build time (see `.env.example`) and mount `<ConsentBanner />` in `BaseLayout` again. Allow / No thanks is stored in `localStorage` under `cnx-analytics`. The script is added only after Allow, and only when an ID was present at build time.
+
+The sticky LINE button is also off until a LINE account exists. Contact leads with the form.
 
 ## Launch checklist
 

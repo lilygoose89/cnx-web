@@ -14,7 +14,7 @@ import { u } from '../lib/url';
       <p class="kicker">One each month</p>
       <h1 class="hero-title">Claim a free website.</h1>
       <p class="lead">
-        CNX Web chooses one business each month. A free site is a one-time build at yourbusiness.[our-domain]. It sits alongside a CNXlocal directory listing. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is ฿—.
+        Each month we choose one Chiang Mai business and build a one-page site, free. It lives at an address like yourbusiness.[our-domain], and you also get a listing on CNXlocal. After the build, you look after the site. If you'd rather we handle it for a year, that's a separate fee (฿—).
       </p>
     </div>
   </section>
@@ -29,11 +29,11 @@ import { u } from '../lib/url';
         </div>
         <div>
           <dt>Listing</dt>
-          <dd>It sits alongside a CNXlocal directory listing.</dd>
+          <dd>A listing on CNXlocal too.</dd>
         </div>
         <div>
           <dt>Content</dt>
-          <dd>The business’s Google Maps listing is the content source.</dd>
+          <dd>Built from your Google Maps listing: name, hours, photos.</dd>
         </div>
         <div>
           <dt>Contact</dt>
@@ -41,21 +41,19 @@ import { u } from '../lib/url';
         </div>
         <div>
           <dt>Shape</dt>
-          <dd>A directory page. <a href={u('/sample/ladder-latch/')}>Ladder & Latch</a> is the fictional example.</dd>
+          <dd>One page. <a href={u('/sample/ladder-latch/')}>Ladder & Latch</a> is a fictional example of the layout.</dd>
         </div>
         <div>
           <dt>After it is live</dt>
-          <dd>The business maintains it. Managed for a year, for an upcharge (฿—).</dd>
+          <dd>You look after it. We can manage it for a year, for a fee (฿—).</dd>
         </div>
       </dl>
-      <p class="form-help">Not set: hosting, SSL, languages, and revisions. They are not a silent “yes”.</p>
       <CnxlocalMock
         name="Ladder & Latch"
         category="Home repair · Chiang Mai"
         line="Small jobs around the house. Monday to Saturday, 09:00–17:00."
         photo="/samples/ladder/tools.jpg"
       />
-      <p><a href={u('/work/cnxpole/')}>CNX Pole</a> is a separate draft of a real studio, not a finished free launch.</p>
     </div>
   </section>
 
@@ -63,33 +61,39 @@ import { u } from '../lib/url';
     <div class="section-inner stack">
       <h2>Why it is free</h2>
       <p class="lead">
-        Automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses.
+        We can build these quickly, so we give one away each month to a local business we want to meet.
       </p>
-      <p>One business is chosen each month. This page does not list judging criteria.</p>
+      <p>We choose one business each month. Send your Google Maps link and a way to reach you.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="section-inner stack">
       <h2>If you are not chosen</h2>
-      <p class="placeholder-flag">
-        Placeholder: what CNX Web offers a business that is not chosen — another month, Basic, or something else — is not decided.
+      <p>
+        If you're not chosen this month, you can still ask us about a paid site. Basic is about five pages, your own domain, and more than one language (฿—). <a href={u('/custom/')}>Custom</a> is a full custom build (฿—).
       </p>
-      <p>Basic is the paid tier with a custom domain, multilingual pages, and about 5 pages. The price is ฿—. <a href={u('/custom/')}>Custom</a> is a separate full custom build, also ฿—.</p>
     </div>
   </section>
 
   <section class="section" id="apply">
     <div class="section-inner stack">
       <h2>Apply</h2>
-      <p class="lead">The fields below, then a consent line. The form posts when Cloudflare and Brevo are configured.</p>
+      <p class="lead">Send your Google Maps link. If we need anything else, we'll ask.</p>
       <div class="form-wrap">
         <EnquiryForm
           kind="claim"
           submit="Submit application"
           consent={`I agree that CNX Web may use this application to reply and to consider the business for a free site. <a href="${u('/privacy/')}">Privacy notice</a>.`}
           fields={[
-            { id: 'maps-url', name: 'maps_url', label: 'Google Maps link', type: 'url', required: true },
+            {
+              id: 'maps-url',
+              name: 'maps_url',
+              label: 'Google Maps link',
+              type: 'url',
+              required: true,
+              help: 'A link to your listing on Google Maps.',
+            },
             { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true },
             { id: 'contact-name', name: 'contact_name', label: 'Your name', autocomplete: 'name', required: true },
             { id: 'reach', name: 'reach', label: 'LINE or WhatsApp', required: true },
@@ -100,7 +104,7 @@ import { u } from '../lib/url';
               type: 'select',
               options: ['English', 'Thai', 'Thai and English'],
             },
-            { id: 'business-type', name: 'business_type', label: 'Business type' },
+            { id: 'business-type', name: 'business_type', label: 'Business type', help: 'Cafe, guesthouse, massage…' },
           ]}
         />
       </div>
