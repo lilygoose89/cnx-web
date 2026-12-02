@@ -46,10 +46,10 @@ jobs:
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: 'Publish GitHub Pages preview'
       - name: Serve pages-preview on GitHub Pages
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
           repo="${{ github.repository }}"
           if gh api "repos/${repo}/pages" >/dev/null 2>&1; then
             gh api -X PUT "repos/${repo}/pages" --input - <<'EOF'
@@ -60,3 +60,4 @@ jobs:
           {"build_type":"legacy","source":{"branch":"pages-preview","path":"/"}}
           EOF
           fi
+          echo "If this step failed with 403, the token cannot turn Pages on. In the repo settings, set Pages to branch pages-preview and folder / (root)."
