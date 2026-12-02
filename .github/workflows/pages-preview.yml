@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages-preview
@@ -43,3 +45,18 @@ jobs:
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: 'Publish GitHub Pages preview'
+      - name: Serve pages-preview on GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          if gh api "repos/${repo}/pages" >/dev/null 2>&1; then
+            gh api -X PUT "repos/${repo}/pages" --input - <<'EOF'
+          {"source":{"branch":"pages-preview","path":"/"}}
+          EOF
+          else
+            gh api -X POST "repos/${repo}/pages" --input - <<'EOF'
+          {"build_type":"legacy","source":{"branch":"pages-preview","path":"/"}}
+          EOF
+          fi
