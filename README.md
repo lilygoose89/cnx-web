@@ -112,6 +112,26 @@ Still Lily’s decisions, not facts this repo should invent:
 
 When those are settled and the site should be indexed: remove `noindex, nofollow` in `src/layouts/Document.astro`, replace `public/robots.txt` with an allow rule, set `CNX_SITE`, rebuild the root-domain config (`PUBLIC_PREVIEW` unset), and only then deploy. Leave the GitHub Pages preview noindex if it stays up.
 
+## Sample photos
+
+The five fictional samples use photographs from [Unsplash](https://unsplash.com/license). The Unsplash License allows use, including commercial use, without attribution. These files are the ones in `public/samples/`:
+
+| File | Unsplash photo |
+| --- | --- |
+| `mango/coffee.jpg` | photo-1495474472287-4d71bcdd2085 |
+| `mango/interior.jpg` | photo-1554118811-1e0d58224f24 |
+| `mango/food.jpg` | photo-1567620905732-2d1ec7ab7445 |
+| `jasmine/massage.jpg` | photo-1544161515-4ab6ce6db874 |
+| `jasmine/spa.jpg` | photo-1540555700478-4be289fbecef |
+| `alley/exterior.jpg` | photo-1566073771259-6a8506099945 |
+| `alley/room.jpg` | photo-1616594039964-ae9021a400a0 |
+| `alley/bed.jpg` | photo-1505693416388-ac5ce068fe85 |
+| `clay/wheel.jpg` | photo-1565193566173-7a0ee3dbe261 |
+| `clay/bowls.jpg` | photo-1610701596007-11502861dcfa |
+| `ladder/tools.jpg` | photo-1504148455328-c376907d081c |
+
+CNX Pole still uses the studio’s own images already in this repo. Those are not Unsplash photos.
+
 ## Stack
 
 - Astro 5, `output: 'static'`

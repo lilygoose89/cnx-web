@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqList from '../components/FaqList.astro';
 import WorkCard from '../components/WorkCard.astro';
+import PathVisual from '../components/PathVisual.astro';
+import CnxlocalMock from '../components/CnxlocalMock.astro';
 import { work } from '../data/work';
 import { u } from '../lib/url';
 
@@ -18,31 +20,16 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
 >
   <section class="section section--hero">
     <div class="section-inner">
-      <div class="hero-layout">
-        <div class="stack stack--hero">
-          <p class="kicker">Chiang Mai</p>
-          <h1 class="hero-title">Websites for Chiang Mai businesses, built from your Google Maps listing.</h1>
-          <p class="lead">One business is chosen each month. A free site is a one-time build. The business then maintains it.</p>
-          <div class="hero-actions">
-            <a class="btn btn--mint" href={u('/free/')}>Claim a free website</a>
-            <a class="btn btn--outline-dark" href="#tiers">See the tiers</a>
-          </div>
+      <div class="stack stack--hero">
+        <p class="kicker">Chiang Mai</p>
+        <h1 class="hero-title">Websites for Chiang Mai businesses, built from your Google Maps listing.</h1>
+        <p class="lead">Your name, your photos, and a page people can send on LINE. We build it from the Google Maps listing you already have.</p>
+        <div class="hero-actions">
+          <a class="btn btn--mint" href={u('/free/')}>Claim a free website</a>
+          <a class="btn btn--outline-dark" href="#tiers">See the tiers</a>
         </div>
-        <figure class="photo-well">
-          <div class="photo-well-art">
-            <img
-              src={u('/work/shots/mango-door.png')}
-              alt="Screenshot of Mango Door, a fictional cafe sample site, in its own green and mango colors."
-              width="1280"
-              height="800"
-            />
-          </div>
-          <figcaption>
-            Screenshot of a sample site, Mango Door, a fictional cafe.
-            <a href={u('/sample/mango-door/')}>Open it</a>
-          </figcaption>
-        </figure>
       </div>
+      <PathVisual />
 
       <div class="flow" aria-label="From a Google Maps listing to a website">
         <article class="flow-step">
@@ -73,14 +60,27 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
   <section class="section" id="work">
     <div class="section-inner stack">
       <p class="kicker">Work</p>
-      <h2>Their brand, not ours.</h2>
+      <h2>Your colors, not ours.</h2>
       <p class="lead">
-        A client site keeps its own colors and type. These cards are only a neutral frame and a screenshot. Open one and the CNX Web header is gone.
+        The page uses your name, your photos, and your colors. We sign it with one small line.
       </p>
       <div class="work-grid work-grid--3">
         {strip.map((item) => <WorkCard item={item} />)}
       </div>
       <a class="btn btn--outline-dark" href={u('/work/')}>All the work</a>
+    </div>
+  </section>
+
+  <section class="section" id="listing">
+    <div class="section-inner stack">
+      <h2>Next to a CNXlocal listing</h2>
+      <p class="lead">A free site sits beside a listing on CNXlocal. This is what that pair looks like.</p>
+      <CnxlocalMock
+        name="Mango Door"
+        category="Cafe · Chiang Mai"
+        line="Coffee, a rice plate, and mango when it is in season. Open every day until 16:00."
+        photo="/samples/mango/interior.jpg"
+      />
     </div>
   </section>
 

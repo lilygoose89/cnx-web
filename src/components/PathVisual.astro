@@ -1,0 +1,25 @@
+---
+import { u } from '../lib/url';
+---
+
+<div class="path-visual" aria-label="A Google Maps listing becomes a page, then LINE and WhatsApp">
+  <article class="maps-card">
+    <img src={u('/samples/mango/interior.jpg')} alt="" width="640" height="400" />
+    <div class="maps-card-body">
+      <p class="maps-kicker">Google Maps</p>
+      <h3>Your business</h3>
+      <p>The name, hours, and photos already on your listing.</p>
+    </div>
+  </article>
+  <p class="path-arrow" aria-hidden="true">→</p>
+  <article class="mini-phone">
+    <p>Your site</p>
+    <strong>Your name</strong>
+    <span>Hours, a photo, and one tap to reach you.</span>
+  </article>
+  <p class="path-arrow" aria-hidden="true">→</p>
+  <div class="path-apps" aria-label="Message buttons">
+    <span>LINE</span>
+    <span>WhatsApp</span>
+  </div>
+</div>

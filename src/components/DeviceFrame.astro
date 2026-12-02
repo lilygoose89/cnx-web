@@ -3,12 +3,13 @@ import { u } from '../lib/url';
 
 interface Props {
   src: string;
+  phone?: string;
   alt: string;
   address: string;
   href?: string;
 }
 
-const { src, alt, address, href } = Astro.props;
+const { src, alt, address, href, phone } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
@@ -19,5 +20,8 @@ const Tag = href ? 'a' : 'div';
     <i aria-hidden="true"></i>
     <span>{address}</span>
   </span>
-  <img src={u(src)} alt={alt} width="1280" height="800" />
+  <picture>
+    {phone && <source media="(max-width: 600px)" srcset={u(phone)} />}
+    <img src={u(src)} alt={alt} width="1280" height="800" />
+  </picture>
 </Tag>

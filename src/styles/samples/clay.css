@@ -67,6 +67,12 @@ body.clay-body a {
   padding: 1.5rem 1.1rem 2rem;
 }
 
+.clay-hero img {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+}
+
 .clay-hero h1 {
   font-size: clamp(3.4rem, 12vw, 7rem);
   margin: 0;
@@ -140,6 +146,24 @@ body.clay-body a {
   }
 
   .clay-room {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.clay-gallery {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.clay-gallery img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .clay-gallery {
     grid-template-columns: 1.1fr 0.9fr;
   }
 }

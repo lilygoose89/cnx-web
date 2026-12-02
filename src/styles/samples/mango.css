@@ -89,10 +89,16 @@ body.mango-body a {
 
 .mango-hero {
   display: grid;
-  gap: 1.5rem;
-  padding: 2.5rem 1.25rem 3rem;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem 1.75rem;
   background: #234237;
   color: #fbf6ee;
+}
+
+.mango-hero img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
 }
 
 body.mango-body .mango-hero h1,
@@ -218,6 +224,31 @@ body.mango-body .mango-hero p {
 
 .mango-hours td:last-child {
   text-align: right;
+}
+
+.mango-shots {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mango-shots img,
+.mango-gallery img {
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.mango-gallery {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .mango-shots,
+  .mango-gallery {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
 }
 
 .mango-map {

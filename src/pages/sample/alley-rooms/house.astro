@@ -1,5 +1,6 @@
 ---
 import AlleyLayout from '../../../components/samples/AlleyLayout.astro';
+import { u } from '../../../lib/url';
 ---
 
 <AlleyLayout
@@ -11,10 +12,10 @@ import AlleyLayout from '../../../components/samples/AlleyLayout.astro';
     <h1>The house</h1>
     <div class="alley-split">
       <div>
-        <p>A custom sample is allowed to sound like a place, not like a directory card. This one is a short stair, a kettle, and three rooms. None of it is a building you can visit.</p>
-        <p>There is no owner’s name, because inventing a host would look like a real person. Breakfast in the story is fruit and coffee. It is not a claim about a kitchen.</p>
+        <p>A short stair, a kettle, and three rooms. Breakfast is fruit and coffee, set out until 10:00.</p>
+        <p>The alley is quiet after dark. Shoes stay by the door.</p>
       </div>
-      <div class="alley-map">A linen stair and a navy hall. Drawn for the sample, not photographed.</div>
+      <img src={u('/samples/alley/bed.jpg')} alt="A made bed in a small room" width="1400" height="933" />
     </div>
   </main>
 </AlleyLayout>

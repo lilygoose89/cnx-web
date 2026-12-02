@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+import CnxlocalMock from '../components/CnxlocalMock.astro';
 import { u } from '../lib/url';
 ---
 
@@ -48,6 +49,12 @@ import { u } from '../lib/url';
         </div>
       </dl>
       <p class="form-help">Not set: hosting, SSL, languages, and revisions. They are not a silent “yes”.</p>
+      <CnxlocalMock
+        name="Ladder & Latch"
+        category="Home repair · Chiang Mai"
+        line="Small jobs around the house. Monday to Saturday, 09:00–17:00."
+        photo="/samples/ladder/tools.jpg"
+      />
       <p><a href={u('/work/cnxpole/')}>CNX Pole</a> is a separate draft of a real studio, not a finished free launch.</p>
     </div>
   </section>
@@ -82,8 +89,8 @@ import { u } from '../lib/url';
           submit="Submit application"
           consent={`I agree that CNX Web may use this application to reply and to consider the business for a free site. <a href="${u('/privacy/')}">Privacy notice</a>.`}
           fields={[
+            { id: 'maps-url', name: 'maps_url', label: 'Google Maps link', type: 'url', required: true },
             { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true },
-            { id: 'maps-url', name: 'maps_url', label: 'Google Maps link', type: 'url' },
             { id: 'contact-name', name: 'contact_name', label: 'Your name', autocomplete: 'name', required: true },
             { id: 'reach', name: 'reach', label: 'LINE or WhatsApp', required: true },
             {

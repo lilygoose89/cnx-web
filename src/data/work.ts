@@ -5,131 +5,165 @@ export interface WorkItem {
   slug: string;
   name: string;
   trade: string;
+  category: 'food' | 'wellness' | 'classes' | 'stays' | 'services';
   kind: WorkKind;
   tier: Tier;
   summary: string;
   pages: string;
   languages: string;
   address: string;
-  shows: string;
+  youGet: string;
   liveHref: string;
   desktop: string;
   phone: string;
-  /** Address painted in the browser frame. Not a real domain. */
   frameAddress: string;
+  photo: string;
+  mapsHours: string;
+  mapsAddress: string;
+  cta: { href: string; label: string };
 }
 
 export const work: WorkItem[] = [
   {
-    slug: 'ladder-latch',
-    name: 'Ladder & Latch',
-    trade: 'Home repair',
-    kind: 'sample',
-    tier: 'free',
-    summary:
-      'A fictional handyman, on the free directory template: one page, the facts from a listing, and a way to get in touch.',
-    pages: '1 directory page',
-    languages: 'English. Languages for the free tier are not set.',
-    address: 'ladder-and-latch.[our-domain]',
-    shows: 'The free tier stays a directory page. It does not grow a custom layout.',
-    liveHref: '/sample/ladder-latch/',
-    desktop: '/work/shots/ladder-latch.png',
-    phone: '/work/shots/ladder-latch-phone.png',
-    frameAddress: 'ladder-and-latch.[our-domain]',
-  },
-  {
     slug: 'mango-door',
     name: 'Mango Door',
     trade: 'Cafe',
+    category: 'food',
     kind: 'sample',
     tier: 'basic',
-    summary:
-      'A fictional cafe. Five pages, its own menu and hours, and an English / Thai switch. Not a real shop.',
+    summary: 'A cafe page with the menu, the hours, and a way to message the shop. English and Thai.',
     pages: '5 pages · home, menu, about, visit, contact',
-    languages: 'English and Thai. Sample copy, not a translator’s pass.',
+    languages: 'English and Thai on this sample. Which languages Basic includes is not set.',
     address: 'A custom domain is part of Basic. The domain name is not chosen.',
-    shows: 'Basic is the business’s own site: several pages, and more than one language.',
+    youGet: 'Your menu, your photos, and your hours, in your colors.',
     liveHref: '/sample/mango-door/',
     desktop: '/work/shots/mango-door.png',
     phone: '/work/shots/mango-door-phone.png',
     frameAddress: 'mangodoor.example',
+    photo: '/samples/mango/interior.jpg',
+    mapsHours: 'Open · 08:00–16:00',
+    mapsAddress: '18/4 Soi Arak, Chiang Mai',
+    cta: { href: '/contact/', label: 'Ask about a Basic site like this' },
   },
   {
     slug: 'jasmine-hour',
     name: 'Jasmine Hour',
     trade: 'Massage',
+    category: 'wellness',
     kind: 'sample',
     tier: 'basic',
-    summary:
-      'A fictional massage shop. Quiet layout, five pages, English and Thai. Not a clinic, and not a real shop.',
+    summary: 'A massage shop page: treatments, hours, and how to book a time on LINE.',
     pages: '5 pages · home, treatments, about, visit, contact',
-    languages: 'English and Thai. Sample copy.',
+    languages: 'English and Thai on this sample. Which languages Basic includes is not set.',
     address: 'A custom domain is part of Basic. The domain name is not chosen.',
-    shows: 'The same Basic shape as the cafe, with completely different type, color, and layout.',
+    youGet: 'Your treatments and your prices, with a quiet page that is not the cafe layout.',
     liveHref: '/sample/jasmine-hour/',
     desktop: '/work/shots/jasmine-hour.png',
     phone: '/work/shots/jasmine-hour-phone.png',
     frameAddress: 'jasminehour.example',
-  },
-  {
-    slug: 'alley-rooms',
-    name: 'Alley Rooms',
-    trade: 'Guesthouse',
-    kind: 'sample',
-    tier: 'custom',
-    summary:
-      'A fictional guesthouse. A custom layout for rooms and a stay, not the directory template and not the five-page Basic shape.',
-    pages: '4 pages · home, rooms, the house, visit',
-    languages: 'English on this sample. Custom languages are not set.',
-    address: 'Custom domain handling is not set for the Custom tier.',
-    shows: 'Custom can leave the template: a night-colored house site, with rooms instead of a listing.',
-    liveHref: '/sample/alley-rooms/',
-    desktop: '/work/shots/alley-rooms.png',
-    phone: '/work/shots/alley-rooms-phone.png',
-    frameAddress: 'alleyrooms.example',
-  },
-  {
-    slug: 'sunday-clay',
-    name: 'Sunday Clay',
-    trade: 'Pottery class',
-    kind: 'sample',
-    tier: 'custom',
-    summary:
-      'A fictional pottery studio. Classes, the room, and how to visit, set in type that is not the directory template.',
-    pages: '4 pages · home, classes, the room, visit',
-    languages: 'English on this sample. Custom languages are not set.',
-    address: 'Custom domain handling is not set for the Custom tier.',
-    shows: 'A second custom voice, so Custom does not mean one house style.',
-    liveHref: '/sample/sunday-clay/',
-    desktop: '/work/shots/sunday-clay.png',
-    phone: '/work/shots/sunday-clay-phone.png',
-    frameAddress: 'sundayclay.example',
+    photo: '/samples/jasmine/spa.jpg',
+    mapsHours: 'Open · 10:00–20:00',
+    mapsAddress: 'Soi Banyan, Chiang Mai',
+    cta: { href: '/contact/', label: 'Ask about a Basic site like this' },
   },
   {
     slug: 'cnxpole',
     name: 'CNX Pole',
     trade: 'Pole studio',
+    category: 'wellness',
     kind: 'draft',
     tier: 'free',
-    summary:
-      'A real Chiang Mai studio. This page is a draft example. The owner has not approved it, and it is not a launch.',
+    summary: 'A real Chiang Mai studio. The page is a draft. The owner has not approved it.',
     pages: '1 long page · schedule, prices, visit',
     languages: 'English, with a few Thai lines from the studio’s own public posts.',
     address: 'Drafted as a free-site example. The public address is not chosen.',
-    shows: 'A real business can keep its own pink, photos, and type. CNX Web does not recolor it.',
+    youGet: 'The studio keeps its own pink, photos, and type. We do not recolor it.',
     liveHref: '/sites/cnxpole/',
     desktop: '/work/shots/cnxpole.png',
     phone: '/work/shots/cnxpole-phone.png',
     frameAddress: 'cnxpole.[our-domain]',
+    photo: '/sites/cnxpole/studio-cover.png',
+    mapsHours: 'See the weekly schedule',
+    mapsAddress: '2nd floor, Chiang Mai Night Bazaar',
+    cta: { href: '/free/', label: 'Claim a free website' },
+  },
+  {
+    slug: 'sunday-clay',
+    name: 'Sunday Clay',
+    trade: 'Pottery class',
+    category: 'classes',
+    kind: 'sample',
+    tier: 'basic',
+    summary: 'A class page: what is on this week, what to bring, and where the room is.',
+    pages: '4 pages · home, classes, the room, visit',
+    languages: 'English on this sample. Which languages Basic includes is not set.',
+    address: 'A custom domain is part of Basic. The domain name is not chosen.',
+    youGet: 'The week’s classes, with photos of the work, in the studio’s own type.',
+    liveHref: '/sample/sunday-clay/',
+    desktop: '/work/shots/sunday-clay.png',
+    phone: '/work/shots/sunday-clay-phone.png',
+    frameAddress: 'sundayclay.example',
+    photo: '/samples/clay/wheel.jpg',
+    mapsHours: 'Classes on the weekly list',
+    mapsAddress: 'Chiang Mai',
+    cta: { href: '/contact/', label: 'Ask about a Basic site like this' },
+  },
+  {
+    slug: 'alley-rooms',
+    name: 'Alley Rooms',
+    trade: 'Guesthouse',
+    category: 'stays',
+    kind: 'sample',
+    tier: 'custom',
+    summary: 'A guesthouse site with rooms, a photo gallery, a map, and a booking panel.',
+    pages: '5 pages · home, rooms, the house, book, visit',
+    languages: 'English on this sample. Languages for Custom are not set.',
+    address: 'Custom domain handling is not set for the Custom tier.',
+    youGet: 'More than a directory page: rooms, a gallery, a map, and a booking panel.',
+    liveHref: '/sample/alley-rooms/',
+    desktop: '/work/shots/alley-rooms.png',
+    phone: '/work/shots/alley-rooms-phone.png',
+    frameAddress: 'alleyrooms.example',
+    photo: '/samples/alley/exterior.jpg',
+    mapsHours: 'Check-in from 14:00',
+    mapsAddress: 'A quiet soi, Chiang Mai',
+    cta: { href: '/custom/', label: 'Ask about a custom build like this' },
+  },
+  {
+    slug: 'ladder-latch',
+    name: 'Ladder & Latch',
+    trade: 'Home repair',
+    category: 'services',
+    kind: 'sample',
+    tier: 'free',
+    summary: 'One page for a handyman: the jobs, the hours, and a number to call.',
+    pages: '1 directory page',
+    languages: 'English. Languages for the free tier are not set.',
+    address: 'ladder-and-latch.[our-domain]',
+    youGet: 'One page on a shared domain, built from the listing.',
+    liveHref: '/sample/ladder-latch/',
+    desktop: '/work/shots/ladder-latch.png',
+    phone: '/work/shots/ladder-latch-phone.png',
+    frameAddress: 'ladder-and-latch.[our-domain]',
+    photo: '/samples/ladder/tools.jpg',
+    mapsHours: 'Mon–Sat · 09:00–17:00',
+    mapsAddress: 'Chiang Mai city',
+    cta: { href: '/free/', label: 'Claim a free site like this' },
   },
 ];
+
+export const categoryLabel: Record<WorkItem['category'], string> = {
+  food: 'Food & drink',
+  wellness: 'Wellness',
+  classes: 'Classes',
+  stays: 'Stays',
+  services: 'Services',
+};
+
+export const categoryOrder: WorkItem['category'][] = ['food', 'wellness', 'classes', 'stays', 'services'];
 
 export const tierLabel: Record<Tier, string> = {
   free: 'Free',
   basic: 'Basic',
   custom: 'Custom',
 };
-
-export function bySlug(slug: string): WorkItem | undefined {
-  return work.find((item) => item.slug === slug);
-}

@@ -1,24 +1,47 @@
 ---
 import JasmineLayout from '../../../components/samples/JasmineLayout.astro';
 import { u } from '../../../lib/url';
+
+const rows = [
+  ['Thai massage', 'นวดแผนไทย', '60 min · ฿500'],
+  ['Foot massage', 'นวดเท้า', '45 min · ฿350'],
+  ['Herbal compress', 'ประคบสมุนไพร', '90 min · ฿900'],
+];
 ---
 
 <JasmineLayout
-  title="Jasmine Hour — fictional massage sample"
-  description="Jasmine Hour is a fictional Chiang Mai massage shop, a CNX Web Basic sample."
+  title="Jasmine Hour · Chiang Mai"
+  description="Thai massage, foot massage, and herbal compress. Open every day 10:00–20:00."
   page="home"
 >
   <main id="main" class="jasmine-hero" tabindex="-1">
-    <p data-lang="en">Sample · massage</p>
-    <p data-lang="th" lang="th" hidden>ตัวอย่าง · นวด</p>
+    <p data-lang="en">Massage · Chiang Mai</p>
+    <p data-lang="th" lang="th" hidden>นวด · เชียงใหม่</p>
     <hr class="jasmine-rule" />
     <h1>Jasmine Hour</h1>
-    <p data-lang="en">A quiet hour. Thai massage, feet, and a herbal compress. This shop is not real.</p>
-    <p data-lang="th" lang="th" hidden>หนึ่งชั่วโมงที่เงียบ นวดแผนไทย นวดเท้า และประคบสมุนไพร ร้านนี้ไม่มีอยู่จริง</p>
+    <p data-lang="en">A quiet hour. Thai massage, feet, and a herbal compress. Open every day 10:00–20:00.</p>
+    <p data-lang="th" lang="th" hidden>หนึ่งชั่วโมงที่เงียบ นวดแผนไทย นวดเท้า และประคบสมุนไพร เปิดทุกวัน 10:00–20:00</p>
     <hr class="jasmine-rule" />
     <a class="jasmine-btn" href={u('/sample/jasmine-hour/treatments/')}>
       <span data-lang="en">Treatments</span>
       <span data-lang="th" lang="th" hidden>คอร์ส</span>
     </a>
+    <div class="treat-home" data-shot>
+      {
+        rows.map(([en, th, meta]) => (
+          <article class="treat">
+            <strong>
+              <span data-lang="en">{en}</span>
+              <span data-lang="th" lang="th" hidden>{th}</span>
+            </strong>
+            <span>{meta}</span>
+          </article>
+        ))
+      }
+      <div class="jasmine-gallery">
+        <img src={u('/samples/jasmine/spa.jpg')} alt="Folded towels and a calm treatment room" width="1400" height="933" />
+        <img src={u('/samples/jasmine/massage.jpg')} alt="A person receiving a back massage" width="1400" height="933" />
+      </div>
+    </div>
   </main>
 </JasmineLayout>

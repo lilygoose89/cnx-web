@@ -3,6 +3,7 @@ import '@fontsource/oswald/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '../../../styles/samples/ladder.css';
 import SampleLayout from '../../../layouts/SampleLayout.astro';
+import { u } from '../../../lib/url';
 
 const jobs = [
   ['Tap washer', 'Replace a dripping washer. Sample visit.'],
@@ -28,12 +29,13 @@ const jobs = [
       <span>Chiang Mai · sample</span>
     </div>
     <h1>Small jobs around the house.</h1>
-    <p>One page, the way a free site reads: what they do, when, and how to reach them. This business is not real.</p>
+    <p>Taps, shelves, doors, and fans. Monday to Saturday, 09:00–17:00, inside Chiang Mai city.</p>
+    <img class="ladder-photo" src={u('/samples/ladder/tools.jpg')} alt="Hand tools laid out on a workbench" width="1400" height="831" />
     <a class="ladder-call" href="#reach">
       <span>Call</span>
-      <span>No real number</span>
+      <span>053 000 221</span>
     </a>
-    <div class="ladder-grid">
+    <div class="ladder-grid" data-shot>
       <table class="jobs">
         <thead>
           <tr>
@@ -54,14 +56,14 @@ const jobs = [
       </table>
       <aside class="ladder-side">
         <h2>Hours</h2>
-        <p>Sample hours: Monday to Saturday, 09:00–17:00.</p>
-        <p>Sample area: inside Chiang Mai city. Not a real beat.</p>
-        <p>Sample call-out, when the job is across town: ฿— on purpose, so this template does not invent a trades price that looks like CNX Web’s fee.</p>
+        <p>Monday to Saturday, 09:00–17:00.</p>
+        <p>Inside Chiang Mai city.</p>
+        <p>A job across town starts from ฿350 for the visit, then the work on top.</p>
       </aside>
     </div>
     <div class="ladder-map" id="reach">
-      <p>No map pin and no phone link. A real free site would use the owner’s Google Maps link and their number.</p>
+      <p>Call 053 000 221. We text back if we are already on a job.</p>
     </div>
-    <p class="ladder-foot">Ladder & Latch is fictional. It is the directory template for the free tier, not a client.</p>
+    <p class="ladder-foot">Ladder & Latch · Chiang Mai · taps, shelves, doors, fans.</p>
   </main>
 </SampleLayout>

@@ -1,0 +1,29 @@
+---
+import AlleyLayout from '../../../components/samples/AlleyLayout.astro';
+---
+
+<AlleyLayout
+  title="Book — Alley Rooms"
+  description="Request nights at Alley Rooms. We confirm on LINE."
+  page="book"
+>
+  <main id="main" class="alley-wrap" tabindex="-1">
+    <h1>Book</h1>
+    <p>Street room ฿900. Garden room ฿1,200. The top room ฿1,600. A night is check-in from 14:00, out by 11:00.</p>
+    <form class="book-panel" action="#" method="get" onsubmit="return false">
+      <label>Check in <input type="date" name="in" /></label>
+      <label>Check out <input type="date" name="out" /></label>
+      <label>Your LINE <input type="text" name="line" autocomplete="off" /></label>
+      <label>
+        Room
+        <select name="room">
+          <option>Street room · ฿900</option>
+          <option>Garden room · ฿1,200</option>
+          <option>The top room · ฿1,600</option>
+        </select>
+      </label>
+      <button type="submit">Request these dates</button>
+    </form>
+    <p>We reply on LINE the same day, if the room is free.</p>
+  </main>
+</AlleyLayout>

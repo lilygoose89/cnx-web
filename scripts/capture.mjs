@@ -34,6 +34,15 @@ const phone = await browser.newPage({
 async function shoot(page, href) {
   await page.goto(origin + href, { waitUntil: 'load', timeout: 30000 });
   await page.evaluate(() => document.fonts.ready);
+  const shot = page.locator('[data-shot]');
+  if (await shot.count()) {
+    await shot.first().evaluate((el) => {
+      const bar = document.querySelector('.client-header, .pole-header, .mango-bar, .jasmine-bar, .alley-bar, .clay-bar');
+      const offset = bar ? bar.getBoundingClientRect().height + 12 : 0;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo(0, Math.max(0, top));
+    });
+  }
   await page.waitForTimeout(250);
 }
 

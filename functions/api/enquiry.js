@@ -13,7 +13,7 @@
 const KINDS = new Set(['claim', 'contact', 'custom']);
 
 const REQUIRED = {
-  claim: ['business_name', 'contact_name', 'reach'],
+  claim: ['maps_url', 'business_name', 'contact_name', 'reach'],
   contact: ['name', 'reply', 'message'],
   custom: ['name', 'need'],
 };

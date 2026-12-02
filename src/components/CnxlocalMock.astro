@@ -1,0 +1,35 @@
+---
+import '@fontsource/source-serif-4/latin-400.css';
+import { u } from '../lib/url';
+
+interface Props {
+  name: string;
+  category: string;
+  line: string;
+  photo: string;
+}
+
+const { name, category, line, photo } = Astro.props;
+---
+
+<figure class="listing-pair">
+  <figcaption>Example of a CNXlocal listing, next to the site.</figcaption>
+  <div class="listing-pair-grid">
+    <article class="cnxlocal-mock">
+      <img src={u(photo)} alt="" width="640" height="400" />
+      <p class="cnxlocal-cat">{category}</p>
+      <h3>{name}</h3>
+      <p>{line}</p>
+      <span class="cnxlocal-rule" aria-hidden="true"></span>
+    </article>
+    <article class="site-mini">
+      <p class="maps-kicker">The site</p>
+      <h3>{name}</h3>
+      <p>Same name, your photos, and a way to message you. One small line says Built by CNX Web.</p>
+      <div class="chip-row" aria-label="Contact on the site">
+        <span>LINE</span>
+        <span>WhatsApp</span>
+      </div>
+    </article>
+  </div>
+</figure>

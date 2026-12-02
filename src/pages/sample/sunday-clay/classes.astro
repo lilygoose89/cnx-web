@@ -2,9 +2,9 @@
 import ClayLayout from '../../../components/samples/ClayLayout.astro';
 
 const classes = [
-  ['Sunday wheel', '10:00–13:00', 'A taster on the wheel. Sample price ฿650. Clay and firing in the story only.'],
-  ['Wednesday hands', '18:00–20:30', 'Hand-building, no wheel. Sample price ฿550.'],
-  ['Open bench', 'Saturday 14:00–17:00', 'For people who already know the room. Also fictional. Sample price ฿400.'],
+  ['Sunday wheel', '10:00–13:00', 'A first sit at the wheel. ฿650, clay and firing included.'],
+  ['Wednesday hands', '18:00–20:30', 'Hand-building, no wheel. ฿550.'],
+  ['Open bench', 'Saturday 14:00–17:00', 'For people who have already taken a class. ฿400.'],
 ];
 ---
 
@@ -15,7 +15,7 @@ const classes = [
 >
   <main id="main" class="clay-wrap" tabindex="-1">
     <h1>Classes</h1>
-    <p>None of these sessions are scheduled in real life.</p>
+    <p>Tell us on LINE which seat you want. We keep the groups small.</p>
     {
       classes.map(([name, when, note]) => (
         <article class="class-row">

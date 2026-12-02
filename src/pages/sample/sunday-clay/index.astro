@@ -4,15 +4,33 @@ import { u } from '../../../lib/url';
 ---
 
 <ClayLayout
-  title="Sunday Clay — fictional pottery sample"
-  description="Sunday Clay is a fictional Chiang Mai pottery studio, a CNX Web Custom sample."
+  title="Sunday Clay · Chiang Mai"
+  description="Wheel on Sunday morning, hand-building on Wednesday evening. Chiang Mai."
   page="home"
 >
   <main id="main" class="clay-hero" tabindex="-1">
     <div>
       <h1>Hands in the clay.</h1>
-      <p>A sample studio for a Sunday wheel class and a Wednesday hand-building evening. Not a real workshop.</p>
+      <p>Sunday wheel from 10:00. Wednesday hand-building from 18:00. Aprons are by the door.</p>
+      <a class="clay-stamp" href={u('/sample/sunday-clay/classes/')}>This week’s classes</a>
     </div>
-    <a class="clay-stamp" href={u('/sample/sunday-clay/classes/')}>This week’s sample classes</a>
+    <img src={u('/samples/clay/wheel.jpg')} alt="Hands shaping clay on a potter’s wheel" width="1400" height="933" />
   </main>
+  <section class="clay-wrap" data-shot>
+    <h2>This week</h2>
+    <article class="class-row">
+      <h2>Sunday wheel</h2>
+      <p>10:00–13:00 · ฿650</p>
+      <p>A first sit at the wheel. Clay and firing are included.</p>
+    </article>
+    <article class="class-row">
+      <h2>Wednesday hands</h2>
+      <p>18:00–20:30 · ฿550</p>
+      <p>Coils and slabs. No wheel.</p>
+    </article>
+    <div class="clay-gallery">
+      <img src={u('/samples/clay/bowls.jpg')} alt="Finished ceramic bowls on a wooden shelf" width="1400" height="933" />
+      <img src={u('/samples/clay/wheel.jpg')} alt="A potter’s wheel in the studio" width="1400" height="933" />
+    </div>
+  </section>
 </ClayLayout>

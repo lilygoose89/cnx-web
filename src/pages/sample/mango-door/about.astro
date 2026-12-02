@@ -1,5 +1,6 @@
 ---
 import MangoLayout from '../../../components/samples/MangoLayout.astro';
+import { u } from '../../../lib/url';
 ---
 
 <MangoLayout
@@ -13,12 +14,11 @@ import MangoLayout from '../../../components/samples/MangoLayout.astro';
       <span data-lang="th" lang="th" hidden>เกี่ยวกับ</span>
     </h1>
     <p data-lang="en">
-      Mango Door is a sample of a Basic site: a few pages, a menu, and a language switch. The person who would run it is also fictional. There is no founder to look up.
+      A small room, a short menu, and mango when the season is good. We open the door at 08:00 and close the kitchen at 16:00.
     </p>
     <p data-lang="th" lang="th" hidden>
-      มะม่วงดอร์เป็นตัวอย่างเว็บระดับเบสิก มีหลายหน้า มีเมนู และสลับภาษาได้ คนดูแลร้านก็เป็นตัวละครสมมติ
+      ห้องเล็ก เมนูสั้น และมะม่วงเมื่อถึงฤดู เปิดประตู 08:00 และปิดครัว 16:00
     </p>
-    <p data-lang="en">The green and the mango orange belong to this sample. They are not CNX Web’s colors.</p>
-    <p data-lang="th" lang="th" hidden>สีเขียวและสีมะม่วงเป็นของตัวอย่างนี้ ไม่ใช่สีของ CNX Web</p>
+    <img src={u('/samples/mango/interior.jpg')} alt="The cafe room, with tables by the window" width="1400" height="960" />
   </main>
 </MangoLayout>

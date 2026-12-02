@@ -23,4 +23,18 @@ const { title, description, showCta = false, ogImage } = Astro.props;
   <SiteFooter showCta={showCta} />
   <a class="btn btn--mint line-sticky" href={u('/contact/#line')}>LINE <span class="visually-hidden">placeholder</span></a>
   <ConsentBanner />
+  <script>
+    const hero = document.querySelector('.section--hero');
+    const button = document.querySelector('.line-sticky');
+    const narrow = window.matchMedia('(max-width: 47.99rem)');
+    if (hero && button instanceof HTMLElement) {
+      const watch = new IntersectionObserver(
+        ([entry]) => {
+          button.hidden = narrow.matches && entry.isIntersecting;
+        },
+        { threshold: 0.2 },
+      );
+      watch.observe(hero);
+    }
+  </script>
 </Document>

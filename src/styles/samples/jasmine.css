@@ -89,7 +89,25 @@ body.jasmine-body a {
 }
 
 .jasmine-hero {
-  padding: 4.5rem 0 3rem;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.jasmine-hero img,
+.jasmine-gallery img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+
+.jasmine-gallery {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.treat-home {
+  text-align: left;
+  margin-top: 1.5rem;
 }
 
 .jasmine-hero h1 {

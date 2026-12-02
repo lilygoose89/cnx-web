@@ -14,6 +14,7 @@ const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
 <article class="work-card">
   <DeviceFrame
     src={item.desktop}
+    phone={item.phone}
     alt={`Screenshot of the ${item.name} site`}
     address={item.frameAddress}
     href={`/work/${item.slug}/`}
@@ -24,7 +25,7 @@ const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
       <span class="tag">{kind}</span>
     </div>
     <h3>{item.name}</h3>
-    <p>{item.trade}. {item.pages}.</p>
+    <p>{item.youGet}</p>
     <a href={u(`/work/${item.slug}/`)}>Case study</a>
     <a href={u(item.liveHref)}>Open the site</a>
   </div>

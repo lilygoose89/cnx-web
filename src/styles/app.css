@@ -777,6 +777,11 @@ main:focus {
   color: var(--color-bg);
 }
 
+.site-footer .btn--mint,
+.site-footer .btn--mint:hover {
+  color: var(--color-dark);
+}
+
 .footer-cta {
   margin-bottom: 2rem;
 }
@@ -1400,6 +1405,10 @@ legend {
 @media (max-width: 47.99rem) {
   .site-footer {
     padding-bottom: 5.5rem;
+  }
+
+  .line-sticky[hidden] {
+    display: none;
   }
 }
 
