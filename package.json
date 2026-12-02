@@ -5,14 +5,20 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4477",
     "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0 --port 4477"
+    "build:preview": "PUBLIC_PREVIEW=true astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 4477",
+    "capture": "node scripts/capture.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/fraunces": "^5.3.0",
     "@fontsource/fredoka": "5.2.8",
     "@fontsource/ibm-plex-sans": "5.3.0",
     "@fontsource/ibm-plex-sans-thai": "5.3.0",
     "@fontsource/league-gothic": "5.3.0",
+    "@fontsource/lora": "^5.3.0",
     "@fontsource/oswald": "5.3.0",
+    "@fontsource/outfit": "^5.3.0",
     "@fontsource/permanent-marker": "5.3.0",
     "@fontsource/reenie-beanie": "5.3.0",
     "@fontsource/source-serif-4": "5.3.1",
@@ -23,5 +29,8 @@
       "esbuild",
       "sharp"
     ]
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

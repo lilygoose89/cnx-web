@@ -3,6 +3,7 @@ import '@fontsource/reenie-beanie/latin-400.css';
 import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-ext-400.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { u } from '../lib/url';
 
 const appliedInk = [
   ['--color-dark', '#00272b', 'Ink. Text, rules, footer, primary structure.'],
@@ -60,6 +61,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <li><a href="#objects">Objects</a></li>
         <li><a href="#chrome">Chrome</a></li>
         <li><a href="#stripped">Stripped</a></li>
+        <li><a href="#showcase">Showcase</a></li>
         <li><a href="#pages">Pages</a></li>
       </ul>
     </div>
@@ -185,7 +187,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <h3>Heading 3</h3>
         <h4>Heading 4</h4>
         <p class="lead">Lead at 1.0625rem, ink-mid, line-height 1.7.</p>
-        <p>Body at 1rem. A <a href="/build-tracker/">prose link</a> is ink with an underline. CNXlocal’s gold highlighter is not applied.</p>
+        <p>Body at 1rem. A <a href={u('/build-tracker/')}>prose link</a> is ink with an underline. CNXlocal’s gold highlighter is not applied.</p>
       </div>
       <p class="delta">
         <strong>Changed.</strong> The sample business template sets its h1 to clamp(2.6rem, 7vw, 4.25rem) so the name, hours, and contact fit on a phone. Marketing pages keep the full display scale.
@@ -256,6 +258,9 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <h2>Forms</h2>
       <p class="delta"><strong>Kept.</strong> .form-field, .form-label (League Gothic, uppercase, 0.78rem), .form-input (1rem, square, border #00272b26, 44px min-height), .form-help. The checkbox is an 18px ink square with a parchment tick, the same plain box CNXlocal uses on the shop form.</p>
       <p class="delta"><strong>Changed.</strong> .form-paper loses its shadow and gains a 1px ink border. Focus on fields is an ink outline, not teal.</p>
+      <p class="delta">
+        <strong>Added.</strong> Claim, contact, and custom forms post to <code>/api/enquiry</code>, a Cloudflare Pages Function that emails Brevo. Keys stay in the host’s env, not in git. The consent box is required. GitHub Pages does not run the function. A static preview tells you that before you send.
+      </p>
       <div class="specimen">
         <p class="kicker">Specimen, not a form</p>
         <div class="form-field">
@@ -309,17 +314,50 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <li>Organic and card radii, card-lift, form-paper shadow</li>
         <li>Teal instructional bands and phone-mock step sections</li>
       </ul>
-      <p class="delta">An atom that only existed for one CNXlocal page (cafe modal, map aside, cinema, shop puzzle, exit offer) was not ported. This draft has four pages.</p>
+      <p class="delta">An atom that only existed for one CNXlocal page (cafe modal, map aside, cinema, shop puzzle, exit offer) was not ported.</p>
+    </div>
+  </section>
+
+  <section class="section" id="showcase">
+    <div class="section-inner stack">
+      <h2>Showcase</h2>
+      <p>
+        <span class="status status--changed">Added</span>
+        How client work is shown, and why a client site is not wrapped in this header.
+      </p>
+      <p>
+        The marketing site is stylized on purpose: League Gothic, ink, mint, square edges, parchment. That is CNX Web. A client page inside <code>SiteHeader</code> would wear our brand. CNX Pole’s pink and Fredoka would fight the mint wordmark. So client work is not wrapped in the marketing chrome.
+      </p>
+      <h3>Three layers</h3>
+      <p>
+        <strong>Work index and case studies</strong> (<a href={u('/work/')}>/work/</a>, <a href={u('/work/mango-door/')}>/work/[slug]/</a>) use the normal CNX Web chrome. The card under a screenshot is white with an ink hairline. It is not tinted with the client’s color, and it is not tinted with mint. Mint stays on our own buttons. The shot sits in a plain browser frame (warm gray dots, not a brand color). The case study adds a phone frame and a short fact list: tier, pages, languages, the address pattern, and what the piece is there to show. The live site is not iframed. An iframe under a fixed header gives two scrollbars and makes the client look like a widget.
+      </p>
+      <p>
+        <strong>The site itself</strong> (<a href={u('/sample/')}>/sample/…</a> and <a href={u('/sites/cnxpole/')}>/sites/cnxpole/</a>) uses its own CSS. <code>SampleLayout</code> gives it a one-line parchment bar: a status, and “Built by CNX Web”, linking to the case study. The bar is ink on parchment, no mint fill, so it reads as a credit rather than a frame. CNX Pole keeps its own header, pink, and Fredoka. The old full-width draft banner is that thin bar, and it still says the owner has not approved the page.
+      </p>
+      <p>
+        <strong>Tiers are grouped, not skinned the same.</strong> Free is the directory template: one page of jobs, hours, and how to get in touch (<a href={u('/sample/ladder-latch/')}>Ladder & Latch</a>). Basic is about five pages, with the business’s own navigation and an English/Thai switch (<a href={u('/sample/mango-door/')}>Mango Door</a>, <a href={u('/sample/jasmine-hour/')}>Jasmine Hour</a>). Custom leaves that shape (<a href={u('/sample/alley-rooms/')}>Alley Rooms</a>, <a href={u('/sample/sunday-clay/')}>Sunday Clay</a>). The five demos are fictional and say so on the bar, the card, and the case study. Sample menu prices are labeled as samples. They are not CNX Web’s ฿— prices. There are no reviews and no ratings. CNX Pole stays because it was already the real draft. It is marked draft example, it is noindex with the rest of this site, and it is not presented as a launch.
+      </p>
+      <p class="delta">
+        <strong>Kept.</strong> Marketing pages still do not use gold, teal, coral, an editorial serif, or a photo hero. The home figure is a rendered screenshot of the Mango Door sample, not a street photograph and not the old drawn shopfront.
+      </p>
+      <p class="delta">
+        <strong>Changed.</strong> The tier block is three cards (mint, white, ink) instead of one dense comparison table. FAQ answers are cards, two tints, not a single open list. The review list on How we build is written. Turnaround is still a placeholder. The sole-proprietorship line is removed. It was not verified.
+      </p>
     </div>
   </section>
 
   <section class="section" id="pages">
     <div class="section-inner stack">
       <h2>Pages</h2>
-      <p><a href="/">Home</a> — what it is, how it works, three tiers, and the claim call to action. Facts only. Prices are ฿—.</p>
-      <p><a href="/claim/">Claim</a> — a form mockup. The component file says MOCKUP. The button does not submit.</p>
-      <p><a href="/sites/cnxpole/">CNX Pole</a> is the draft example linked from the customer site. The tracker stays out of the customer nav. Free addresses are written as yourbusiness.[our-domain] because no domain is chosen.</p>
-      <p>English-first. No analytics. Static output, so Kris can host the <code>dist/</code> folder on Cloudflare later.</p>
+      <p><a href={u('/')}>Home</a> — the offer, a screenshot, three tiers, a strip of work, and the questions. Prices are ฿—.</p>
+      <p><a href={u('/work/')}>Work</a> — the portfolio. Case studies live under it. <a href={u('/sample/')}>Samples</a> lists the five fictional sites without the case-study frame.</p>
+      <p><a href={u('/free/')}>Free</a> and <a href={u('/claim/')}>/claim/</a> — the application. The form posts to the Pages Function when that host is configured.</p>
+      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is the real-business draft. It stays out of the primary nav. Free addresses are still written as yourbusiness.[our-domain] because no domain is chosen.</p>
+      <p>
+        English-first. GA4 loads only after the cookie banner, and only if <code>PUBLIC_GA_MEASUREMENT_ID</code> is set. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
+      </p>
+      <p class="delta">This page stays noindex with the rest of the draft. The sitemap leaves it out.</p>
     </div>
   </section>
 </BaseLayout>

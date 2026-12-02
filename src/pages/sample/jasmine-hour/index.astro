@@ -1,0 +1,24 @@
+---
+import JasmineLayout from '../../../components/samples/JasmineLayout.astro';
+import { u } from '../../../lib/url';
+---
+
+<JasmineLayout
+  title="Jasmine Hour — fictional massage sample"
+  description="Jasmine Hour is a fictional Chiang Mai massage shop, a CNX Web Basic sample."
+  page="home"
+>
+  <main id="main" class="jasmine-hero" tabindex="-1">
+    <p data-lang="en">Sample · massage</p>
+    <p data-lang="th" lang="th" hidden>ตัวอย่าง · นวด</p>
+    <hr class="jasmine-rule" />
+    <h1>Jasmine Hour</h1>
+    <p data-lang="en">A quiet hour. Thai massage, feet, and a herbal compress. This shop is not real.</p>
+    <p data-lang="th" lang="th" hidden>หนึ่งชั่วโมงที่เงียบ นวดแผนไทย นวดเท้า และประคบสมุนไพร ร้านนี้ไม่มีอยู่จริง</p>
+    <hr class="jasmine-rule" />
+    <a class="jasmine-btn" href={u('/sample/jasmine-hour/treatments/')}>
+      <span data-lang="en">Treatments</span>
+      <span data-lang="th" lang="th" hidden>คอร์ส</span>
+    </a>
+  </main>
+</JasmineLayout>

@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ClaimForm from '../components/ClaimForm.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { u } from '../lib/url';
 ---
 
 <BaseLayout
   title="Claim a free website — CNX Web"
-  description="What a free CNX Web site includes, why one is given away each month, and a mock application form."
+  description="What a free CNX Web site includes, why one is given away each month, and the application form."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
@@ -38,12 +39,16 @@ import ClaimForm from '../components/ClaimForm.astro';
           <dd>Facebook, Instagram, WhatsApp, and LINE, in one place.</dd>
         </div>
         <div>
+          <dt>Shape</dt>
+          <dd>A directory page. <a href={u('/sample/ladder-latch/')}>Ladder & Latch</a> is the fictional example.</dd>
+        </div>
+        <div>
           <dt>After it is live</dt>
           <dd>The business maintains it. Managed for a year, for an upcharge (฿—).</dd>
         </div>
       </dl>
-      <p class="placeholder-flag">Placeholder: pages, hosting, SSL, languages, and revisions for the free tier are not set. They are marked Placeholder on the home tiers.</p>
-      <p><a href="/sites/cnxpole/">See the CNX Pole draft example</a></p>
+      <p class="form-help">Not set: hosting, SSL, languages, and revisions. They are not a silent “yes”.</p>
+      <p><a href={u('/work/cnxpole/')}>CNX Pole</a> is a separate draft of a real studio, not a finished free launch.</p>
     </div>
   </section>
 
@@ -63,16 +68,34 @@ import ClaimForm from '../components/ClaimForm.astro';
       <p class="placeholder-flag">
         Placeholder: what CNX Web offers a business that is not chosen — another month, Basic, or something else — is not decided.
       </p>
-      <p>Basic is the paid tier with a custom domain, multilingual pages, and about 5 pages. The price is ฿—. <a href="/custom/">Custom</a> is a separate full custom build, also ฿—.</p>
+      <p>Basic is the paid tier with a custom domain, multilingual pages, and about 5 pages. The price is ฿—. <a href={u('/custom/')}>Custom</a> is a separate full custom build, also ฿—.</p>
     </div>
   </section>
 
   <section class="section" id="apply">
     <div class="section-inner stack">
       <h2>Apply</h2>
-      <p class="lead">Six fields, then a consent line. The form is a mockup.</p>
+      <p class="lead">The fields below, then a consent line. The form posts when Cloudflare and Brevo are configured.</p>
       <div class="form-wrap">
-        <ClaimForm />
+        <EnquiryForm
+          kind="claim"
+          submit="Submit application"
+          consent={`I agree that CNX Web may use this application to reply and to consider the business for a free site. <a href="${u('/privacy/')}">Privacy notice</a>.`}
+          fields={[
+            { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true },
+            { id: 'maps-url', name: 'maps_url', label: 'Google Maps link', type: 'url' },
+            { id: 'contact-name', name: 'contact_name', label: 'Your name', autocomplete: 'name', required: true },
+            { id: 'reach', name: 'reach', label: 'LINE or WhatsApp', required: true },
+            {
+              id: 'language',
+              name: 'language',
+              label: 'Language',
+              type: 'select',
+              options: ['English', 'Thai', 'Thai and English'],
+            },
+            { id: 'business-type', name: 'business_type', label: 'Business type' },
+          ]}
+        />
       </div>
     </div>
   </section>

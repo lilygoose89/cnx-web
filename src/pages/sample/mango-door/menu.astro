@@ -1,0 +1,42 @@
+---
+import MangoLayout from '../../../components/samples/MangoLayout.astro';
+
+const items = [
+  ['Iced mango coffee', 'กาแฟมะม่วงเย็น', '฿80'],
+  ['Black coffee', 'กาแฟดำ', '฿50'],
+  ['Chicken khao soi', 'ข้าวซอยไก่', '฿90'],
+  ['Pork rice', 'ข้าวหมูย่าง', '฿80'],
+  ['Lime soda', 'โซดามะนาว', '฿45'],
+  ['Mango and sticky rice', 'ข้าวเหนียวมะม่วง', '฿70'],
+];
+---
+
+<MangoLayout
+  title="Menu — Mango Door"
+  description="Sample menu for Mango Door, a fictional cafe. These prices are not a real shop’s prices."
+  page="menu"
+>
+  <main id="main" class="mango-wrap" tabindex="-1">
+    <h1>
+      <span data-lang="en">Menu</span>
+      <span data-lang="th" lang="th" hidden>เมนู</span>
+    </h1>
+    <p data-lang="en">Sample prices for a shop that does not exist.</p>
+    <p data-lang="th" lang="th" hidden>ราคาตัวอย่างของร้านที่ไม่มีอยู่จริง</p>
+    <ul class="menu-list">
+      {
+        items.map(([en, th, price]) => (
+          <li>
+            <strong>
+              <span data-lang="en">{en}</span>
+              <span data-lang="th" lang="th" hidden>
+                {th}
+              </span>
+            </strong>
+            <span>{price}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</MangoLayout>

@@ -1,4 +1,6 @@
 ---
+import { u } from '../lib/url';
+
 interface Props {
   showCta?: boolean;
 }
@@ -13,7 +15,7 @@ const { showCta = false } = Astro.props;
         <div class="footer-cta stack">
           <h2>Claim a free website.</h2>
           <p class="lead">One business is chosen each month.</p>
-          <a class="btn btn--mint" href="/free/">
+          <a class="btn btn--mint" href={u('/free/')}>
             Claim a free website
           </a>
         </div>
@@ -22,14 +24,12 @@ const { showCta = false } = Astro.props;
     {showCta && <hr class="footer-rule" />}
     <div class="footer-grid">
       <div>
-        <a class="wordmark" href="/">
+        <a class="wordmark" href={u('/')}>
           <span class="mark" aria-hidden="true"></span>
           CNX Web
         </a>
-        <p>CNX Web. Registered Thai sole proprietorship.</p>
-        <p>
-          The web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>.
-        </p>
+        <p>The web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>, run by Lily and Kris Szabo.</p>
+        <p>The legal entity is not stated on this site.</p>
         <div class="lang-switch">
           <button type="button" aria-current="true">EN</button>
           <button type="button" disabled>TH</button>
@@ -38,18 +38,19 @@ const { showCta = false } = Astro.props;
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">
-          <li><a href="/free/">Free website</a></li>
-          <li><a href="/custom/">Custom</a></li>
-          <li><a href="/how-we-build/">How we build</a></li>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="/sites/cnxpole/">Draft example</a></li>
-          <li><a href="/privacy/">Privacy notice</a></li>
-          <li><a href="/build-tracker/">Build tracker</a></li>
+          <li><a href={u('/work/')}>Work</a></li>
+          <li><a href={u('/sample/')}>Fictional samples</a></li>
+          <li><a href={u('/free/')}>Free website</a></li>
+          <li><a href={u('/custom/')}>Custom</a></li>
+          <li><a href={u('/how-we-build/')}>How we build</a></li>
+          <li><a href={u('/faq/')}>FAQ</a></li>
+          <li><a href={u('/contact/')}>Contact</a></li>
+          <li><a href={u('/privacy/')}>Privacy notice</a></li>
+          <li><a href={u('/build-tracker/')}>Build tracker</a></li>
         </ul>
       </nav>
       <p>
-        Design draft. Forms do not submit. Prices marked ฿— are placeholders. The web address is written as yourbusiness.[our-domain] because the domain is not chosen.
+        Design draft. Prices marked ฿— are placeholders. The web address is written as yourbusiness.[our-domain] because the domain is not chosen. Forms reach an inbox only after a Cloudflare Pages deploy with Brevo configured. Pages stay noindex until launch.
       </p>
     </div>
   </div>

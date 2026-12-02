@@ -1,0 +1,42 @@
+---
+import MangoLayout from '../../../components/samples/MangoLayout.astro';
+---
+
+<MangoLayout
+  title="Visit — Mango Door"
+  description="Sample hours and a fake address for Mango Door. There is no map pin because the cafe is fictional."
+  page="visit"
+>
+  <main id="main" class="mango-wrap" tabindex="-1">
+    <h1>
+      <span data-lang="en">Visit</span>
+      <span data-lang="th" lang="th" hidden>มาที่ร้าน</span>
+    </h1>
+    <div class="visit-grid">
+      <div class="mango-panel">
+        <table class="mango-hours">
+          <tbody>
+            <tr>
+              <td>
+                <span data-lang="en">Every day</span>
+                <span data-lang="th" lang="th" hidden>ทุกวัน</span>
+              </td>
+              <td>08:00–16:00</td>
+            </tr>
+            <tr>
+              <td>
+                <span data-lang="en">Sample address</span>
+                <span data-lang="th" lang="th" hidden>ที่อยู่ตัวอย่าง</span>
+              </td>
+              <td>18/4 Soi Arak</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mango-map">
+        <p data-lang="en">No map pin. This door is not real.</p>
+        <p data-lang="th" lang="th" hidden>ไม่มีหมุดแผนที่ เพราะร้านนี้ไม่มีจริง</p>
+      </div>
+    </div>
+  </main>
+</MangoLayout>

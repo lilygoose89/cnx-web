@@ -1,11 +1,13 @@
 ---
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+import { isHere, u } from '../lib/url';
+
+const path = Astro.url.pathname;
 
 const links = [
+  { href: '/work/', label: 'Work' },
   { href: '/free/', label: 'Free' },
   { href: '/custom/', label: 'Custom' },
   { href: '/how-we-build/', label: 'How we build' },
-  { href: '/sites/cnxpole/', label: 'Example' },
   { href: '/contact/', label: 'Contact' },
 ];
 ---
@@ -13,7 +15,7 @@ const links = [
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <a class="wordmark" href={u('/')} aria-current={isHere(path, u('/')) ? 'page' : undefined}>
         <span class="mark" aria-hidden="true"></span>
         CNX Web
       </a>
@@ -24,14 +26,14 @@ const links = [
         {
           links.map((link) => (
             <li>
-              <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+              <a href={u(link.href)} aria-current={isHere(path, u(link.href)) ? 'page' : undefined}>
                 {link.label}
               </a>
             </li>
           ))
         }
       </ul>
-      <a class="btn btn--mint btn--sm" href="/free/" aria-current={path === '/free/' ? 'page' : undefined}>
+      <a class="btn btn--mint btn--sm" href={u('/free/')} aria-current={isHere(path, u('/free/')) ? 'page' : undefined}>
         Claim a free website
       </a>
     </nav>
@@ -46,7 +48,7 @@ const links = [
             {
               links.map((link) => (
                 <li>
-                  <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                  <a href={u(link.href)} aria-current={isHere(path, u(link.href)) ? 'page' : undefined}>
                     {link.label}
                   </a>
                 </li>
@@ -54,7 +56,7 @@ const links = [
             }
           </ul>
         </nav>
-        <a class="btn btn--mint btn--sm" href="/free/" aria-current={path === '/free/' ? 'page' : undefined}>
+        <a class="btn btn--mint btn--sm" href={u('/free/')} aria-current={isHere(path, u('/free/')) ? 'page' : undefined}>
           Claim a free website
         </a>
       </div>

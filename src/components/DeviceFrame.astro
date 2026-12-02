@@ -1,0 +1,23 @@
+---
+import { u } from '../lib/url';
+
+interface Props {
+  src: string;
+  alt: string;
+  address: string;
+  href?: string;
+}
+
+const { src, alt, address, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class="device" href={href ? u(href) : undefined}>
+  <span class="device-bar">
+    <i aria-hidden="true"></i>
+    <i aria-hidden="true"></i>
+    <i aria-hidden="true"></i>
+    <span>{address}</span>
+  </span>
+  <img src={u(src)} alt={alt} width="1280" height="800" />
+</Tag>

@@ -1,0 +1,104 @@
+---
+import { isPreview } from '../config';
+
+interface Field {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'url' | 'email' | 'textarea' | 'select';
+  autocomplete?: string;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+  help?: string;
+}
+
+interface Props {
+  kind: 'claim' | 'contact' | 'custom';
+  fields: Field[];
+  submit: string;
+  consent: string;
+}
+
+const { kind, fields, submit, consent } = Astro.props;
+const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+
+<form class="form-paper" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
+  <input type="hidden" name="kind" value={kind} />
+  <input type="hidden" name="back" value={back} />
+  <div class="visually-hidden" aria-hidden="true">
+    <label for={`${kind}-company-website`}>Company website</label>
+    <input id={`${kind}-company-website`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    isPreview ? (
+      <div class="callout">
+        <p>
+          <strong>Static preview.</strong> This form is wired for Cloudflare Pages. GitHub Pages does not run that function, so a send from this preview does not reach an inbox.
+        </p>
+      </div>
+    ) : (
+      <p class="form-help">
+        Sends when this site is on Cloudflare Pages and the Brevo variables are set. A static preview has no inbox of its own.
+      </p>
+    )
+  }
+
+  {
+    fields.map((field) => (
+      <div class="form-field">
+        <label class="form-label" for={field.id}>
+          {field.label}
+          {field.required && (
+            <span class="req" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
+        </label>
+        {field.type === 'textarea' ? (
+          <textarea
+            class="form-input"
+            id={field.id}
+            name={field.name}
+            rows={4}
+            required={field.required}
+            placeholder={field.placeholder || ' '}
+          />
+        ) : field.type === 'select' ? (
+          <select class="form-input" id={field.id} name={field.name} required={field.required}>
+            <option value="">Choose</option>
+            {field.options?.map((option) => <option>{option}</option>)}
+          </select>
+        ) : (
+          <input
+            class="form-input"
+            id={field.id}
+            name={field.name}
+            type={field.type || 'text'}
+            autocomplete={field.autocomplete}
+            required={field.required}
+            placeholder={field.placeholder || ' '}
+            spellcheck={field.type === 'url' ? 'false' : undefined}
+            inputmode={field.type === 'url' ? 'url' : undefined}
+          />
+        )}
+        {field.help && <p class="form-help">{field.help}</p>}
+      </div>
+    ))
+  }
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>
+      <Fragment set:html={consent} />
+    </span>
+  </label>
+
+  <div class="stack">
+    <button class="btn btn--mint" type="submit">{submit}</button>
+    <p class="form-help">The consent box is required. The message is not stored in this static site.</p>
+  </div>
+</form>

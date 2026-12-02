@@ -1,0 +1,49 @@
+---
+import '@fontsource/permanent-marker/latin-400.css';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-600.css';
+import '../../styles/samples/clay.css';
+import SampleLayout from '../../layouts/SampleLayout.astro';
+import { u } from '../../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'classes' | 'room' | 'visit';
+}
+
+const { title, description, page } = Astro.props;
+const links = [
+  ['home', '/sample/sunday-clay/', 'Sunday Clay'],
+  ['classes', '/sample/sunday-clay/classes/', 'Classes'],
+  ['room', '/sample/sunday-clay/room/', 'The room'],
+  ['visit', '/sample/sunday-clay/visit/', 'Visit'],
+] as const;
+---
+
+<SampleLayout
+  title={title}
+  description={description}
+  bodyClass="clay-body"
+  themeColor="#f6efe8"
+  credit="Fictional sample · not a real studio"
+  caseHref="/work/sunday-clay/"
+  ogImage="/work/shots/sunday-clay.png"
+>
+  <header class="client-header clay-bar">
+    <a class="clay-logo" href={u('/sample/sunday-clay/')}>Sunday Clay</a>
+    <nav aria-label="Sunday Clay">
+      {
+        links.map(([id, href, label]) => (
+          <a href={u(href)} aria-current={id === page ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </header>
+  <slot />
+  <footer class="clay-foot">
+    <p>Sunday Clay is fictional. Classes are not on a real calendar. No reviews, no teacher names, no phone.</p>
+  </footer>
+</SampleLayout>

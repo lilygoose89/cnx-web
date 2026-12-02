@@ -1,0 +1,67 @@
+---
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '../../../styles/samples/ladder.css';
+import SampleLayout from '../../../layouts/SampleLayout.astro';
+
+const jobs = [
+  ['Tap washer', 'Replace a dripping washer. Sample visit.'],
+  ['Shelf', 'Hang a straight shelf on a solid wall.'],
+  ['Sink', 'Clear a slow kitchen sink. Not a renovation.'],
+  ['Door', 'Plane a door that sticks, or adjust the latch.'],
+  ['Fan', 'Swap a ceiling fan that already has a point.'],
+];
+---
+
+<SampleLayout
+  title="Ladder & Latch — fictional home-repair sample"
+  description="Ladder & Latch is a fictional Chiang Mai handyman, the CNX Web free directory template."
+  bodyClass="ladder-body"
+  themeColor="#f4f1ea"
+  credit="Fictional sample · free directory template"
+  caseHref="/work/ladder-latch/"
+  ogImage="/work/shots/ladder-latch.png"
+>
+  <main id="main" class="ladder" tabindex="-1">
+    <div class="ladder-top">
+      <a class="ladder-brand" href="#main">Ladder & Latch</a>
+      <span>Chiang Mai · sample</span>
+    </div>
+    <h1>Small jobs around the house.</h1>
+    <p>One page, the way a free site reads: what they do, when, and how to reach them. This business is not real.</p>
+    <a class="ladder-call" href="#reach">
+      <span>Call</span>
+      <span>No real number</span>
+    </a>
+    <div class="ladder-grid">
+      <table class="jobs">
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>What it means</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            jobs.map(([name, note]) => (
+              <tr>
+                <td>{name}</td>
+                <td>{note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <aside class="ladder-side">
+        <h2>Hours</h2>
+        <p>Sample hours: Monday to Saturday, 09:00–17:00.</p>
+        <p>Sample area: inside Chiang Mai city. Not a real beat.</p>
+        <p>Sample call-out, when the job is across town: ฿— on purpose, so this template does not invent a trades price that looks like CNX Web’s fee.</p>
+      </aside>
+    </div>
+    <div class="ladder-map" id="reach">
+      <p>No map pin and no phone link. A real free site would use the owner’s Google Maps link and their number.</p>
+    </div>
+    <p class="ladder-foot">Ladder & Latch is fictional. It is the directory template for the free tier, not a client.</p>
+  </main>
+</SampleLayout>

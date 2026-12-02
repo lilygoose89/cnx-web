@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { work, type Tier } from '../../data/work';
+import { u } from '../../lib/url';
+
+const groups: { tier: Tier; title: string; note: string }[] = [
+  {
+    tier: 'free',
+    title: 'Free',
+    note: 'One directory page on a shared domain. The handyman below is the template. CNX Pole is a real draft, filed further down, not a signed free launch.',
+  },
+  {
+    tier: 'basic',
+    title: 'Basic',
+    note: 'About five pages, a custom domain, and more than one language. Each sample wears its own brand.',
+  },
+  {
+    tier: 'custom',
+    title: 'Custom',
+    note: 'A layout that is not the directory template and not the five-page Basic shape.',
+  },
+];
+---
+
+<BaseLayout
+  title="Work — CNX Web"
+  description="Sample and draft sites from CNX Web. Client brands stay intact. The CNX Web frame stays neutral."
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">Portfolio</p>
+      <h1 class="hero-title">The site keeps its own face.</h1>
+      <p class="lead">
+        CNX Web is a stylized marketing site. A client page is not dropped inside that header. The card you see here is white, with an ink line and a screenshot. Open the site and only a thin credit remains: Built by CNX Web.
+      </p>
+      <p>
+        Five businesses on this page are fictional. They exist so the range is visible before there is a stack of launched clients. <a href={u('/work/cnxpole/')}>CNX Pole</a> is a real studio and an unapproved draft.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner work-groups">
+      {
+        groups.map((group) => (
+          <div class="stack">
+            <h2>{group.title}</h2>
+            <p class="lead">{group.note}</p>
+            <div class="work-grid">
+              {work
+                .filter((item) => item.tier === group.tier && item.kind === 'sample')
+                .map((item) => (
+                  <WorkCard item={item} />
+                ))}
+            </div>
+          </div>
+        ))
+      }
+      <div class="stack">
+        <h2>Draft example</h2>
+        <p class="lead">
+          A real business, kept in the portfolio so the credit bar can be judged against a brand that is not ours. No owner approval yet. The page is noindex, like the rest of this draft.
+        </p>
+        <div class="work-grid">
+          {work.filter((item) => item.kind === 'draft').map((item) => <WorkCard item={item} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

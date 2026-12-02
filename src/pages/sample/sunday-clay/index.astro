@@ -1,0 +1,18 @@
+---
+import ClayLayout from '../../../components/samples/ClayLayout.astro';
+import { u } from '../../../lib/url';
+---
+
+<ClayLayout
+  title="Sunday Clay — fictional pottery sample"
+  description="Sunday Clay is a fictional Chiang Mai pottery studio, a CNX Web Custom sample."
+  page="home"
+>
+  <main id="main" class="clay-hero" tabindex="-1">
+    <div>
+      <h1>Hands in the clay.</h1>
+      <p>A sample studio for a Sunday wheel class and a Wednesday hand-building evening. Not a real workshop.</p>
+    </div>
+    <a class="clay-stamp" href={u('/sample/sunday-clay/classes/')}>This week’s sample classes</a>
+  </main>
+</ClayLayout>

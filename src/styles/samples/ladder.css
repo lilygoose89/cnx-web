@@ -1,0 +1,131 @@
+body.ladder-body {
+  background: #f4f1ea;
+  color: #1c1c1c;
+  font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
+}
+
+body.ladder-body h1,
+body.ladder-body h2,
+body.ladder-body h3 {
+  font-family: Oswald, "IBM Plex Sans Thai", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: #1c1c1c;
+}
+
+body.ladder-body a {
+  color: #1c1c1c;
+}
+
+.ladder {
+  width: min(100% - 1.5rem, 880px);
+  margin: 0 auto;
+  padding: 1.25rem 0 3rem;
+}
+
+.ladder-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  border-bottom: 2px solid #1c1c1c;
+  padding-bottom: 0.6rem;
+}
+
+.ladder-brand {
+  font-family: Oswald, sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ladder h1 {
+  font-size: clamp(3.4rem, 12vw, 6rem);
+  margin: 0.8rem 0 0.4rem;
+  max-width: 14ch;
+}
+
+.ladder-call {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0 1.4rem;
+  padding: 0.9rem 1rem;
+  background: #e4572e;
+  color: #1c1c1c;
+  text-decoration: none;
+  font-family: Oswald, sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ladder-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .ladder-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+  }
+}
+
+.jobs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs th,
+.jobs td {
+  text-align: left;
+  padding: 0.55rem 0.4rem 0.55rem 0;
+  border-bottom: 1px solid #1c1c1c33;
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.jobs th {
+  font-family: Oswald, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.ladder-side {
+  background: #fff;
+  border: 2px solid #1c1c1c;
+  padding: 0.9rem 1rem;
+}
+
+.ladder-side h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.ladder-map {
+  margin-top: 1.5rem;
+  min-height: 10rem;
+  border: 2px dashed #1c1c1c;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f4f1ea,
+    #f4f1ea 8px,
+    #fff 8px,
+    #fff 16px
+  );
+}
+
+.ladder-foot {
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+}

@@ -1,45 +1,45 @@
 ---
+import { u } from '../lib/url';
+
 const items = [
   {
     q: 'What’s the catch with a free website?',
-    open: true,
-    html: `A free site is a one-time build. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is not priced yet (฿—). The address looks like yourbusiness.[our-domain], and the site sits alongside a CNXlocal directory listing. It is free because automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses. One business is chosen each month. <span class="placeholder-flag">Placeholder: any other condition is not set yet.</span>`,
+    html: `A free site is a one-time build. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is not priced yet (<strong>฿—</strong>). The address looks like yourbusiness.[our-domain]. The domain name is not chosen. The site sits alongside a CNXlocal directory listing. It is free because automation makes each site cheap to build, so one is given away each month to meet local businesses. One business is chosen each month. How it is chosen is not set, and this site does not list criteria.`,
   },
   {
     q: 'Do I own it? Can I leave? Who holds the domain?',
-    open: true,
-    html: `<span class="placeholder-flag">Placeholder: ownership, leaving, and whose name a domain is registered in are not decided yet.</span> A free address is written here as yourbusiness.[our-domain]. Basic includes a custom domain. This draft does not promise that you can export the site, or that CNX Web will not hold a login.`,
+    html: `Not decided. This site does not say that you own the files, that you can take a copy with you, or whose name a domain is registered in. A free address is on CNX Web’s domain. Basic includes a custom domain. Who the registrant is, for that domain, is not decided.`,
   },
   {
     q: 'How does this use Google and my Maps listing?',
-    open: false,
-    html: `The Google Maps listing is the content source. The site also brings the business’s Facebook, Instagram, WhatsApp, and LINE together in one place. <span class="placeholder-flag">Placeholder: this draft does not promise a Google ranking, or that later edits on Maps update the site.</span>`,
+    html: `The Google Maps listing is the content source: the name, the place, the hours, and the photos you already use. The page also lines up Facebook, Instagram, WhatsApp, and LINE when the business has them. CNX Web does not promise a rank on Google. An edit on Maps later does not automatically change the site. That kind of sync is not offered.`,
   },
   {
     q: 'Will it be in Thai and English?',
-    open: false,
-    html: `Basic includes multilingual. <span class="placeholder-flag">Placeholder: which languages, and who writes or checks the Thai, are not set.</span> This marketing site is English-first. Thai text is given extra line-height so vowel and tone marks are not clipped when it is added.`,
+    html: `Basic includes more than one language. Which languages, and who writes or checks the Thai, are not set. Languages on the free tier are not set either. This marketing site is English. The two Basic samples, Mango Door and Jasmine Hour, show an English and Thai switch with made-up copy, so the shape is visible. <a href="${u('/work/')}">See the work</a>.`,
   },
   {
     q: 'Can I change things later?',
-    open: false,
-    html: `On a free site, the business maintains it. For an upcharge, CNX Web manages it for a year (฿—). <span class="placeholder-flag">Placeholder: how you send a change, and how soon it is done, are not set.</span> LINE is the contact we expect to list first. The LINE account is still a placeholder.`,
+    html: `On a free site, the business maintains it after the build. A managed year is a separate upcharge (<strong>฿—</strong>). How you send a change, and how soon it is done, are not set. <span class="placeholder-flag">Placeholder: a turnaround, in days, is not set.</span> LINE is the contact we expect to list first. The LINE account is not set.`,
   },
   {
     q: 'Why a website if I already have Facebook or LINE?',
-    open: false,
-    html: `Facebook and LINE stay. The site is a page built from the Maps listing, with those links in one place, sitting alongside a CNXlocal directory listing. <span class="placeholder-flag">Placeholder: this draft does not claim the site replaces those apps.</span>`,
+    html: `Facebook and LINE stay. The site does not replace them. It is one page for the business, with those links together, sitting alongside a CNXlocal directory listing. Someone who is not on Facebook can still open it.`,
+  },
+  {
+    q: 'Are the sites in Work real clients?',
+    html: `Five of them are fictional on purpose: a cafe, a massage shop, a guesthouse, a handyman, and a pottery class. They are labeled fictional on the site itself. <a href="${u('/work/cnxpole/')}">CNX Pole</a> is a real studio. That page is a draft example, the owner has not approved it, and it is not a launch.`,
   },
 ];
 ---
 
-<div>
+<div class="faq-grid">
   {
     items.map((item) => (
-      <details class="faq" open={item.open}>
-        <summary>{item.q}</summary>
+      <article class="faq-card">
+        <h3>{item.q}</h3>
         <p set:html={item.html} />
-      </details>
+      </article>
     ))
   }
 </div>

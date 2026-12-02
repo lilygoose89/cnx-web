@@ -1,0 +1,31 @@
+---
+import DeviceFrame from './DeviceFrame.astro';
+import { tierLabel, type WorkItem } from '../data/work';
+import { u } from '../lib/url';
+
+interface Props {
+  item: WorkItem;
+}
+
+const { item } = Astro.props;
+const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
+---
+
+<article class="work-card">
+  <DeviceFrame
+    src={item.desktop}
+    alt={`Screenshot of the ${item.name} site`}
+    address={item.frameAddress}
+    href={`/work/${item.slug}/`}
+  />
+  <div class="work-body">
+    <div class="tag-row">
+      <span class="tag">{tierLabel[item.tier]}</span>
+      <span class="tag">{kind}</span>
+    </div>
+    <h3>{item.name}</h3>
+    <p>{item.trade}. {item.pages}.</p>
+    <a href={u(`/work/${item.slug}/`)}>Case study</a>
+    <a href={u(item.liveHref)}>Open the site</a>
+  </div>
+</article>

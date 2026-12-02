@@ -1,19 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+
+const demos = [
+  ['Mango Door', 'Cafe · Basic', '/sample/mango-door/', 'Five pages, English and Thai, mango and leaf green.'],
+  ['Jasmine Hour', 'Massage · Basic', '/sample/jasmine-hour/', 'Five pages, a quiet spa layout, not the cafe wearing new colors.'],
+  ['Alley Rooms', 'Guesthouse · Custom', '/sample/alley-rooms/', 'A house site: rooms, not a directory listing.'],
+  ['Ladder & Latch', 'Home repair · Free', '/sample/ladder-latch/', 'The one-page directory template.'],
+  ['Sunday Clay', 'Pottery class · Custom', '/sample/sunday-clay/', 'A class studio with its own type.'],
+];
 ---
 
 <BaseLayout
-  title="Draft example — CNX Web"
-  description="The draft example of a free CNX Web site is CNX Pole, a pole studio in Chiang Mai."
+  title="Fictional samples — CNX Web"
+  description="Five fictional Chiang Mai businesses used as CNX Web template demos. Not real clients."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
-      <p class="kicker">Draft example</p>
-      <h1 class="hero-title">CNX Pole</h1>
+      <p class="kicker">Samples</p>
+      <h1 class="hero-title">Fictional businesses, real templates.</h1>
       <p class="lead">
-        The example of a free site is the CNX Pole draft. It is a real studio page in progress, not a finished launch, and it is labeled as a draft on that page.
+        None of these shops exist. They are here so a cafe, a massage shop, a guesthouse, a handyman, and a class can show different brands. The portfolio framing is on <a href={u('/work/')}>Work</a>. CNX Pole is not in this list: it is a real studio and a draft.
       </p>
-      <a class="btn btn--mint" href="/sites/cnxpole/">Open the CNX Pole draft</a>
+      <dl class="facts">
+        {
+          demos.map(([name, meta, href, note]) => (
+            <div>
+              <dt>
+                <a href={u(href)}>{name}</a>
+              </dt>
+              <dd>
+                {meta}. {note}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 </BaseLayout>

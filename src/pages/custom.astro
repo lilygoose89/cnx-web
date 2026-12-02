@@ -1,8 +1,7 @@
 ---
-/**
- * MOCKUP form. Nothing is submitted.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { u } from '../lib/url';
 ---
 
 <BaseLayout
@@ -17,7 +16,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Custom is its own offer, separate from the monthly free site. It is a full custom build. The price is not set: ฿—.
       </p>
       <p class="placeholder-flag">Placeholder: there is no budget floor, timeline, or inclusion list for Custom beyond “full custom build.”</p>
-      <a class="btn btn--outline-dark" href="/free/">The free website is a different page</a>
+      <p>
+        <a href={u('/work/alley-rooms/')}>Alley Rooms</a> and <a href={u('/work/sunday-clay/')}>Sunday Clay</a> are fictional samples of that range.
+      </p>
+      <a class="btn btn--outline-dark" href={u('/free/')}>The free website is a different page</a>
     </div>
   </section>
 
@@ -39,7 +41,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div>
           <dt>Review</dt>
-          <dd>A person checks the work before it goes live. No name is attached to that step in this draft.</dd>
+          <dd>A person checks the work against the <a href={u('/how-we-build/')}>list</a> before it goes live. No name is attached to that step in this draft.</dd>
         </div>
       </dl>
     </div>
@@ -48,39 +50,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section">
     <div class="section-inner stack">
       <h2>Ask about a custom build</h2>
-      <p class="lead">This form does not submit. LINE is still the contact we expect to put first, and that account is a placeholder.</p>
-      <form class="form-paper" action="#" method="post" onsubmit="return false">
-        <div class="callout">
-          <p><strong>Design mockup.</strong> Nothing is sent.</p>
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="name">Your name</label>
-          <input class="form-input" id="name" name="name" type="text" autocomplete="name" placeholder="Placeholder" />
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="business">Business</label>
-          <input class="form-input" id="business" name="business" type="text" placeholder="Placeholder" />
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="need">What you need</label>
-          <textarea class="form-input" id="need" name="need" rows="4" placeholder="Placeholder"></textarea>
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="budget">Budget</label>
-          <input class="form-input" id="budget" name="budget" type="text" placeholder="Placeholder — no figure is suggested" />
-          <p class="form-help">Placeholder field. CNX Web has not set a Custom price or a minimum.</p>
-        </div>
-        <label class="check">
-          <input type="checkbox" name="pdpa" />
-          <span>
-            I agree that CNX Web may use this information to reply about a custom build.
-            <a href="/privacy/">Privacy notice</a>.
-            Placeholder: consent is not recorded.
-          </span>
-        </label>
-        <button class="btn btn--mint" type="button">Send</button>
-        <p class="form-help">This button is not wired up.</p>
-      </form>
+      <p class="lead">LINE is still the contact we expect to put first, and that account is a placeholder.</p>
+      <EnquiryForm
+        kind="custom"
+        submit="Send"
+        consent={`I agree that CNX Web may use this information to reply about a custom build. <a href="${u('/privacy/')}">Privacy notice</a>.`}
+        fields={[
+          { id: 'name', name: 'name', label: 'Your name', autocomplete: 'name', required: true },
+          { id: 'business', name: 'business', label: 'Business', autocomplete: 'organization' },
+          { id: 'need', name: 'need', label: 'What you need', type: 'textarea', required: true },
+          {
+            id: 'budget',
+            name: 'budget',
+            label: 'Budget',
+            help: 'Optional. CNX Web has not set a Custom price or a minimum. Leave it blank if you would rather not guess.',
+          },
+          { id: 'email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', help: 'Optional reply-to address.' },
+        ]}
+      />
     </div>
   </section>
 </BaseLayout>

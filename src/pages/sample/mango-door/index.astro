@@ -1,0 +1,32 @@
+---
+import MangoLayout from '../../../components/samples/MangoLayout.astro';
+import { u } from '../../../lib/url';
+---
+
+<MangoLayout
+  title="Mango Door — fictional cafe sample"
+  description="Mango Door is a fictional Chiang Mai cafe, a CNX Web Basic sample with five pages in English and Thai."
+  page="home"
+>
+  <section class="mango-hero" id="main" tabindex="-1">
+    <div>
+      <p class="mango-kicker" data-lang="en">Sample cafe · Chiang Mai</p>
+      <p class="mango-kicker" data-lang="th" lang="th" hidden>คาเฟ่สมมติ · เชียงใหม่</p>
+      <h1>Mango Door</h1>
+      <p data-lang="en">Coffee, a rice plate, and mango when it is in season. This shop is not real.</p>
+      <p data-lang="th" lang="th" hidden>กาแฟ ข้าวจาน และมะม่วงตามฤดู ร้านนี้ไม่มีอยู่จริง</p>
+      <div class="mango-actions">
+        <a class="mango-btn" href={u('/sample/mango-door/menu/')}>
+          <span data-lang="en">See the menu</span>
+          <span data-lang="th" lang="th" hidden>ดูเมนู</span>
+        </a>
+        <a class="mango-btn ghost" href={u('/sample/mango-door/visit/')}>
+          <span data-lang="en">Hours</span>
+          <span data-lang="th" lang="th" hidden>เวลาเปิด</span>
+        </a>
+      </div>
+    </div>
+    <p data-lang="en">Sample address: 18/4 Soi Arak. Not a real door.</p>
+    <p data-lang="th" lang="th" hidden>ที่อยู่ตัวอย่าง 18/4 ซอยอารักษ์ ไม่ใช่ร้านจริง</p>
+  </section>
+</MangoLayout>

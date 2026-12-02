@@ -1,63 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqList from '../components/FaqList.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { work } from '../data/work';
+import { u } from '../lib/url';
 
-const rows = [
-  {
-    label: 'Pages',
-    free: 'Placeholder',
-    basic: 'About 5 pages',
-    custom: 'Full custom build',
-  },
-  {
-    label: 'Domain',
-    free: 'yourbusiness.[our-domain]',
-    basic: 'Custom domain',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Hosting',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'SSL',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Languages',
-    free: 'Placeholder',
-    basic: 'Multilingual',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Revisions',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Year two / care',
-    free: 'You maintain it. Managed for a year, for an upcharge. ฿—',
-    basic: 'Placeholder. ฿—',
-    custom: 'Placeholder. ฿—',
-  },
-  {
-    label: 'Price',
-    free: '฿—',
-    basic: '฿—',
-    custom: '฿—',
-  },
-];
+const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
+  .map((slug) => work.find((item) => item.slug === slug))
+  .filter((item) => item !== undefined);
 ---
 
 <BaseLayout
   title="CNX Web — websites for Chiang Mai businesses"
-  description="Websites for Chiang Mai businesses, built from your Google Maps listing. One business is chosen each month."
+  description="Websites for Chiang Mai businesses, built from a Google Maps listing. One free site a month, then Basic or Custom."
   showCta
+  ogImage="/work/shots/mango-door.png"
 >
   <section class="section section--hero">
     <div class="section-inner">
@@ -67,26 +24,23 @@ const rows = [
           <h1 class="hero-title">Websites for Chiang Mai businesses, built from your Google Maps listing.</h1>
           <p class="lead">One business is chosen each month. A free site is a one-time build. The business then maintains it.</p>
           <div class="hero-actions">
-            <a class="btn btn--mint" href="/free/">Claim a free website</a>
+            <a class="btn btn--mint" href={u('/free/')}>Claim a free website</a>
             <a class="btn btn--outline-dark" href="#tiers">See the tiers</a>
           </div>
         </div>
         <figure class="photo-well">
           <div class="photo-well-art">
-            <svg viewBox="0 0 640 480" role="img" aria-label="Photo placeholder. A Chiang Mai shopfront or street goes here.">
-              <rect width="640" height="480" fill="#f5f0e8"></rect>
-              <rect x="0" y="300" width="640" height="180" fill="#00272b"></rect>
-              <rect x="70" y="150" width="150" height="150" fill="#ffffff" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="250" y="90" width="170" height="210" fill="#afe3c0" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="450" y="170" width="130" height="130" fill="#ffffff" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="290" y="210" width="40" height="90" fill="#00272b"></rect>
-              <rect x="100" y="190" width="36" height="36" fill="#00272b"></rect>
-              <rect x="154" y="190" width="36" height="36" fill="#00272b"></rect>
-              <rect x="480" y="200" width="28" height="28" fill="#00272b"></rect>
-              <rect x="522" y="200" width="28" height="28" fill="#00272b"></rect>
-            </svg>
+            <img
+              src={u('/work/shots/mango-door.png')}
+              alt="Screenshot of Mango Door, a fictional cafe sample site, in its own green and mango colors."
+              width="1280"
+              height="800"
+            />
           </div>
-          <figcaption>Placeholder · a Chiang Mai shopfront or street</figcaption>
+          <figcaption>
+            Screenshot of a sample site, Mango Door, a fictional cafe.
+            <a href={u('/sample/mango-door/')}>Open it</a>
+          </figcaption>
         </figure>
       </div>
 
@@ -116,6 +70,20 @@ const rows = [
     </div>
   </section>
 
+  <section class="section" id="work">
+    <div class="section-inner stack">
+      <p class="kicker">Work</p>
+      <h2>Their brand, not ours.</h2>
+      <p class="lead">
+        A client site keeps its own colors and type. These cards are only a neutral frame and a screenshot. Open one and the CNX Web header is gone.
+      </p>
+      <div class="work-grid work-grid--3">
+        {strip.map((item) => <WorkCard item={item} />)}
+      </div>
+      <a class="btn btn--outline-dark" href={u('/work/')}>All the work</a>
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="section-inner stack">
       <h2>How it works</h2>
@@ -133,7 +101,7 @@ const rows = [
         <li>
           <span class="step-num">03</span>
           <h3>Checked by a person</h3>
-          <p>A person checks the draft before it goes live.</p>
+          <p>A person checks the draft before it goes live. The list is on <a href={u('/how-we-build/')}>How we build</a>.</p>
         </li>
         <li>
           <span class="step-num">04</span>
@@ -149,35 +117,55 @@ const rows = [
     <div class="section-inner stack">
       <div class="stack">
         <h2>Three tiers</h2>
-        <p class="lead">Prices are placeholders, shown as ฿—. Cells marked Placeholder are not decided.</p>
+        <p class="lead">Prices are placeholders, shown as ฿—. Anything still marked “not set” is not decided, and it is not a quote.</p>
       </div>
-      <div class="compare" role="table" aria-label="What each tier includes">
-        <div class="compare-head" aria-hidden="true">
-          <span></span>
-          <span>Free</span>
-          <span>Basic</span>
-          <span>Custom</span>
-        </div>
-        {
-          rows.map((row) => (
-            <div class="compare-row">
-              <h3>{row.label}</h3>
-              <div class="compare-values">
-                <p><span>Free</span> {row.free}</p>
-                <p><span>Basic</span> {row.basic}</p>
-                <p><span>Custom</span> {row.custom}</p>
-              </div>
-            </div>
-          ))
-        }
+      <div class="tier-grid">
+        <article class="tier tier--free">
+          <p class="kicker">Free</p>
+          <h3>Directory page</h3>
+          <p class="price">฿—</p>
+          <p class="price-note">Placeholder price. Not a quote.</p>
+          <p>One business a month. A one-time build. You maintain it after that.</p>
+          <ul>
+            <li>yourbusiness.[our-domain]</li>
+            <li>Alongside a CNXlocal listing</li>
+            <li>Built from the Maps listing</li>
+            <li>LINE, WhatsApp, Instagram, Facebook in one place</li>
+          </ul>
+          <p class="form-help">Not set: hosting, SSL, languages, revisions, and a page count past the directory page. A managed year is a separate upcharge, also ฿—.</p>
+        </article>
+        <article class="tier tier--basic">
+          <p class="kicker">Basic</p>
+          <h3>Your own site</h3>
+          <p class="price">฿—</p>
+          <p class="price-note">Placeholder price. Not a quote.</p>
+          <p>The paid step up from the free page. About five pages, in more than one language.</p>
+          <ul>
+            <li>Custom domain</li>
+            <li>Multilingual</li>
+            <li>About 5 pages</li>
+            <li>A person checks it before it goes live</li>
+          </ul>
+          <p class="form-help">Not set: which languages, hosting, SSL, revisions, and year-two care. Who the domain is registered to is not decided.</p>
+        </article>
+        <article class="tier tier--ink">
+          <p class="kicker">Custom</p>
+          <h3>Full custom build</h3>
+          <p class="price">฿—</p>
+          <p class="price-note">Placeholder price. Not a quote.</p>
+          <p>Its own project, separate from the monthly free site. Scope is agreed per job.</p>
+          <ul>
+            <li>Not the directory template</li>
+            <li>Not limited to about 5 pages</li>
+            <li>A person checks it before it goes live</li>
+          </ul>
+          <p class="form-help">Not set: domain, hosting, SSL, languages, revisions, and year two. There is no budget floor.</p>
+        </article>
       </div>
       <div class="hero-actions">
-        <a class="btn btn--mint" href="/free/">Free, in detail</a>
-        <a class="btn btn--outline-dark" href="/custom/">Custom, on its own page</a>
+        <a class="btn btn--mint" href={u('/free/')}>Free, in detail</a>
+        <a class="btn btn--outline-dark" href={u('/custom/')}>Custom, on its own page</a>
       </div>
-      <p>
-        <a href="/sites/cnxpole/">CNX Pole</a> is a draft example of a free site. It is not a finished client launch.
-      </p>
     </div>
   </section>
 
@@ -208,7 +196,7 @@ const rows = [
     <div class="section-inner stack">
       <h2>Questions</h2>
       <FaqList />
-      <p><a href="/faq/">All of these questions on one page</a></p>
+      <p><a href={u('/faq/')}>The same questions on one page</a></p>
     </div>
   </section>
 </BaseLayout>

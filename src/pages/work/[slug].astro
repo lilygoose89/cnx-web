@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import { tierLabel, work, type WorkItem } from '../../data/work';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return work.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: WorkItem;
+}
+
+const { item } = Astro.props;
+const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
+---
+
+<BaseLayout
+  title={`${item.name} — CNX Web`}
+  description={item.summary}
+  ogImage={item.desktop}
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="kicker">{kind} · {tierLabel[item.tier]}</p>
+      <h1 class="hero-title">{item.name}</h1>
+      <p class="lead">{item.summary}</p>
+      <div class="hero-actions">
+        <a class="btn btn--mint" href={u(item.liveHref)}>Open the site</a>
+        <a class="btn btn--outline-dark" href={u('/work/')}>All the work</a>
+      </div>
+      <div class="case-stage">
+        <DeviceFrame
+          src={item.desktop}
+          alt={`Desktop screenshot of ${item.name}`}
+          address={item.frameAddress}
+          href={item.liveHref}
+        />
+        <figure class="phone">
+          <span>Phone</span>
+          <img src={u(item.phone)} alt={`Phone screenshot of ${item.name}`} width="390" height="844" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <h2>Facts</h2>
+      <dl class="facts">
+        <div>
+          <dt>Tier</dt>
+          <dd>{tierLabel[item.tier]}</dd>
+        </div>
+        <div>
+          <dt>Pages</dt>
+          <dd>{item.pages}</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>{item.languages}</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>{item.address}</dd>
+        </div>
+        <div>
+          <dt>What this shows</dt>
+          <dd>{item.shows}</dd>
+        </div>
+      </dl>
+      {
+        item.kind === 'draft' ? (
+          <div class="callout">
+            <p>
+              <strong>Not a launch.</strong> CNX Pole is a real studio. The owner has not approved this page. It stays marked as a draft, and the whole site is noindex.
+            </p>
+          </div>
+        ) : (
+          <div class="callout">
+            <p>
+              <strong>Not a client.</strong> {item.name} is invented. Sample prices on that site are not CNX Web’s prices, and there are no reviews.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -11,7 +11,8 @@ import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/fredoka/latin-ext-500.css';
 import '@fontsource/fredoka/latin-ext-600.css';
 import '../../../styles/pole.css';
-import Document from '../../../layouts/Document.astro';
+import SampleLayout from '../../../layouts/SampleLayout.astro';
+import { u } from '../../../lib/url';
 
 const book = 'https://cnxpole.setmore.com/';
 const facebook = 'https://www.facebook.com/cnxpole/';
@@ -112,23 +113,19 @@ const teachers = [
 ];
 ---
 
-<Document
+<SampleLayout
   title="CNX Pole — pole dance and fitness in Chiang Mai"
-  description="Pole dance and fitness in Chiang Mai. Classes at the Night Bazaar, 2nd floor. Book at cnxpole.setmore.com."
+  description="Pole dance and fitness in Chiang Mai. Classes at the Night Bazaar, 2nd floor. Book at cnxpole.setmore.com. Draft example, not a launch."
   bodyClass="pole-body"
   themeColor="#fff8fb"
+  credit="Draft example · real studio · owner has not approved this page"
+  caseHref="/work/cnxpole/"
+  ogImage="/work/shots/cnxpole.png"
 >
-  <div class="pole-draft">
-    <p>
-      <strong>CNX Web draft.</strong> Nothing on this page submits.
-      <a href="/">Back to CNX Web</a>
-    </p>
-  </div>
-
-  <header class="pole-header">
+  <header class="pole-header client-header">
     <div class="pole-wrap pole-header-inner">
       <a class="pole-brand" href="#top">
-        <img src="/sites/cnxpole/logo-trim.png" alt="CNX Pole logo" width="200" height="200" />
+        <img src={u('/sites/cnxpole/logo-trim.png')} alt="CNX Pole logo" width="200" height="200" />
         CNX Pole
       </a>
       <nav class="pole-nav-desktop" aria-label="CNX Pole">
@@ -161,7 +158,7 @@ const teachers = [
       <div class="pole-wrap pole-hero-grid">
         <div class="pole-hero-copy">
           <p class="pole-kicker">Chiang Mai · Thai and English</p>
-          <img class="hero-logo" src="/sites/cnxpole/logo-trim.png" alt="" width="400" height="400" />
+          <img class="hero-logo" src={u('/sites/cnxpole/logo-trim.png')} alt="" width="400" height="400" />
           <h1>Pole dance and fitness in Chiang Mai.</h1>
           <p class="pole-lead">
             Pole dance and fitness in Chiang Mai, Thailand. The studio is on the 2nd floor of the Chiang Mai Night Bazaar.
@@ -172,7 +169,7 @@ const teachers = [
           </div>
         </div>
         <figure class="studio-hero">
-          <img src="/sites/cnxpole/studio-cover.png" alt="Three views of a dancer on a chrome pole in the bright CNX Pole studio" width="1200" height="750" />
+          <img src={u('/sites/cnxpole/studio-cover.png')} alt="Three views of a dancer on a chrome pole in the bright CNX Pole studio" width="1200" height="750" />
         </figure>
       </div>
     </section>
@@ -308,11 +305,11 @@ const teachers = [
         </div>
         <div class="studio-grid">
           <figure>
-            <img src="/sites/cnxpole/studio-cover.png" alt="A dancer training on a chrome pole in the bright CNX Pole studio" width="1200" height="800" />
+            <img src={u('/sites/cnxpole/studio-cover.png')} alt="A dancer training on a chrome pole in the bright CNX Pole studio" width="1200" height="800" />
             <figcaption>Stand-in from the Facebook cover. Room for more facility photos.</figcaption>
           </figure>
           <figure>
-            <img src="/sites/cnxpole/studio-group.png" alt="Students together on the studio floor beside a pole, with coloured light along the windows" width="900" height="1100" />
+            <img src={u('/sites/cnxpole/studio-group.png')} alt="Students together on the studio floor beside a pole, with coloured light along the windows" width="900" height="1100" />
             <figcaption>Stand-in from a Facebook photo.</figcaption>
           </figure>
           <figure>
@@ -431,7 +428,7 @@ const teachers = [
 
     <footer class="pole-footer">
       <div class="pole-wrap">
-        <p>CNX Pole · 2nd floor, Chiang Mai Night Bazaar. A CNX Web draft. <a href="/">CNX Web</a></p>
+        <p>CNX Pole · 2nd floor, Chiang Mai Night Bazaar. A CNX Web draft, not a launch. <a href={u('/work/cnxpole/')}>Case study</a></p>
       </div>
     </footer>
   </main>
@@ -440,4 +437,4 @@ const teachers = [
     <a class="pole-btn" href={book}>Book</a>
     <a class="pole-btn pole-btn--line" href="tel:+66640464595">Call</a>
   </div>
-</Document>
+</SampleLayout>

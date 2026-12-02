@@ -1,17 +1,82 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { u } from '../lib/url';
 ---
 
-<BaseLayout title="Privacy notice — CNX Web" description="Placeholder PDPA privacy notice for CNX Web, a registered Thai sole proprietorship.">
+<BaseLayout
+  title="Privacy notice — CNX Web"
+  description="What CNX Web collects on the claim and contact forms, why, how long it is kept, and the rights you can use."
+>
   <section class="section section--hero">
     <div class="section-inner stack">
-      <p class="kicker">PDPA</p>
-      <h1 class="hero-title">Privacy notice</h1>
-      <p class="lead">CNX Web is a registered Thai sole proprietorship. This page is the link the forms point at.</p>
-      <p class="placeholder-flag">
-        Placeholder: the notice itself is not written. It does not yet name a contact, say what is collected, how long it is kept, or who it is shared with.
+      <p class="kicker">Privacy notice</p>
+      <h1 class="hero-title">What the forms do with your message.</h1>
+      <p class="lead">
+        This notice covers the claim form, the contact form, and the custom-build form on this site. It is written for Thailand’s Personal Data Protection Act (PDPA). It is a draft. The legal name of the controller is not stated here.
       </p>
-      <p>The forms on this draft do not submit, so they do not collect that information either.</p>
+      <div class="notice-stack">
+        <article class="notice-card">
+          <h2>Who we are</h2>
+          <p>
+            CNX Web is the web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>, run by Lily and Kris Szabo in Chiang Mai. The registered legal entity, if one is named later, is not stated on this site.
+          </p>
+          <p class="placeholder-flag">Placeholder: a privacy contact email and a LINE account are not set. Until they are, use the <a href={u('/contact/')}>contact form</a> and start the message with “Privacy”.</p>
+        </article>
+        <article class="notice-card">
+          <h2>What we collect</h2>
+          <p>Only what you type into a form, plus the fact that you ticked the consent box:</p>
+          <ul>
+            <li>Your name, and the business name</li>
+            <li>A Google Maps link, business type, and language, on a free-site application</li>
+            <li>LINE, WhatsApp, email, or whatever you give as the way to reply</li>
+            <li>The message, and a budget figure if you type one on the custom form</li>
+            <li>That you agreed we may use the message to reply</li>
+          </ul>
+          <p>We do not ask for a national ID, a payment card, or an account password. The forms do not set an analytics cookie. Analytics, if it is turned on later, waits for the separate cookie banner.</p>
+        </article>
+        <article class="notice-card">
+          <h2>Why</h2>
+          <p>
+            To reply to you, and, on a free-site application, to consider the business for that month’s build. We do not use the form for a mailing list. The basis is your consent, which is the checkbox. The box is required because without it we have no reason to keep the message.
+          </p>
+        </article>
+        <article class="notice-card">
+          <h2>Who else sees it</h2>
+          <p>
+            The form posts to a Cloudflare Pages Function, which emails the message through Brevo to the CNX Web inbox. Brevo is the email provider (a data processor). We do not sell the message. We do not pass it to advertisers.
+          </p>
+          <p>
+            Brevo may process the email outside Thailand. The provider’s own terms describe where. A signed data-processing addendum is not claimed on this draft.
+          </p>
+          <p>If the Brevo key is not configured, the function refuses the send and nothing is stored.</p>
+        </article>
+        <article class="notice-card">
+          <h2>How long</h2>
+          <p>
+            We keep an enquiry for up to 24 months after the last message about it, so we can see that a business already wrote, and so we can finish a site that is still in progress. Then we delete it. You can ask us to delete it sooner. This period is part of the draft notice, and it can change before launch. It is not a claim about what the statute requires.
+          </p>
+        </article>
+        <article class="notice-card">
+          <h2>Your rights</h2>
+          <p>Under the PDPA you can ask us to:</p>
+          <ul>
+            <li>Tell you what we hold about you</li>
+            <li>Correct it</li>
+            <li>Delete it, or restrict how it is used</li>
+            <li>Give it to you in a readable form</li>
+            <li>Stop using it, including by withdrawing the consent you gave on the form</li>
+          </ul>
+          <p>
+            Withdrawing consent does not undo a reply we have already sent. You can also complain to the Personal Data Protection Committee (PDPC) in Thailand. We would rather hear from you first, at the contact above.
+          </p>
+        </article>
+        <article class="notice-card">
+          <h2>This draft</h2>
+          <p>
+            The static preview, including GitHub Pages, does not run the email function. Opening the thank-you page directly does not mean a message was sent. Sample business sites in the portfolio are fictional and do not collect form data.
+          </p>
+        </article>
+      </div>
     </div>
   </section>
 </BaseLayout>

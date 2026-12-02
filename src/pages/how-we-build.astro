@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { u } from '../lib/url';
 ---
 
 <BaseLayout
   title="How we build — CNX Web"
-  description="A CNX Web site is drafted from a Google Maps listing and checked by a person before it goes live."
+  description="A CNX Web site is drafted from a Google Maps listing, then checked against this list before it goes live."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
       <p class="kicker">The method</p>
       <h1 class="hero-title">Drafted from the listing. Checked by a person.</h1>
       <p class="lead">
-        A CNX Web site starts from the business’s Google Maps listing. Software drafts the repetitive parts. A person checks the draft before it goes live.
+        A CNX Web site starts from the business’s Google Maps listing. Software drafts the repetitive parts. A person checks the draft against the list below before it goes live.
       </p>
     </div>
   </section>
@@ -20,9 +21,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="section-inner stack">
       <h2>From the Maps listing</h2>
       <p>
-        The listing is the content source: the place as it already appears on Google, plus the business’s Facebook, Instagram, WhatsApp, and LINE brought together on one page.
+        The listing is the content source: the place as it already appears on Google, plus Facebook, Instagram, WhatsApp, and LINE brought onto one page when the business uses them.
       </p>
-      <p class="placeholder-flag">Placeholder: which listing fields are copied, and whether later Maps edits update the site, are not specified.</p>
+      <p class="placeholder-flag">Placeholder: which listing fields are copied one by one, and whether a later Maps edit updates the site, are not specified. A later edit does not update the site on its own.</p>
     </div>
   </section>
 
@@ -32,16 +33,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="lead">
         Automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses.
       </p>
-      <p>The software does the repetitive building. Time goes to the parts that need a person: the check before launch.</p>
+      <p>The software does the repetitive building. Time goes to the check before launch. One business is chosen each month. This page does not list how.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="section-inner stack">
-      <h2>Checked by a person</h2>
-      <p>Before a site goes live, a person checks it. This draft does not name that person.</p>
-      <p class="placeholder-flag">Placeholder: the review checklist is not written yet.</p>
-      <p class="placeholder-flag">Placeholder: a turnaround range is not set yet.</p>
+      <h2>The check before it goes live</h2>
+      <p>A person walks this list. This draft does not name that person.</p>
+      <div class="check-groups">
+        <article class="check-card">
+          <h3>The listing</h3>
+          <ul class="checklist">
+            <li>The business name matches the Google Maps listing the owner sent.</li>
+            <li>The address, hours, and phone match that listing, or the owner has written a correction in their own words.</li>
+            <li>A price on the page is a price the owner confirmed. If it is not confirmed, it stays marked as a placeholder.</li>
+            <li>The page does not promise a Google ranking.</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <h3>How to reach them</h3>
+          <ul class="checklist">
+            <li>Each Facebook, Instagram, WhatsApp, and LINE link opens the account the owner named.</li>
+            <li>A missing account is left off. It is not filled with a guess.</li>
+            <li>A phone link dials the owner’s number. The fictional samples in this portfolio do not use a real number.</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <h3>Words and pictures</h3>
+          <ul class="checklist">
+            <li>No placeholder sentence is left on a page that is about to be called live.</li>
+            <li>Photos are the business’s own, or they are marked as stand-ins.</li>
+            <li>The name is spelled the way the owner spells it.</li>
+            <li>If the page has Thai, someone who reads Thai has checked it. This draft does not yet name who that is.</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <h3>Before it is called live</h3>
+          <ul class="checklist">
+            <li>The owner has seen the draft.</li>
+            <li>Draft labels and sample labels are gone.</li>
+            <li>The page title and description name the business.</li>
+            <li>On a phone, the text fits, and the contact actions can be tapped.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="placeholder-flag">Placeholder: a turnaround range, in days, is not set yet.</p>
     </div>
   </section>
 
@@ -49,7 +86,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="section-inner stack">
       <h2>After launch</h2>
       <p>A free site is a one-time build. The business then maintains it. For an upcharge (฿—), CNX Web manages it for a year.</p>
-      <p><a href="/free/">Claim a free website</a> · <a href="/custom/">Ask about a custom build</a></p>
+      <p><a href={u('/free/')}>Claim a free website</a> · <a href={u('/custom/')}>Ask about a custom build</a></p>
     </div>
   </section>
 </BaseLayout>

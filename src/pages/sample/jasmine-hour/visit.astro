@@ -1,0 +1,22 @@
+---
+import JasmineLayout from '../../../components/samples/JasmineLayout.astro';
+---
+
+<JasmineLayout
+  title="Visit — Jasmine Hour"
+  description="Sample hours for the fictional Jasmine Hour shop. No map pin."
+  page="visit"
+>
+  <main id="main" class="jasmine-wrap" tabindex="-1">
+    <h1>
+      <span data-lang="en">Visit</span>
+      <span data-lang="th" lang="th" hidden>มาที่ร้าน</span>
+    </h1>
+    <p data-lang="en">Sample hours, every day 10:00–20:00. Sample lane: Soi Banyan, Chiang Mai. Not a real lane on a map we are willing to pin.</p>
+    <p data-lang="th" lang="th" hidden>เวลาตัวอย่าง ทุกวัน 10:00–20:00 ซอยตัวอย่างชื่อโซยบันยัน ไม่มีหมุดแผนที่</p>
+    <div class="jasmine-map">
+      <p data-lang="en">No pin. The shop is fictional.</p>
+      <p data-lang="th" lang="th" hidden>ไม่มีหมุด เพราะร้านเป็นเรื่องสมมติ</p>
+    </div>
+  </main>
+</JasmineLayout>

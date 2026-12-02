@@ -1,0 +1,29 @@
+---
+import AlleyLayout from '../../../components/samples/AlleyLayout.astro';
+
+const rooms = [
+  ['Street room', 'One double. Window onto the sample alley.', 'Sample rate ฿900 a night'],
+  ['Garden room', 'Two twins. A yard that exists only on this page.', 'Sample rate ฿1,200 a night'],
+  ['The top room', 'One double under the roof. The quiet one, in the story.', 'Sample rate ฿1,600 a night'],
+];
+---
+
+<AlleyLayout
+  title="Rooms — Alley Rooms"
+  description="Three fictional rooms at Alley Rooms. Sample rates, not bookable."
+  page="rooms"
+>
+  <main id="main" class="alley-wrap" tabindex="-1">
+    <h1>Rooms</h1>
+    <p>Sample rates for a house that is not taking guests.</p>
+    {
+      rooms.map(([name, note, rate]) => (
+        <article class="room">
+          <h2>{name}</h2>
+          <p>{note}</p>
+          <p class="rate">{rate}</p>
+        </article>
+      ))
+    }
+  </main>
+</AlleyLayout>

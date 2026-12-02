@@ -1,0 +1,60 @@
+---
+import '@fontsource/lora/latin-500.css';
+import '@fontsource/lora/latin-600.css';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-500.css';
+import '../../styles/samples/alley.css';
+import SampleLayout from '../../layouts/SampleLayout.astro';
+import { u } from '../../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'rooms' | 'house' | 'visit';
+}
+
+const { title, description, page } = Astro.props;
+const links = [
+  ['home', '/sample/alley-rooms/', 'The alley'],
+  ['rooms', '/sample/alley-rooms/rooms/', 'Rooms'],
+  ['house', '/sample/alley-rooms/house/', 'The house'],
+  ['visit', '/sample/alley-rooms/visit/', 'Visit'],
+] as const;
+---
+
+<SampleLayout
+  title={title}
+  description={description}
+  bodyClass="alley-body"
+  themeColor="#1a2433"
+  credit="Fictional sample · not a real guesthouse"
+  caseHref="/work/alley-rooms/"
+  ogImage="/work/shots/alley-rooms.png"
+>
+  <div class="alley-top">
+    <header class="client-header alley-bar">
+      <a class="alley-logo" href={u('/sample/alley-rooms/')}>Alley Rooms</a>
+      <nav aria-label="Alley Rooms">
+        {
+          links.map(([id, href, label]) => (
+            <a href={u(href)} aria-current={id === page ? 'page' : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    {page === 'home' && (
+      <div class="alley-hero">
+        <p>Fictional guesthouse · Chiang Mai</p>
+        <h1 id="main" tabindex="-1">Rooms above a quiet alley.</h1>
+        <p>Three made-up rooms. No bookings, no reviews, no real address.</p>
+        <a class="alley-lamp" href={u('/sample/alley-rooms/rooms/')}>See the rooms</a>
+      </div>
+    )}
+  </div>
+  {page !== 'home' && <slot />}
+  <footer class="alley-foot">
+    <p>Alley Rooms is fictional. Sample rates are not a quote and not a CNX Web price. Nothing on this site can be booked.</p>
+  </footer>
+</SampleLayout>
