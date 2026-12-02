@@ -1,13 +1,13 @@
 body.alley-body {
   background: #f3efe6;
   color: #1a2433;
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
 }
 
 body.alley-body h1,
 body.alley-body h2,
 body.alley-body h3 {
-  font-family: Lora, "IBM Plex Sans Thai", serif;
+  font-family: Lora, "IBM Plex Sans", "IBM Plex Sans Thai", serif;
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;

@@ -7,7 +7,7 @@ body.ladder-body {
 body.ladder-body h1,
 body.ladder-body h2,
 body.ladder-body h3 {
-  font-family: Oswald, "IBM Plex Sans Thai", sans-serif;
+  font-family: Oswald, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.02em;

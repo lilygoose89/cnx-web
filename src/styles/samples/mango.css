@@ -1,13 +1,13 @@
 body.mango-body {
   background: #fbf6ee;
   color: #234237;
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
 }
 
 body.mango-body h1,
 body.mango-body h2,
 body.mango-body h3 {
-  font-family: Fraunces, "IBM Plex Sans Thai", serif;
+  font-family: Fraunces, "IBM Plex Sans", "IBM Plex Sans Thai", serif;
   font-weight: 560;
   text-transform: none;
   letter-spacing: -0.02em;
@@ -168,8 +168,13 @@ body.mango-body .mango-hero p {
   margin: 0;
 }
 
+.menu-list > li > span,
+.baht {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
 .menu-list strong {
-  font-family: Fraunces, serif;
+  font-family: Fraunces, "IBM Plex Sans", serif;
   font-weight: 560;
   font-size: 1.25rem;
 }

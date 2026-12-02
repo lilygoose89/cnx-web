@@ -1,14 +1,14 @@
 body.jasmine-body {
   background: #f3efe9;
   color: #243f38;
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
   font-weight: 300;
 }
 
 body.jasmine-body h1,
 body.jasmine-body h2,
 body.jasmine-body h3 {
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -159,6 +159,10 @@ body.jasmine-body a {
   grid-column: 1 / -1;
   margin: 0;
   color: #4d615a;
+}
+
+.treat > span {
+  font-family: "IBM Plex Sans", sans-serif;
 }
 
 .treat strong {

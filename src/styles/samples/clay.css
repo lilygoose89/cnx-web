@@ -1,13 +1,13 @@
 body.clay-body {
   background: #f6efe8;
   color: #2a211c;
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
 }
 
 body.clay-body h1,
 body.clay-body h2,
 body.clay-body h3 {
-  font-family: Outfit, "IBM Plex Sans Thai", sans-serif;
+  font-family: Outfit, "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
   font-weight: 650;
   text-transform: none;
   letter-spacing: -0.04em;
