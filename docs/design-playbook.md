@@ -30,8 +30,6 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-rule`.** Purpose: a pause. When: the topic shifts and the mood does not. It is the default. When not: the biggest shift on the page, or the same break as the one before it. Constraint: one content-width `--edge`, with space above and below.
 
-**`.break-photo`.** Purpose: the biggest shift, said over a place. When: once on a page, for that shift. When not: a person, a client, a portrait, or a second photo break. Constraint: landscape source, at least 1600px wide, about CNXweb or Chiang Mai. Full bleed, about 50vh, max 560px. Heading and one line sit on a solid ink panel (`#00272b`, cream text), bottom-left. No gradient.
-
 **`.break-split`.** Purpose: a person or place with a story. When: the photo has a natural ratio worth keeping. When not: a banner, or a thumbnail. Constraint: the photo keeps its ratio. About 5 of 12 columns. Top-aligned with the heading. Large.
 
 **`.break-tint`.** Purpose: a set that belongs together. When: a menu or a list. When not: a single sentence, or a photo. Constraint: full-width paper-2. No extra frame around the set.
@@ -44,7 +42,11 @@ Home tells who we are, why we matter, and why to trust us, and it menus the rest
 
 ## Photo rules
 
-Match the photo’s orientation to the recipe. Never crop a portrait into a strip. Never repeat a photo on a page. Client photos stay inside that client’s portfolio artifacts and case study. No children. The only portrait of people on CNXweb pages is Lily and Kris.
+Match the photo’s orientation to the recipe. Never crop a portrait into a strip. Never repeat a photo on a page. Never use a full-width photo. Client photos stay inside that client’s portfolio artifacts and case study. No children. The only portrait of people on CNXweb pages is Lily and Kris.
+
+## Retired
+
+- `.break-photo` — CNXweb never uses full-width photos (owner, 3 Dec 2026).
 
 ## Rules learned
 

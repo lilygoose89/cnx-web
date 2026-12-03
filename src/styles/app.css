@@ -1823,9 +1823,9 @@ legend {
 
 /* Section breaks. One treatment per shift. Never the same break twice in a row.
    .break-rule — topic shifts, mood does not. The default.
-   .break-photo — one landscape photo per page, for the biggest shift.
    .break-split — a portrait or place, at its own ratio, beside the story.
    .break-tint — a self-contained set, such as a menu or a list.
+   .break-photo is retired. CNXweb never uses a full-width photo.
 */
 .break-rule {
   display: block;
@@ -1838,56 +1838,6 @@ legend {
 
 .break-rule + .section {
   padding-top: 3rem;
-}
-
-.break-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 50vh;
-  max-height: 560px;
-  min-height: 16rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  overflow: hidden;
-  background: var(--color-dark);
-}
-
-.break-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  display: block;
-  border: 0;
-  border-radius: 0;
-}
-
-.break-photo-panel {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  max-width: min(34rem, calc(100% - 2rem));
-  margin: 0;
-  padding: 1rem 1.15rem 1.05rem;
-  background: var(--color-dark);
-  color: var(--color-bg);
-}
-
-.break-photo-panel h2,
-.break-photo-panel p {
-  color: var(--color-bg);
-  margin: 0;
-}
-
-.break-photo-panel h2 {
-  margin-bottom: 0.45rem;
-}
-
-.break-photo-panel p {
-  max-width: 38em;
 }
 
 .break-split-grid {

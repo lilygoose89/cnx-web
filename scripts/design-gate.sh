@@ -119,6 +119,12 @@ print("ok page style blocks")
 PY
 if [[ $? -ne 0 ]]; then fail=1; fi
 
+if [[ -d dist ]]; then
+  node scripts/bleed-gate.mjs || fail=1
+else
+  say "NOTE bleed-gate runs after the build, when dist exists"
+fi
+
 if [[ $fail -ne 0 ]]; then
   say "design-gate: reported failures"
   exit 1
