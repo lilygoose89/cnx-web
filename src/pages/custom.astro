@@ -5,15 +5,15 @@ import { u } from '../lib/url';
 ---
 
 <BaseLayout
-  title="Custom — CNX Web"
-  description="A site built around your business. Price is set per job."
+  title="Custom — CNXweb"
+  description="A custom site starts at ฿135,000 (~$4,000). Managed hosting and care starts at ฿3,400 (~$100) a month."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
       <p class="kicker">Custom</p>
       <h1 class="hero-title">A site built around your business.</h1>
       <p class="lead">
-        This is a scoped project, not the monthly free site and not the five-page Basic layout. <a href={u('/portfolio/alley-rooms/')}>Alley Rooms</a> is a fictional sample of that range. Price is set per job (฿—).
+        This is a scoped project, not the monthly free site and not the five-page Basic layout. Custom starts at ฿135,000 (~$4,000). Managed hosting and care starts at ฿3,400 (~$100) a month. <a href={u('/portfolio/alley-rooms/')}>Alley Rooms</a> is a fictional sample of the range.
       </p>
       <a class="btn btn--outline-dark" href={u('/free/')}>The free website is a different page</a>
     </div>
@@ -22,11 +22,11 @@ import { u } from '../lib/url';
   <section class="section">
     <div class="section-inner stack">
       <h2>Ask about a custom build</h2>
-      <p class="lead">Tell us a bit about the project. We'll reply and talk through scope and cost.</p>
+      <p class="lead">Tell us about the project. We'll reply with a scope and a price.</p>
       <EnquiryForm
         kind="custom"
         submit="Send"
-        consent={`I agree that CNX Web may use this information to reply about a custom build. <a href="${u('/privacy/')}">Privacy notice</a>.`}
+        consent={`I agree that CNXweb may use this information to reply about a custom build. <a href="${u('/privacy/')}">Privacy notice</a>.`}
         fields={[
           { id: 'name', name: 'name', label: 'Your name', autocomplete: 'name', required: true },
           { id: 'business', name: 'business', label: 'Business', autocomplete: 'organization' },

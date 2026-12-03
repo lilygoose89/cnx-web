@@ -22,7 +22,7 @@ const pole = item.slug === 'cnxpole';
 const kind = pole ? studioLabel : 'Fictional sample';
 ---
 
-<BaseLayout title={`${item.name} — CNX Web`} description={item.summary} ogImage={item.desktop}>
+<BaseLayout title={`${item.name} — CNXweb`} description={item.summary} ogImage={item.desktop}>
   <section class:list={['section', 'section--hero', pole && 'page-case']}>
     <div class="section-inner stack stack--hero">
       <p class="label">{pole ? studioLabel : `${kind} · ${tierLabel[item.tier]}`}</p>

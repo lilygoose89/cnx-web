@@ -23,7 +23,7 @@ const neutrals = [
 ];
 
 const held = [
-  ['--color-primary', '#057080', 'Teal. Not painted on CNX Web pages.'],
+  ['--color-primary', '#057080', 'Teal. Not painted on CNXweb pages.'],
   ['--color-primary-dark', '#044d57', 'Teal hover. Catalog only.'],
   ['--color-primary-light', '#3ab0bf', 'Also --color-focus. Catalog only.'],
   ['--color-accent', '#e8aa14', 'Gold. Catalog only.'],
@@ -38,15 +38,15 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
 ---
 
 <BaseLayout
-  title="Build tracker — CNX Web"
-  description="CNX Web tokens and components, and what was kept, changed, or stripped from CNXlocal."
+  title="Build tracker — CNXweb"
+  description="CNXweb tokens and components, and what was kept, changed, or stripped from CNXlocal."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
       <p class="kicker">Design draft</p>
       <h1>Build tracker.</h1>
       <p class="lead">
-        Same substrate as CNXlocal: the tokens, type scale, spacing, grid, and component names. The paint is stripped back. CNX Web should read as the quieter, sharper sibling — associated, not the same brand.
+        Same substrate as CNXlocal: the tokens, type scale, spacing, grid, and component names. The paint is stripped back. CNXweb should read as the quieter, sharper sibling — associated, not the same brand.
       </p>
       <p>
         Token values were copied from the live CNXlocal stylesheet and the public tracker at cnxlocal.com/build-tracker on 22 Nov 2026. Hex values below are those exact values. Nothing here was recolored.
@@ -90,7 +90,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         Thai: IBM Plex Sans does not include Thai. IBM Plex Sans Thai is the companion cut from the same IBM Plex family, designed to share weight, proportion, and tone, also OFL and on Google Fonts. The body stack is <code>IBM Plex Sans, IBM Plex Sans Thai</code>, so Thai words fall through without a second design. League Gothic has no Thai and no baht sign. The heading stack falls through to IBM Plex Sans Thai for those glyphs. Prices are set in IBM Plex Sans so ฿ and the dash are the same face. English is the language of these pages. The Thai files are loaded now so a later multilingual Basic site is not a new font decision.
       </p>
       <div class="specimen">
-        <p class="kicker">CNX Web body</p>
+        <p class="kicker">CNXweb body</p>
         <p>A website for a Chiang Mai business, set in IBM Plex Sans at 1rem.</p>
         <p class="thai-specimen" lang="th">เชียงใหม่ — เว็บไซต์สำหรับธุรกิจท้องถิ่น</p>
         <p class="delta">Type specimen, not page copy. The Thai line is IBM Plex Sans Thai.</p>
@@ -101,14 +101,14 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <p class="delta">League Gothic sets the Latin. The Thai glyphs come from IBM Plex Sans Thai.</p>
       </div>
       <div class="specimen">
-        <p class="kicker">CNXlocal body — not used on CNX Web pages</p>
+        <p class="kicker">CNXlocal body — not used on CNXweb pages</p>
         <p class="serif-specimen">The same sentence in Source Serif 4, which is what cnxlocal.com sets body copy in.</p>
       </div>
       <div class="specimen">
         <p class="kicker">Decorative face — stripped from product pages</p>
         <p class="eyebrow">from the notebook</p>
         <p class="delta">
-          <strong>Stripped.</strong> CNXlocal’s .eyebrow is Reenie Beanie. CNX Web pages use .kicker (League Gothic, uppercase, --tracking-eyebrow 0.22em) instead. The class and the font stay on this page only, so the difference is visible.
+          <strong>Stripped.</strong> CNXlocal’s .eyebrow is Reenie Beanie. CNXweb pages use .kicker (League Gothic, uppercase, --tracking-eyebrow 0.22em) instead. The class and the font stay on this page only, so the difference is visible.
         </p>
       </div>
       <p class="delta">
@@ -154,7 +154,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         ))}
       </div>
       <h3>Kept in the file, not used on pages</h3>
-      <p class="delta"><strong>Stripped from the paint, not from the token list.</strong> Teal and gold are how CNXlocal signals action. CNX Web does not use them, so the two brands do not wear the same accents.</p>
+      <p class="delta"><strong>Stripped from the paint, not from the token list.</strong> Teal and gold are how CNXlocal signals action. CNXweb does not use them, so the two brands do not wear the same accents.</p>
       <div class="swatches">
         {held.map(([name, hex, note]) => (
           <div class="swatch" style={`background: var(${name})`}>
@@ -226,7 +226,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
     <div class="section-inner">
       <h2>Buttons</h2>
       <p class="delta"><strong>Kept.</strong> .btn is League Gothic, uppercase, letter-spacing 0.08em, 1.5px border, min-height 44px. Sizes .btn--sm and .btn--lg. Disabled state is 40% opacity.</p>
-      <p class="delta"><strong>Added.</strong> .btn--mint. Fill is --color-highlight, text and border are ink. This is the CNX Web primary button. Pages use it, .btn--dark, and .btn--outline-dark.</p>
+      <p class="delta"><strong>Added.</strong> .btn--mint. Fill is --color-highlight, text and border are ink. This is the CNXweb primary button. Pages use it, .btn--dark, and .btn--outline-dark.</p>
       <div class="specimen">
         <p class="kicker">Used on pages</p>
         <div class="specimen-row">
@@ -238,7 +238,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         </div>
       </div>
       <div class="specimen">
-        <p class="kicker">Catalog only — not used on CNX Web pages</p>
+        <p class="kicker">Catalog only — not used on CNXweb pages</p>
         <div class="specimen-row">
           <button class="btn btn--gold" type="button">Gold</button>
           <button class="btn btn--teal" type="button">Teal</button>
@@ -287,7 +287,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       </p>
       <p class="delta"><strong>Changed.</strong> .tag was a teal outline. It is now an ink outline. .badge--success still uses --color-highlight, which now reads as the mint accent. .badge--warn (gold) and .badge--error are in the CSS and unused on pages.</p>
       <div class="callout">
-        <p>Callout. CNXlocal tints this with 15% highlight and a highlight left border. CNX Web fills it solid mint and boxes it in ink, so it stays visible on parchment.</p>
+        <p>Callout. CNXlocal tints this with 15% highlight and a highlight left border. CNXweb fills it solid mint and boxes it in ink, so it stays visible on parchment.</p>
       </div>
     </div>
   </section>
@@ -304,7 +304,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
   <section class="section" id="stripped">
     <div class="section-inner stack">
       <h2>Stripped</h2>
-      <p>These are part of CNXlocal’s scrapbook language. They are not in the CNX Web pages.</p>
+      <p>These are part of CNXlocal’s scrapbook language. They are not in the CNXweb pages.</p>
       <ul>
         <li>Paper grain, tape corners, torn edges, brush strokes</li>
         <li>Polaroid and postcard frames, tilts, stamps</li>
@@ -327,26 +327,26 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         How client work is shown, and why a client site is not wrapped in this header.
       </p>
       <p>
-        The marketing site is stylized on purpose: League Gothic, ink, mint, square edges, parchment. That is CNX Web. A client page inside <code>SiteHeader</code> would wear our brand. CNX Pole’s pink and Fredoka would fight the mint wordmark. So client work is not wrapped in the marketing chrome.
+        The marketing site is stylized on purpose: League Gothic, ink, mint, square edges, parchment. That is CNXweb. A client page inside <code>SiteHeader</code> would wear our brand. CNX Pole’s pink and Fredoka would fight the mint wordmark. So client work is not wrapped in the marketing chrome.
       </p>
       <h3>Three layers</h3>
       <p>
-        <strong>Portfolio index and case studies</strong> (<a href={u('/portfolio/')}>/portfolio/</a>, <a href={u('/portfolio/mango-door/')}>/portfolio/[slug]/</a>) use the normal CNX Web chrome. The card under a screenshot is white with an ink hairline. It is not tinted with the client’s color, and it is not tinted with mint. Mint stays on our own buttons. The shot sits in a plain browser frame (warm gray dots, not a brand color). The case study adds a phone frame and a short fact list: tier, pages, languages, the address pattern, and what the piece is there to show. The live site is not iframed. An iframe under a fixed header gives two scrollbars and makes the client look like a widget.
+        <strong>Portfolio index and case studies</strong> (<a href={u('/portfolio/')}>/portfolio/</a>, <a href={u('/portfolio/mango-door/')}>/portfolio/[slug]/</a>) use the normal CNXweb chrome. The card under a screenshot is white with an ink hairline. It is not tinted with the client’s color, and it is not tinted with mint. Mint stays on our own buttons. The shot sits in a plain browser frame (warm gray dots, not a brand color). The case study adds a phone frame and a short fact list: tier, pages, languages, the address pattern, and what the piece is there to show. The live site is not iframed. An iframe under a fixed header gives two scrollbars and makes the client look like a widget.
       </p>
       <p>
-        <strong>The site itself</strong> (<a href={u('/sample/')}>/sample/…</a> and <a href={u('/sites/cnxpole/')}>/sites/cnxpole/</a>) uses its own CSS. <code>SampleLayout</code> gives it a one-line parchment bar: a status, and “Built by CNX Web”, linking to the case study. The bar is ink on parchment, no mint fill, so it reads as a credit rather than a frame. CNX Pole keeps its own header, pink, and Fredoka. On that site the bar says “Client site.” Fictional samples still say they are samples.
+        <strong>The site itself</strong> (<a href={u('/sample/')}>/sample/…</a> and <a href={u('/sites/cnxpole/')}>/sites/cnxpole/</a>) uses its own CSS. <code>SampleLayout</code> gives it a one-line parchment bar: a status, and “Built by CNXweb”, linking to the case study. The bar is ink on parchment, no mint fill, so it reads as a credit rather than a frame. CNX Pole keeps its own header, pink, and Fredoka. On that site the bar says “Client site.” Fictional samples still say they are samples.
       </p>
       <p>
-        <strong>Tiers are grouped, not skinned the same.</strong> Free is the directory template: one page of jobs, hours, and how to get in touch (<a href={u('/sample/ladder-latch/')}>Ladder & Latch</a>). Basic is about five pages, with the business’s own navigation and an English/Thai switch (<a href={u('/sample/mango-door/')}>Mango Door</a>, <a href={u('/sample/jasmine-hour/')}>Jasmine Hour</a>). Custom leaves that shape (<a href={u('/sample/alley-rooms/')}>Alley Rooms</a>, <a href={u('/sample/sunday-clay/')}>Sunday Clay</a>). The five demos are fictional and say so on the bar, the card, and the case study. Sample menu prices are labeled as samples. They are not CNX Web’s ฿— prices. There are no reviews and no ratings. CNX Pole is the client piece: first on Portfolio, and first in the home showcase. The marketing site stays noindex.
+        <strong>Tiers are grouped, not skinned the same.</strong> Free is the directory template: one page of jobs, hours, and how to get in touch (<a href={u('/sample/ladder-latch/')}>Ladder & Latch</a>). Basic is about five pages, with the business’s own navigation and an English/Thai switch (<a href={u('/sample/mango-door/')}>Mango Door</a>, <a href={u('/sample/jasmine-hour/')}>Jasmine Hour</a>). Custom leaves that shape (<a href={u('/sample/alley-rooms/')}>Alley Rooms</a>, <a href={u('/sample/sunday-clay/')}>Sunday Clay</a>). The five demos are fictional and say so on the bar, the card, and the case study. Sample menu prices are labeled as samples. They are not CNXweb’s prices. There are no reviews and no ratings. CNX Pole is the client piece: first on Portfolio, and first in the home showcase. The marketing site stays noindex.
       </p>
       <p>
-        <strong>Round 2.</strong> Screenshot frames set <code>height: auto</code> so a <code>height="800"</code> attribute cannot stretch the image into a thin slice. Portfolio shots are recaptured from a dense section of each sample (menu, classes, jobs, booking), and cards use the phone shot below 600px. Portfolio is grouped by business type. Tier stays a tag. Alley Rooms is the Custom example: gallery, map, and a booking panel. Sunday Clay is Basic. The home hero is a Maps card, a phone, and LINE / WhatsApp, not a cropped cafe shot. A labeled CNXlocal listing mock sits on the home page and on Free. Teal and gold appear only inside that mock, as a picture of the sibling brand, not as CNX Web paint. The footer mint button keeps ink text, because <code>.site-footer a</code> was painting it cream. The free form asks for the Google Maps link first, and the field is required.
+        <strong>Round 2.</strong> Screenshot frames set <code>height: auto</code> so a <code>height="800"</code> attribute cannot stretch the image into a thin slice. Portfolio shots are recaptured from a dense section of each sample (menu, classes, jobs, booking), and cards use the phone shot below 600px. Portfolio is grouped by business type. Tier stays a tag. Alley Rooms is the Custom example: gallery, map, and a booking panel. Sunday Clay is Basic. The home hero is a Maps card, a phone, and LINE / WhatsApp, not a cropped cafe shot. A labeled CNXlocal listing mock sits on the home page and on Free. Teal and gold appear only inside that mock, as a picture of the sibling brand, not as CNXweb paint. The footer mint button keeps ink text, because <code>.site-footer a</code> was painting it cream. The free form asks for the Google Maps link first, and the field is required.
       </p>
       <p class="delta">
-        <strong>Kept.</strong> Marketing pages still do not use gold, teal, or coral as CNX Web paint, and they do not use an editorial serif for our own type. The sample businesses use their own photos (Unsplash License, listed in the README). CNX Pole is presented as a finished client site. Its logo is only in the nav, and the line under the title does not repeat the title.
+        <strong>Kept.</strong> Marketing pages still do not use gold, teal, or coral as CNXweb paint, and they do not use an editorial serif for our own type. The sample businesses use their own photos (Unsplash License, listed in the README). CNX Pole is presented as a finished client site. Its logo is only in the nav, and the line under the title does not repeat the title.
       </p>
       <p class="delta">
-        <strong>Changed.</strong> The tier block is three cards (mint, white, ink) instead of one dense comparison table. FAQ answers are cards, two tints, not a single open list. The review list on How we build is written. Turnaround is still a placeholder. The sole-proprietorship line is removed. It was not verified.
+        <strong>Changed.</strong> The tier block is three cards (mint, white, ink) instead of one dense comparison table. FAQ answers are cards, two tints, not a single open list. The review list on How we build is written. A Basic site launches in about two weeks. The sole-proprietorship line is removed. It was not verified.
       </p>
     </div>
   </section>
@@ -354,10 +354,10 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
   <section class="section" id="pages">
     <div class="section-inner stack">
       <h2>Pages</h2>
-      <p><a href={u('/')}>Home</a> — the offer, a screenshot, three tiers, a strip from the portfolio, and the questions. Prices are ฿—.</p>
+      <p><a href={u('/')}>Home</a> — the studio, the proof, and a menu. Prices live on Packages: Free ฿0, Basic ฿30,000 (~$880), Custom from ฿135,000 (~$4,000).</p>
       <p><a href={u('/portfolio/')}>Portfolio</a> — the case studies live under it. Old <code>/work/</code> paths redirect here. <a href={u('/sample/')}>Samples</a> lists the five fictional sites without the case-study frame.</p>
       <p><a href={u('/packages/')}>Packages</a> — Free, Basic, and Custom, how a site gets built, and the price and ownership questions. <a href={u('/free/')}>Free</a> is the procedure. <a href={u('/custom/')}>Custom</a> is the scoped build. <a href={u('/claim/')}>/claim/</a> is the same application.</p>
-      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Portfolio and the home showcase. Free sites are described as an address on the CNX Web domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
+      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Portfolio and the home showcase. Free sites are described as an address on the CNXweb domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
       <p>
         English-first. The cookie banner is not mounted. GA4 code stays in <code>ConsentBanner.astro</code> until a real measurement ID exists. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
       </p>
@@ -365,14 +365,14 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <h2>Decisions to lock</h2>
       <p>These stay off the public pages. Public copy says what is already true and leaves the rest out. It does not narrate the gap. How a free site is chosen is written on <a href={u('/free/#how-we-choose')}>Free</a>.</p>
       <ul>
-        <li>Prices. Public pages show ฿— and say we will confirm the price before anyone pays.</li>
+        <li>Prices. Free is ฿0. Basic is ฿30,000 (~$880), with a founding rate of ฿15,000 (~$440) for the first five clients. Custom starts at ฿135,000 (~$4,000).</li>
         <li>The domain.</li>
         <li>Languages on each tier, and who checks the Thai.</li>
         <li>File ownership, leaving with a copy, and whose name is on a custom domain.</li>
         <li>Hosting, revisions, year-two care, and the managed-year fee.</li>
         <li>A turnaround time. Do not invent a number of days.</li>
         <li>Legal entity and the privacy controller’s name. The public privacy notice does not name the email provider. When that is locked, name it here and on the notice.</li>
-        <li>LINE, WhatsApp, and email accounts for CNX Web. The sticky LINE button is off until an account exists. Contact leads with the form.</li>
+        <li>LINE, WhatsApp, and email accounts for CNXweb. The sticky LINE button is off until an account exists. Contact leads with the form.</li>
         <li>Whether a later Maps edit will ever update a site. The live answer is no.</li>
       </ul>
       <p>
@@ -414,7 +414,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <ul>
         <li><code>.hero</code> — the offer and the path diagram. The three boxed steps under it are gone. LINE and WhatsApp sit inside the site card.</li>
         <li><code>.work-entry</code> — CNX Pole, full width: framed desktop shot, narrow facts, then the listing pair.</li>
-        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you, from a minimum budget. Prices stay ฿—.</li>
+        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you. Free is ฿0. Basic is ฿30,000 (~$880). Custom starts at ฿135,000 (~$4,000).</li>
         <li><code>.contact-rows</code> — the form beside what happens next.</li>
         <li><code>.card</code> — square corners, no shadow. Purpose decides the fill. Paper-2, no border: the Home editorial menu entries, and the Free and Basic tiers. One <code>--edge</code> (<code>.card--edge</code>): screenshots and the listing mock, each with that single edge and its browser bar. Ink fill only: the Custom tier.</li>
         <li><code>.break-rule</code> — a content-width <code>--edge</code>, with space above and below. The default break, when the topic shifts and the mood does not.</li>
@@ -432,7 +432,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. That pair is the proof, and it stays an artifact. CNX Pole photos are not used as decoration on CNXweb pages. Lily and Kris appear once, in the split beside “Who we are,” at the portrait’s own ratio. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
       </p>
       <p>
-        On Free, the fact ledger gains three rows that are still open: who holds the address, who has access, and what happens if you stop or move. Each says “Still being set.” That is not a legal claim. The address, who looks after the site, and the managed year at ฿— were already decided and stay in the ledger.
+        On Free, the fact ledger says who holds the address, who has access, and what happens if you leave. You own the content. We hold a free address on our domain. If you leave, we hand over the files. Basic hosting after year one is ฿3,000 (~$90) a year.
       </p>
       <p class="delta">
         <strong>Checks, report only.</strong> <code>stylelint</code> allows a border value of <code>var(--hair)</code>, <code>var(--edge)</code>, <code>var(--heavy)</code>, <code>0</code>, or <code>none</code>. <code>scripts/design-gate.sh</code> checks that <code>var(--edge)</code> sits between <code>EDGE-START</code> and <code>EDGE-END</code> in <code>app.css</code>, that marketing pages do not grow inline styles or long style blocks, that client and sample CSS do not use the studio tokens, and that samples do not load <code>app.css</code>. Both run in CI with <code>continue-on-error</code>. They do not block the preview. The build tracker still uses inline swatches; the gate reports them.

@@ -5,18 +5,18 @@ import { u } from '../lib/url';
 ---
 
 <BaseLayout
-  title="Contact — CNX Web"
-  description="Send a message to CNX Web. We'll get back to you."
+  title="Contact — CNXweb"
+  description="Send a message to CNXweb. We reply by LINE, WhatsApp, or email."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
       <p class="kicker">Contact</p>
       <h1 class="hero-title">Send a message.</h1>
-      <p class="lead">Send a message and we'll get back to you.</p>
+      <p class="lead">Tell us about the business. We reply by LINE, WhatsApp, or email.</p>
       <EnquiryForm
         kind="contact"
         submit="Send"
-        consent={`I agree that CNX Web may use this message to reply. <a href="${u('/privacy/')}">Privacy notice</a>.`}
+        consent={`I agree that CNXweb may use this message to reply. <a href="${u('/privacy/')}">Privacy notice</a>.`}
         fields={[
           { id: 'name', name: 'name', label: 'Your name', autocomplete: 'name', required: true },
           { id: 'reply', name: 'reply', label: 'How should we reply', required: true, help: 'LINE, WhatsApp, or email.' },

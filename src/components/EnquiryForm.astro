@@ -1,6 +1,4 @@
 ---
-import { isPreview } from '../config';
-
 interface Field {
   id: string;
   name: string;
@@ -31,16 +29,6 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
     <label for={`${kind}-company-website`}>Company website</label>
     <input id={`${kind}-company-website`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
   </div>
-
-  {
-    isPreview && (
-      <div class="callout">
-        <p>
-          <strong>Preview.</strong> This form does not send messages yet.
-        </p>
-      </div>
-    )
-  }
 
   {
     fields.map((field) => (

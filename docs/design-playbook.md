@@ -1,6 +1,6 @@
 # CNXweb design playbook
 
-The source for the CNXweb site and every client site built from this factory. It supersedes scattered notes on the build tracker. The live wordmark still reads “CNX Web” until the new one arrives. The brand name in these rules is CNXweb.
+The source for the CNXweb site and every client site built from this factory. It supersedes scattered notes on the build tracker. The brand is written CNXweb.
 
 ## Tokens
 
