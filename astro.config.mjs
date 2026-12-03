@@ -23,15 +23,6 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  redirects: {
-    '/work/': '/portfolio/',
-    '/work/cnxpole/': '/portfolio/cnxpole/',
-    '/work/mango-door/': '/portfolio/mango-door/',
-    '/work/jasmine-hour/': '/portfolio/jasmine-hour/',
-    '/work/sunday-clay/': '/portfolio/sunday-clay/',
-    '/work/alley-rooms/': '/portfolio/alley-rooms/',
-    '/work/ladder-latch/': '/portfolio/ladder-latch/',
-  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/build-tracker') && !page.includes('/og-card'),
