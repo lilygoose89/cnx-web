@@ -354,7 +354,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
   <section class="section" id="pages">
     <div class="section-inner stack">
       <h2>Pages</h2>
-      <p><a href={u('/')}>Home</a> — the studio, the proof, and a menu. Prices live on Packages: Free ฿0, Basic ฿30,000 (~$880). Custom is priced per project.</p>
+      <p><a href={u('/')}>Home</a> — the studio, the proof, and a menu. Prices live on Packages: Free ฿0, Basic ฿30,000 (~$880), Custom from ฿135,000 (~$4,000).</p>
       <p><a href={u('/portfolio/')}>Portfolio</a> — the case studies live under it. Old <code>/work/</code> paths redirect here. <a href={u('/sample/')}>Samples</a> lists the five fictional sites without the case-study frame.</p>
       <p><a href={u('/packages/')}>Packages</a> — Free, Basic, and Custom, how a site gets built, and the price and ownership questions. <a href={u('/free/')}>Free</a> is the procedure. <a href={u('/custom/')}>Custom</a> is the scoped build. <a href={u('/claim/')}>/claim/</a> is the same application.</p>
       <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Portfolio and the home showcase. Free sites are described as an address on the CNXweb domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
@@ -365,7 +365,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <h2>Decisions to lock</h2>
       <p>These stay off the public pages. Public copy says what is already true and leaves the rest out. It does not narrate the gap. How a free site is chosen is written on <a href={u('/free/#how-we-choose')}>Free</a>.</p>
       <ul>
-        <li>Prices. Free is ฿0. Basic is ฿30,000 (~$880), with a founding rate of ฿15,000 (~$440) for the first five clients. Custom is priced per project.</li>
+        <li>Prices. Free is ฿0. Basic is ฿30,000 (~$880), with a founding rate of ฿15,000 (~$440) for the first five clients. Custom starts at ฿135,000 (~$4,000).</li>
         <li>The domain.</li>
         <li>Languages on each tier, and who checks the Thai.</li>
         <li>File ownership, leaving with a copy, and whose name is on a custom domain.</li>
@@ -414,7 +414,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <ul>
         <li><code>.hero</code> — the offer and the path diagram. The three boxed steps under it are gone. LINE and WhatsApp sit inside the site card.</li>
         <li><code>.work-entry</code> — CNX Pole, full width: framed desktop shot, narrow facts, then the listing pair.</li>
-        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you. Free is ฿0. Basic is ฿30,000 (~$880). Custom is priced per project.</li>
+        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you. Free is ฿0. Basic is ฿30,000 (~$880). Custom starts at ฿135,000 (~$4,000).</li>
         <li><code>.contact-rows</code> — the form beside what happens next.</li>
         <li><code>.card</code> — square corners, no shadow. Purpose decides the fill. Paper-2, no border: the Home editorial menu entries, and the Free and Basic tiers. One <code>--edge</code> (<code>.card--edge</code>): screenshots and the listing mock, each with that single edge and its browser bar. Ink fill only: the Custom tier.</li>
         <li><code>.break-rule</code> — a content-width <code>--edge</code>, with space above and below. The default break, when the topic shifts and the mood does not.</li>
@@ -432,7 +432,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. That pair is the proof, and it stays an artifact. CNX Pole photos are not used as decoration on CNXweb pages. Lily and Kris appear once, in the split beside “Who we are,” at the portrait’s own ratio. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
       </p>
       <p>
-        On Free, the fact ledger says who holds the address, who has access, and what happens if you leave. You own the content. We hold a free address on our domain. If you leave, we hand over the files. Hosting and care are set out in writing before we build.
+        On Free, the fact ledger says who holds the address, who has access, and what happens if you leave. You own the content. We hold a free address on our domain. If you leave, we hand over the files. Basic hosting after year one is ฿3,000 (~$90) a year.
       </p>
       <p class="delta">
         <strong>Checks, report only.</strong> <code>stylelint</code> allows a border value of <code>var(--hair)</code>, <code>var(--edge)</code>, <code>var(--heavy)</code>, <code>0</code>, or <code>none</code>. <code>scripts/design-gate.sh</code> checks that <code>var(--edge)</code> sits between <code>EDGE-START</code> and <code>EDGE-END</code> in <code>app.css</code>, that marketing pages do not grow inline styles or long style blocks, that client and sample CSS do not use the studio tokens, and that samples do not load <code>app.css</code>. Both run in CI with <code>continue-on-error</code>. They do not block the preview. The build tracker still uses inline swatches; the gate reports them.

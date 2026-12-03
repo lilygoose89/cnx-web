@@ -98,7 +98,7 @@ The sticky LINE button is also off until a LINE account exists. Contact leads wi
 
 Still Lily’s decisions, not facts this repo should invent:
 
-- Prices on the site: Free ฿0, Basic ฿30,000 (~$880). Custom is priced per project.
+- Prices are set: Free ฿0, Basic ฿30,000 (~$880), Custom from ฿135,000 (~$4,000)
 - The domain name, and `CNX_SITE`
 - Who is chosen for the free site each month
 - The legal entity, and a privacy contact email
