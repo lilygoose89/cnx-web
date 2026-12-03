@@ -40,6 +40,32 @@ if bad:
     print("\n".join(bad))
     sys.exit(1)
 print("ok box-shadow")
+
+# A label is 0.75rem. Flag any font-size declared smaller than that.
+label_rem = 0.75
+size_re = re.compile(r"font-size:\s*([^;]+)")
+num_re = re.compile(r"(-?(?:\d+\.?\d*|\.\d+))(px|rem|em)")
+small = []
+for name in ("src/styles/app.css", "src/styles/showcase.css"):
+    for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
+        code = line.split("/*", 1)[0]
+        found = size_re.search(code)
+        if not found:
+            continue
+        value = found.group(1).strip()
+        if "var(--label-size)" in value:
+            continue
+        for num, unit in num_re.findall(value):
+            n = float(num)
+            as_rem = n / 16 if unit == "px" else n
+            if as_rem < label_rem:
+                small.append(f"{name}:{i} font-size: {value}")
+                break
+if small:
+    print("FAIL font-size under the label token (0.75rem)")
+    print("\n".join(small))
+    sys.exit(1)
+print("ok label size")
 PY
 if [[ $? -ne 0 ]]; then fail=1; fi
 

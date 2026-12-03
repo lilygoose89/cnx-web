@@ -20,7 +20,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
-**`.label`.** Purpose: a small name above a thing. When: a kicker or a ledger term. When not: a heading or a boxed tag. Constraint: `--label-size` only. Never smaller. Never outlined.
+**`.label`.** Purpose: a small name above a thing. When: a kicker or a ledger term. When not: a heading or a boxed tag. Constraint: `font-size: var(--label-size)` exactly. Never a smaller size. Never outlined.
 
 **`.callout`.** Purpose: a short note. When: one aside. When not: a section. Constraint: paper-2 fill, no border.
 
@@ -36,7 +36,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-tint`.** Purpose: a set that belongs together. When: a menu or a list. When not: a single sentence, or a photo. Constraint: full-width paper-2. No extra frame around the set.
 
-Never use the same break twice in a row.
+Never use the same break twice in a row. Every break recipe owns its own vertical spacing. A neighboring section does not cancel it.
 
 ## Page jobs
 

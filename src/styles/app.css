@@ -236,6 +236,12 @@ main:focus {
   padding-top: 0;
 }
 
+/* Each break owns its own vertical space. The rule above must not cancel it. */
+.section + .section.break-split,
+.section + .section.break-tint {
+  padding-top: 2.5rem;
+}
+
 .section--hero {
   padding-top: calc(4rem + var(--hero-pad));
   padding-bottom: var(--hero-pad);
@@ -258,6 +264,11 @@ main:focus {
 @media (min-width: 48rem) {
   .section {
     padding: 4rem 2rem;
+  }
+
+  .section + .section.break-split,
+  .section + .section.break-tint {
+    padding-top: 4rem;
   }
 }
 
@@ -1760,11 +1771,13 @@ legend {
 
 .ledger dt {
   font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-weight: 400;
   font-size: var(--label-size);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.35;
   color: var(--color-ink-mid);
-  margin-bottom: 0.25rem;
+  margin: 0 0 0.25rem;
 }
 
 .ledger dd {
