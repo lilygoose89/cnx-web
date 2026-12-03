@@ -30,9 +30,9 @@ pnpm preview
 
 ## Showcase
 
-Client sites are not wrapped in the CNX Web header. `/work/` is a neutral index of screenshots. Each case study adds a phone frame and a few facts. The site itself (`/sample/…`, and the CNX Pole draft at `/sites/cnxpole/`) keeps its own CSS and carries a one-line “Built by CNX Web” bar. The reasoning is on the build tracker.
+Client sites are not wrapped in the CNX Web header. `/work/` is a neutral index of screenshots. Each case study adds a phone frame and a few facts. The site itself (`/sample/…`, and CNX Pole at `/sites/cnxpole/`) keeps its own CSS and carries a one-line “Built by CNX Web” bar. The reasoning is on the build tracker.
 
-Five businesses under `/sample/` are fictional: Mango Door (cafe), Jasmine Hour (massage), Alley Rooms (guesthouse), Ladder & Latch (home repair), Sunday Clay (pottery class). CNX Pole is a real studio. That page is a draft example, the owner has not approved it, and it is not a launch.
+Five businesses under `/sample/` are fictional: Mango Door (cafe), Jasmine Hour (massage), Alley Rooms (guesthouse), Ladder & Latch (home repair), Sunday Clay (pottery class). CNX Pole is a client site.
 
 Portfolio screenshots are generated from the built pages:
 
@@ -105,7 +105,6 @@ Still Lily’s decisions, not facts this repo should invent:
 - The 24-month retention line in the privacy notice, if it should change
 - Brevo key and inbox
 - GA4 measurement ID
-- Whether CNX Pole may be shown with its name
 - Turnaround, in days
 - Ownership, export, and whose name a domain is registered in
 - Which languages, and who checks Thai
@@ -141,6 +140,6 @@ CNX Pole still uses the studio’s own images already in this repo. Those are no
 - Astro 5, `output: 'static'`
 - League Gothic for marketing headings
 - IBM Plex Sans for body, with IBM Plex Sans Thai in the stack
-- Sample sites bring their own fonts (Fraunces, Outfit, Lora, Oswald, Permanent Marker, Fredoka on the CNX Pole draft)
+- Sample sites bring their own fonts (Fraunces, Outfit, Lora, Oswald, Permanent Marker, Fredoka on CNX Pole)
 
 Fonts are self-hosted. The draft does not call Google Fonts at runtime. Google Analytics is the only Google script, and only after consent.

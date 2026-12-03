@@ -14,23 +14,29 @@ import { u } from '../../lib/url';
       <p class="kicker">Work</p>
       <h1 class="hero-title">Your site should look like you.</h1>
       <p class="lead">
-        These are sample sites, each with its own look. Open one and our header is gone. Only a small “Built by CNX Web” line remains.
+        These sites keep their own look. Open one and our header is gone. Only a small “Built by CNX Web” line remains.
       </p>
       <p>
-        Five of these businesses are fictional, so you can see the range before we have a stack of launched sites. <a href={u('/work/cnxpole/')}>CNX Pole</a> is a real studio; that page is a draft the owner has not approved.
+        <a href={u('/work/cnxpole/')}>CNX Pole</a> is a client. The other five businesses are fictional samples, so you can see more of the range.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="section-inner work-groups">
+      <div class="stack">
+        <h2>Client</h2>
+        <div class="work-grid">
+          {work.filter((item) => item.kind === 'client').map((item) => <WorkCard item={item} />)}
+        </div>
+      </div>
       {
         categoryOrder.map((category) => (
           <div class="stack">
             <h2>{categoryLabel[category]}</h2>
             <div class="work-grid">
               {work
-                .filter((item) => item.category === category)
+                .filter((item) => item.category === category && item.kind === 'sample')
                 .map((item) => (
                   <WorkCard item={item} />
                 ))}

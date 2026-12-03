@@ -1,5 +1,5 @@
 export type Tier = 'free' | 'basic' | 'custom';
-export type WorkKind = 'sample' | 'draft';
+export type WorkKind = 'sample' | 'client';
 
 export interface WorkItem {
   slug: string;
@@ -71,9 +71,9 @@ export const work: WorkItem[] = [
     name: 'CNX Pole',
     trade: 'Pole studio',
     category: 'wellness',
-    kind: 'draft',
+    kind: 'client',
     tier: 'free',
-    summary: 'A real Chiang Mai studio. The page is a draft. The owner has not approved it.',
+    summary: 'Pole dance and fitness in Chiang Mai. Classes, prices, and how to visit, in the studio’s own look.',
     pages: '1 long page · schedule, prices, visit',
     languages: 'English, with a few Thai lines from the studio’s own public posts.',
     address: 'An address like cnxpole.[our-domain].',

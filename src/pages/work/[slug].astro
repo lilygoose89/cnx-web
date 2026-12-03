@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { item } = Astro.props;
-const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
+const kind = item.kind === 'client' ? 'Client' : 'Fictional sample';
 ---
 
 <BaseLayout title={`${item.name} — CNX Web`} description={item.summary} ogImage={item.desktop}>
@@ -87,13 +87,7 @@ const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
         </div>
       </dl>
       {
-        item.kind === 'draft' ? (
-          <div class="callout">
-            <p>
-              <strong>Not a launch.</strong> CNX Pole is a real studio. The owner has not approved this page. It is a draft, not a launch.
-            </p>
-          </div>
-        ) : (
+        item.kind === 'sample' && (
           <div class="callout">
             <p>
               <strong>An example.</strong> Sample menus and prices on that site are made up. This is not a real client.

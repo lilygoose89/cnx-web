@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { item } = Astro.props;
-const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
+const kind = item.kind === 'client' ? '' : 'Fictional sample';
 ---
 
 <article class="work-card">
@@ -22,11 +22,11 @@ const kind = item.kind === 'draft' ? 'Draft example' : 'Fictional sample';
   <div class="work-body">
     <div class="tag-row">
       <span class="tag">{tierLabel[item.tier]}</span>
-      <span class="tag">{kind}</span>
+      {kind && <span class="tag">{kind}</span>}
     </div>
     <h3>{item.name}</h3>
     <p>{item.pages}</p>
-    <a href={u(`/work/${item.slug}/`)}>{item.kind === 'draft' ? 'About this draft' : 'About this sample'}</a>
+    <a href={u(`/work/${item.slug}/`)}>{item.kind === 'client' ? 'See the case study' : 'About this sample'}</a>
     <a href={u(item.liveHref)}>Open the site</a>
   </div>
 </article>

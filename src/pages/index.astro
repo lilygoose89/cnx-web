@@ -7,7 +7,7 @@ import CnxlocalMock from '../components/CnxlocalMock.astro';
 import { work } from '../data/work';
 import { u } from '../lib/url';
 
-const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
+const strip = ['cnxpole', 'mango-door', 'alley-rooms']
   .map((slug) => work.find((item) => item.slug === slug))
   .filter((item) => item !== undefined);
 ---
@@ -68,7 +68,7 @@ const strip = ['mango-door', 'ladder-latch', 'alley-rooms']
       <div class="work-grid work-grid--3">
         {strip.map((item) => <WorkCard item={item} />)}
       </div>
-      <a class="btn btn--outline-dark" href={u('/work/')}>See all the samples</a>
+      <a class="btn btn--outline-dark" href={u('/work/')}>See the work</a>
     </div>
   </section>
 
