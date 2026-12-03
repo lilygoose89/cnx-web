@@ -12,14 +12,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const shots = path.join(root, 'public/work/shots');
 const ogDir = path.join(root, 'public/og');
 
-const pages = [
-  ['mango-door', '/sample/mango-door/'],
-  ['jasmine-hour', '/sample/jasmine-hour/'],
-  ['alley-rooms', '/sample/alley-rooms/'],
-  ['ladder-latch', '/sample/ladder-latch/'],
-  ['sunday-clay', '/sample/sunday-clay/'],
-  ['cnxpole', '/sites/cnxpole/'],
-];
+const pages = [['cnxpole', '/sites/cnxpole/']];
 
 await mkdir(shots, { recursive: true });
 await mkdir(ogDir, { recursive: true });

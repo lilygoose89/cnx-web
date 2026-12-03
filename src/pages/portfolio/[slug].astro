@@ -18,14 +18,13 @@ interface Props {
 
 const { item } = Astro.props;
 const pole = item.slug === 'cnxpole';
-const kind = pole ? studioLabel : 'Fictional sample';
 ---
 
 <BaseLayout title={`${item.name} — CNXweb`} description={item.summary} ogImage={item.desktop}>
   <section class:list={['section', 'section--hero', pole && 'page-case']}>
     <div class="section-inner stack stack--hero">
       <h1 class="hero-title">{item.name}</h1>
-      <p class="label">{pole ? studioLabel : `${kind} · ${tierLabel[item.tier]}`}</p>
+      {pole && <p class="label">{studioLabel}</p>}
       <p class="lead">{item.summary}</p>
       <div class="case-cta">
         <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
@@ -98,15 +97,6 @@ const kind = pole ? studioLabel : 'Fictional sample';
           <dd>{item.youGet}</dd>
         </div>
       </dl>
-      {
-        item.kind === 'sample' && (
-          <div class="callout">
-            <p>
-              <strong>An example.</strong> Sample menus and prices on that site are made up. This is not a real client.
-            </p>
-          </div>
-        )
-      }
       <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
     </div>
   </section>

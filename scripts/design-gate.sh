@@ -83,14 +83,14 @@ else
 fi
 
 tokens='--hair|--edge|--heavy|--paper-2|--label-size'
-if grep -R -n -E -e "$tokens" src/styles/pole.css src/styles/samples src/pages/sample src/pages/sites; then
+if grep -R -n -E -e "$tokens" src/styles/pole.css src/pages/sites; then
   say "FAIL studio token in client or sample CSS"
   fail=1
 else
   say "ok client and sample CSS avoid studio tokens"
 fi
 
-if grep -R -n "styles/app.css" src/layouts/Document.astro src/layouts/SampleLayout.astro src/pages/sample src/pages/sites src/components/samples; then
+if grep -R -n "styles/app.css" src/layouts/Document.astro src/layouts/SampleLayout.astro src/pages/sites; then
   say "FAIL a sample or client shell loads app.css"
   fail=1
 else

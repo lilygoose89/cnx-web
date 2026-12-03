@@ -20,11 +20,11 @@ Each recipe has one job. Use it for that job only.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
-**`.label`.** Purpose: a functional name. When: a footer column title, an honesty label such as “Fictional sample”, or a portfolio ledger key. When not: a kicker above a heading. Constraint: `font-size: var(--label-size)` exactly. Never a smaller size. Never outlined. Never placed directly above an `h1`, `h2`, or `h3`.
+**`.label`.** Purpose: a functional name. When: a footer column title, the studio label on Portfolio, or a portfolio ledger key. When not: a kicker above a heading. Constraint: `font-size: var(--label-size)` exactly. Never a smaller size. Never outlined. Never placed directly above an `h1`, `h2`, or `h3`.
 
 **`.callout`.** Purpose: a short note. When: one aside. When not: a section. Constraint: paper-2 fill, no border.
 
-**`.cells`.** Purpose: a grid of samples. When: several works share a hairline. When not: one featured piece. Constraint: hairlines on the cells. The shot inside is its own frame, padded off the line.
+**`.cells`.** Purpose: a grid of real client sites. When: several works share a row. When not: the studio piece, which stands alone. Constraint: hairlines on the cells. Each site is a `.window`. Portfolio uses real client work only. No fictional samples.
 
 **`.set` / pair.** Purpose: two related artifacts. When: a listing beside its site. When not: a menu. Constraint: no outer box on the pair. Hairline between the columns. Each artifact keeps its own single edge.
 
@@ -56,7 +56,7 @@ Home is an editorial menu. It is not the offer page. The free website is the off
 
 ## Typography
 
-League Gothic for headings. IBM Plex Sans, with IBM Plex Sans Thai, for body. One small size, `--label-size`, and only for functional labels: form fields, footer column titles, honesty labels on samples, and portfolio ledger keys. No eyebrows or kickers above headings on CNXweb. A heading starts the section. Trust points use a bold lead-in in the body, not an uppercase micro-label.
+League Gothic for headings. IBM Plex Sans, with IBM Plex Sans Thai, for body. One small size, `--label-size`, and only for functional labels: form fields, footer column titles, the studio label on Portfolio, and portfolio ledger keys. No eyebrows or kickers above headings on CNXweb. A heading starts the section. Trust points use a bold lead-in in the body, not an uppercase micro-label. Portfolio shows real client work only. There are no fictional samples.
 
 ## Photo rules
 

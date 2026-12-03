@@ -3,13 +3,16 @@ import { u } from '../lib/url';
 
 interface Props {
   src: string;
+  avif?: string;
   phone?: string;
   alt: string;
   address: string;
   href?: string;
+  width?: number;
+  height?: number;
 }
 
-const { src, alt, address, href, phone } = Astro.props;
+const { src, avif, alt, address, href, phone, width = 1280, height = 800 } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
@@ -18,7 +21,8 @@ const Tag = href ? 'a' : 'div';
     <span class="window-address">{address}</span>
   </span>
   <picture>
+    {avif && <source type="image/avif" srcset={u(avif)} />}
     {phone && <source media="(max-width: 600px)" srcset={u(phone)} />}
-    <img src={u(src)} alt={alt} width="1280" height="800" />
+    <img src={u(src)} alt={alt} width={width} height={height} />
   </picture>
 </Tag>

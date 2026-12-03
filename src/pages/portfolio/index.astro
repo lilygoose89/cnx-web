@@ -1,25 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeviceFrame from '../../components/DeviceFrame.astro';
-import WorkCard from '../../components/WorkCard.astro';
-import { categoryLabel, categoryOrder, studioLabel, work } from '../../data/work';
+import { pastClients, studioLabel, work } from '../../data/work';
 import { u } from '../../lib/url';
 
 const pole = work.find((item) => item.slug === 'cnxpole');
-const samples = categoryOrder.flatMap((category) =>
-  work.filter((item) => item.category === category && item.kind === 'sample'),
-);
 ---
 
 <BaseLayout
   title="Portfolio — CNXweb"
-  description="Sites we have built. CNX Pole is our own studio. The other five are fictional samples."
+  description="Sites built for Chiang Mai businesses since 2017. CNX Pole is our own studio."
 >
   <section class="section section--hero page-work">
     <div class="section-inner stack stack--hero">
       <h1 class="hero-title">Your site should look like you.</h1>
       <p class="lead">
-        CNX Pole is our own studio. The other five are fictional samples, so you can see the range.
+        CNX Pole is our own studio. These are sites built for Chiang Mai businesses since 2017.
       </p>
     </div>
   </section>
@@ -61,8 +57,25 @@ const samples = categoryOrder.flatMap((category) =>
           </article>
         )
       }
+      <h2>Sites we built</h2>
       <div class="cells">
-        {samples.map((item) => <WorkCard item={item} category={categoryLabel[item.category]} />)}
+        {
+          pastClients.map((item) => (
+            <article class="work-card">
+              <DeviceFrame
+                src={item.image}
+                avif={item.avif}
+                alt={`Screenshot of the ${item.name} site`}
+                address={item.address}
+                width={1280}
+                height={1800}
+              />
+              <h3>{item.name}</h3>
+              <p>{item.facts}</p>
+              <p>{item.pages}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
