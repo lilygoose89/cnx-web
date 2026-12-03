@@ -9,15 +9,16 @@ interface Props {
   photo: string;
   shot: string;
   shotAlt: string;
+  address: string;
   label?: string;
 }
 
-const { name, category, line, photo, shot, shotAlt, label } = Astro.props;
+const { name, category, line, photo, shot, shotAlt, address, label } = Astro.props;
 ---
 
 <div class="pair">
   <div>
-    <article class="card cnxlocal-mock">
+    <article class="card card--edge cnxlocal-mock">
       <img src={u(photo)} alt="" width="640" height="400" />
       <p class="cnxlocal-cat">{category}</p>
       <h3>{name}</h3>
@@ -27,7 +28,13 @@ const { name, category, line, photo, shot, shotAlt, label } = Astro.props;
     {label && <p class="label">{label}</p>}
   </div>
   <div>
-    <figure class="card">
+    <figure class="card card--edge">
+      <span class="device-bar">
+        <i aria-hidden="true"></i>
+        <i aria-hidden="true"></i>
+        <i aria-hidden="true"></i>
+        <span>{address}</span>
+      </span>
       <img src={u(shot)} alt={shotAlt} width="1280" height="800" />
     </figure>
     <p class="label">The site</p>

@@ -13,7 +13,7 @@ const { src, alt, address, href, phone } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
-<Tag class="device card" href={href ? u(href) : undefined}>
+<Tag class="device card card--edge" href={href ? u(href) : undefined}>
   <span class="device-bar">
     <i aria-hidden="true"></i>
     <i aria-hidden="true"></i>

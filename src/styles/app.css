@@ -65,7 +65,6 @@
   --spacing-sticky-offset: 6.25rem;
   --radius-card: 2px 12px 2px 14px / 14px 2px 12px 2px;
   --radius-organic: 30px 2px 30% 3px / 4px 10px 3px 30px;
-  --shadow-card: 0 2px 8px #00272b12;
   --shadow-lift: 0 8px 28px #00272b21;
   --motion-fast: 0.15s;
   --motion-base: 0.2s;
@@ -1731,8 +1730,6 @@ legend {
   --hair: 1px solid #00272b1a;
   --edge: 1px solid #00272b;
   --paper-2: #ebe4d8;
-  --surface: #fff;
-  --shadow-card: 0 1px 2px rgba(0, 39, 43, 0.08), 0 8px 24px rgba(0, 39, 43, 0.1);
   --label-size: 0.75rem;
   --space: 1.25rem;
   --heavy: 2px solid #00272b;
@@ -1805,8 +1802,8 @@ legend {
 }
 
 .card {
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  background: var(--paper-2);
+  box-shadow: none;
   border: 0;
   border-radius: 0;
 }
@@ -2033,11 +2030,12 @@ legend {
   padding: var(--space);
 }
 
-.device.card,
-.maps-card.card,
-.pair .card,
-.menu-feature .device.card {
+.card--edge {
   padding: 0;
+}
+
+.mini-phone.card--edge {
+  padding: var(--space);
 }
 
 .path-apps span {
@@ -2051,6 +2049,8 @@ legend {
 .tier--ink.card {
   background: var(--color-dark);
   color: var(--color-bg);
+  border: 0;
+  box-shadow: none;
 }
 
 @media (min-width: 48rem) {
@@ -2154,16 +2154,16 @@ legend {
   border: var(--edge);
 }
 
-.set--pair,
-.device.card,
-.maps-card.card,
-.mini-phone.card,
-.phone.card,
+.card--edge {
+  background: var(--color-white);
+  border: var(--edge);
+  box-shadow: none;
+}
+
 .form-paper.card,
-.tier.card,
-.cnxlocal-mock.card,
-.card .frame {
+.tier.card:not(.tier--ink) {
   border: 0;
+  box-shadow: none;
 }
 
 .field:focus,
@@ -2184,6 +2184,23 @@ legend {
 
 .btn--ghost {
   border-color: color-mix(in srgb, var(--color-bg) 45%, transparent);
+}
+
+.phone.card--edge img,
+.card--edge > img {
+  border: 0;
+}
+
+@media (min-width: 48rem) {
+  .menu-row > .card + .card {
+    border-left: var(--hair);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tier-row > .card + .card {
+    border-left: var(--hair);
+  }
 }
 
 .tier--ink {

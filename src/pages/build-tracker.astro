@@ -212,11 +212,11 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <p class="delta"><strong>Changed.</strong> Every control, card, and button is square (radius 0). CNXlocal’s organic card radius and the irregular --radius-card are kept as tokens and not applied. --radius-minimal was already banished on CNXlocal and stays unused.</p>
       <h3>Shadow</h3>
       <div class="shadow-row">
-        <div class="shadow-demo" style="box-shadow: var(--shadow-card); border: 0">--shadow-card</div>
+        <div class="shadow-demo" style="box-shadow: none; border: 0">No shadow</div>
         <div class="shadow-demo" style="box-shadow: none; border: 0">--shadow-lift · not used</div>
         <div class="shadow-demo">Hairline border · used</div>
       </div>
-      <p class="delta"><strong>Changed.</strong> Highlighted objects use <code>--shadow-card</code> (a soft layered shadow) and <code>--surface</code>, with no ink edge. <code>--shadow-lift</code> stays unused. Ink edges stay on buttons and form fields. Hairlines stay on ledgers, the FAQ, and column dividers.</p>
+      <p class="delta"><strong>Changed.</strong> No box-shadow anywhere. <code>--shadow-card</code> and <code>--surface</code> are dropped. <code>--shadow-lift</code> stays unused. Highlight cards use a <code>--paper-2</code> fill. Artifacts use one ink edge. Custom is an ink fill.</p>
       <p class="delta"><strong>Kept.</strong> Motion is --motion-fast 0.15s, --motion-base 0.2s, --motion-slow 0.3s. Buttons animate background and border only. prefers-reduced-motion removes transitions.</p>
     </div>
   </section>
@@ -415,7 +415,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <li><code>.work-entry</code> — CNX Pole, full width: framed desktop shot, narrow facts, then the listing pair.</li>
         <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you, from a minimum budget. Prices stay ฿—.</li>
         <li><code>.contact-rows</code> — the form beside what happens next.</li>
-        <li><code>.card</code> — a surface with <code>--shadow-card</code>, square corners, no border. Cards replace outlined frames for artifacts: screenshots, the listing mock, the hero path pieces, the home menu, and the package tiers. Custom stays ink-filled, still a card.</li>
+        <li><code>.card</code> — square corners, no shadow. Purpose decides the fill. Paper-2, no border: the Home editorial menu entries, and the Free and Basic tiers. One <code>--edge</code> (<code>.card--edge</code>): screenshots and the listing mock, each with that single edge and its browser bar. Ink fill only: the Custom tier.</li>
         <li><code>.band</code> — a full-bleed photo, about 48vh on desktop and shorter on a phone, <code>object-fit: cover</code>, no frame. Home uses two: the CNX Pole studio, and Lily and Kris.</li>
       </ul>
       <p>

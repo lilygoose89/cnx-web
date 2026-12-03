@@ -32,11 +32,11 @@ for name in ("src/styles/app.css", "src/styles/showcase.css"):
     for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
         if "box-shadow" not in line:
             continue
-        if "var(--shadow-card)" in line or re.search(r"box-shadow:\s*none", line):
+        if re.search(r"box-shadow:\s*none", line):
             continue
         bad.append(f"{name}:{i}")
 if bad:
-    print("FAIL box-shadow must be var(--shadow-card) or none")
+    print("FAIL box-shadow must be none")
     print("\n".join(bad))
     sys.exit(1)
 print("ok box-shadow")
