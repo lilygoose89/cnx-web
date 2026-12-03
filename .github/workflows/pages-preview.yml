@@ -33,6 +33,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Style recipes (report only)
+        continue-on-error: true
+        run: |
+          pnpm exec stylelint "src/styles/app.css" "src/styles/showcase.css" || true
+          bash scripts/design-gate.sh || true
       - name: Build the /cnx-web/ preview
         run: pnpm build:preview
       - name: Publish pages-preview

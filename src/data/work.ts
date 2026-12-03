@@ -167,3 +167,5 @@ export const tierLabel: Record<Tier, string> = {
   basic: 'Basic',
   custom: 'Custom',
 };
+
+export const studioLabel = 'Our own studio · built to the free-site spec';

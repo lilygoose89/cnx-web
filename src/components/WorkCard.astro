@@ -1,17 +1,20 @@
 ---
 import DeviceFrame from './DeviceFrame.astro';
-import { tierLabel, type WorkItem } from '../data/work';
+import type { WorkItem } from '../data/work';
+import { studioLabel } from '../data/work';
 import { u } from '../lib/url';
 
 interface Props {
   item: WorkItem;
+  category?: string;
 }
 
-const { item } = Astro.props;
-const kind = item.kind === 'client' ? '' : 'Fictional sample';
+const { item, category } = Astro.props;
+const label = item.kind === 'client' ? studioLabel : 'Fictional sample';
 ---
 
 <article class="work-card">
+  {category && <p class="label">{category}</p>}
   <DeviceFrame
     src={item.desktop}
     phone={item.phone}
@@ -19,14 +22,9 @@ const kind = item.kind === 'client' ? '' : 'Fictional sample';
     address={item.frameAddress}
     href={`/work/${item.slug}/`}
   />
-  <div class="work-body">
-    <div class="tag-row">
-      <span class="tag">{tierLabel[item.tier]}</span>
-      {kind && <span class="tag">{kind}</span>}
-    </div>
-    <h3>{item.name}</h3>
-    <p>{item.pages}</p>
-    <a href={u(`/work/${item.slug}/`)}>{item.kind === 'client' ? 'See the case study' : 'About this sample'}</a>
-    <a href={u(item.liveHref)}>Open the site</a>
-  </div>
+  <p class="label">{label}</p>
+  <h3>{item.name}</h3>
+  <p>{item.pages}</p>
+  <a href={u(`/work/${item.slug}/`)}>{item.kind === 'client' ? 'See the case study' : 'About this sample'}</a>
+  <a href={u(item.liveHref)}>Open the site</a>
 </article>

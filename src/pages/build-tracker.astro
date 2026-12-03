@@ -356,7 +356,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <p><a href={u('/')}>Home</a> — the offer, a screenshot, three tiers, a strip of work, and the questions. Prices are ฿—.</p>
       <p><a href={u('/work/')}>Work</a> — the portfolio. Case studies live under it. <a href={u('/sample/')}>Samples</a> lists the five fictional sites without the case-study frame.</p>
       <p><a href={u('/free/')}>Free</a> and <a href={u('/claim/')}>/claim/</a> — the application. The form posts to the Pages Function when that host is configured.</p>
-      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is the client site. It leads Work and the home showcase. Free sites are described as an address on the CNX Web domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
+      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Work and the home showcase. Free sites are described as an address on the CNX Web domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
       <p>
         English-first. The cookie banner is not mounted. GA4 code stays in <code>ConsentBanner.astro</code> until a real measurement ID exists. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
       </p>
@@ -376,6 +376,60 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       </ul>
       <p>
         The cookie banner and GA4 loader stay in <code>src/components/ConsentBanner.astro</code> and are not mounted. Turn them on only when <code>PUBLIC_GA_MEASUREMENT_ID</code> is a real ID. See the README.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="recipes">
+    <div class="section-inner stack">
+      <h2>Box recipes</h2>
+      <p>
+        Not overuse the boxes, not never use boxes. The public pages stay the draft from before the over-strip, with a closed set of recipes. <code>--heavy</code> is defined and unused this pass.
+      </p>
+      <p>
+        <strong>The box rule.</strong> An object takes an ink edge. A group takes an outer edge and hairlines inside. Content is rules, type, and space: no ink box.
+      </p>
+      <h3>S1 Objects</h3>
+      <ul>
+        <li><code>.frame</code> — ink edge. Device and browser shots, the phone mock, the CNXlocal listing when it is the picture, and the hero Maps card.</li>
+        <li><code>.btn</code> — ink outline. One secondary next to a primary.</li>
+        <li><code>.btn--primary</code> — mint fill, ink edge, ink text.</li>
+        <li><code>.field</code> — inputs. Focus is an outline. Invalid and disabled states are set.</li>
+      </ul>
+      <h3>S2 Groups</h3>
+      <ul>
+        <li><code>.set</code> — outer edge, hairline between children. <code>.set .frame</code> drops its border so the lines do not double. On a phone the hairline is on top; from 48rem a pair switches it to the left.</li>
+        <li><code>.set--pair</code> — listing and site.</li>
+        <li><code>.set--tiers</code> — Free, Basic, and Custom. Free is plain paper. Custom stays ink.</li>
+      </ul>
+      <h3>S3 Content</h3>
+      <ul>
+        <li><code>.cells</code> — shared hairline grid, no outer ink. The shot inside is a frame, padded off the hairline.</li>
+        <li><code>.ledger</code> — top hairline on each row.</li>
+        <li><code>.label</code> — League Gothic, one size (<code>--label-size</code>, 0.75rem / 12px), letter-spaced capitals. Never outlined.</li>
+        <li><code>.callout</code> — <code>--paper-2</code> fill, no border.</li>
+      </ul>
+      <h3>S4 Compositions</h3>
+      <ul>
+        <li><code>.hero</code> — the offer and the path diagram. The three boxed steps under it are gone. LINE and WhatsApp sit inside the site card.</li>
+        <li><code>.work-entry</code> — CNX Pole, full width: framed desktop shot, narrow facts, then the listing pair.</li>
+        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you, from a minimum budget. Prices stay ฿—.</li>
+        <li><code>.contact-rows</code> — the framed form beside what happens next.</li>
+      </ul>
+      <p>
+        Page variations are <code>.page-work</code>, <code>.page-case</code>, and <code>.page-free</code>. Each comment in the stylesheet names what it changes, where, and why. They change layout, spacing, order, and size only.
+      </p>
+      <p>
+        CNX Pole is labeled “Our own studio · built to the free-site spec” on the home card, the Work lede, the Work entry, and the case-study eyebrow. The public pages do not call it a client, and they do not tag it Free. The five samples sit in one cells grid. Each cell’s category is a label, and the tag is “Fictional sample.”
+      </p>
+      <p>
+        The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. Founders are named beside the hero actions, without portraits. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
+      </p>
+      <p>
+        On Free, the fact ledger gains three rows that are still open: who holds the address, who has access, and what happens if you stop or move. Each says “Still being set.” That is not a legal claim. The address, who looks after the site, and the managed year at ฿— were already decided and stay in the ledger.
+      </p>
+      <p class="delta">
+        <strong>Checks, report only.</strong> <code>stylelint</code> allows a border value of <code>var(--hair)</code>, <code>var(--edge)</code>, <code>var(--heavy)</code>, <code>0</code>, or <code>none</code>. <code>scripts/design-gate.sh</code> checks that <code>var(--edge)</code> sits between <code>EDGE-START</code> and <code>EDGE-END</code> in <code>app.css</code>, that marketing pages do not grow inline styles or long style blocks, that client and sample CSS do not use the studio tokens, and that samples do not load <code>app.css</code>. Both run in CI with <code>continue-on-error</code>. They do not block the preview. The build tracker still uses inline swatches; the gate reports them.
       </p>
     </div>
   </section>

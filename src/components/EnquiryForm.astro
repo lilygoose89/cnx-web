@@ -24,7 +24,7 @@ const { kind, fields, submit, consent } = Astro.props;
 const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
-<form class="form-paper" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
+<form class="form-paper frame" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
   <input type="hidden" name="kind" value={kind} />
   <input type="hidden" name="back" value={back} />
   <div class="visually-hidden" aria-hidden="true">
@@ -56,7 +56,7 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
         </label>
         {field.type === 'textarea' ? (
           <textarea
-            class="form-input"
+            class="form-input field"
             id={field.id}
             name={field.name}
             rows={4}
@@ -64,13 +64,13 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
             placeholder={field.placeholder || ' '}
           />
         ) : field.type === 'select' ? (
-          <select class="form-input" id={field.id} name={field.name} required={field.required}>
+          <select class="form-input field" id={field.id} name={field.name} required={field.required}>
             <option value="">Choose</option>
             {field.options?.map((option) => <option>{option}</option>)}
           </select>
         ) : (
           <input
-            class="form-input"
+            class="form-input field"
             id={field.id}
             name={field.name}
             type={field.type || 'text'}
@@ -94,7 +94,7 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
   </label>
 
   <div class="stack">
-    <button class="btn btn--mint" type="submit">{submit}</button>
+    <button class="btn btn--primary" type="submit">{submit}</button>
     <p class="form-help">Please tick the box so we can reply.</p>
   </div>
 </form>

@@ -22,7 +22,7 @@ import { u } from '../lib/url';
   <section class="section">
     <div class="section-inner stack">
       <h2>What a free site includes</h2>
-      <dl class="facts">
+      <dl class="ledger">
         <div>
           <dt>Address</dt>
           <dd>An address on the CNX Web domain</dd>
@@ -51,12 +51,26 @@ import { u } from '../lib/url';
           <dt>If you're chosen</dt>
           <dd>We'll show the finished site as an example: on our Work page, on CNXlocal, and in a short before-and-after post. Please apply only if that's OK with you.</dd>
         </div>
+        <div>
+          <dt>Who holds the address</dt>
+          <dd>Still being set.</dd>
+        </div>
+        <div>
+          <dt>Who has access</dt>
+          <dd>Still being set.</dd>
+        </div>
+        <div>
+          <dt>If you stop or move</dt>
+          <dd>Still being set.</dd>
+        </div>
       </dl>
       <CnxlocalMock
         name="Ladder & Latch"
         category="Home repair · Chiang Mai"
         line="Small jobs around the house. Monday to Saturday, 09:00–17:00."
         photo="/samples/ladder/tools.jpg"
+        shot="/work/shots/ladder-latch.png"
+        shotAlt="Screenshot of the Ladder and Latch sample site"
       />
     </div>
   </section>
@@ -99,11 +113,11 @@ import { u } from '../lib/url';
     </div>
   </section>
 
-  <section class="section" id="apply">
+  <section class="section page-free" id="apply">
     <div class="section-inner stack">
       <h2>Apply</h2>
       <p class="lead">Send your Google Maps link and a way to reach you. We'll ask if we need anything else. Applying is free, and we never ask you to buy anything.</p>
-      <div class="form-wrap">
+      <div class="contact-rows">
         <EnquiryForm
           kind="claim"
           submit="Submit application"
@@ -130,6 +144,11 @@ import { u } from '../lib/url';
             { id: 'business-type', name: 'business_type', label: 'Business type', help: 'Cafe, guesthouse, massage…' },
           ]}
         />
+        <div class="stack">
+          <h2>What happens next</h2>
+          <p>Applications close on the 15th of each month. We announce who's chosen by the 20th, then we build.</p>
+          <p>We'll write to you by LINE, WhatsApp, or email after we announce.</p>
+        </div>
       </div>
     </div>
   </section>

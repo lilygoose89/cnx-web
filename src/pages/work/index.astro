@@ -1,49 +1,84 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import { categoryLabel, categoryOrder, work } from '../../data/work';
+import CnxlocalMock from '../../components/CnxlocalMock.astro';
+import { categoryLabel, categoryOrder, studioLabel, work } from '../../data/work';
 import { u } from '../../lib/url';
+
+const pole = work.find((item) => item.slug === 'cnxpole');
+const samples = categoryOrder.flatMap((category) =>
+  work.filter((item) => item.category === category && item.kind === 'sample'),
+);
 ---
 
 <BaseLayout
   title="Work — CNX Web"
   description="Sample sites for Chiang Mai businesses. Your colors, your photos, your name."
 >
-  <section class="section section--hero">
+  <section class="section section--hero page-work">
     <div class="section-inner stack stack--hero">
-      <p class="kicker">Work</p>
+      <p class="label">Work</p>
       <h1 class="hero-title">Your site should look like you.</h1>
       <p class="lead">
         These sites keep their own look. Open one and our header is gone. Only a small “Built by CNX Web” line remains.
       </p>
+      <p class="label">{studioLabel}</p>
       <p>
-        <a href={u('/work/cnxpole/')}>CNX Pole</a> is a client. The other five businesses are fictional samples, so you can see more of the range.
+        The other five businesses are fictional samples, so you can see more of the range.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-inner work-groups">
-      <div class="stack">
-        <h2>Client</h2>
-        <div class="work-grid">
-          {work.filter((item) => item.kind === 'client').map((item) => <WorkCard item={item} />)}
-        </div>
-      </div>
+  <section class="section page-work">
+    <div class="section-inner stack">
       {
-        categoryOrder.map((category) => (
-          <div class="stack">
-            <h2>{categoryLabel[category]}</h2>
-            <div class="work-grid">
-              {work
-                .filter((item) => item.category === category && item.kind === 'sample')
-                .map((item) => (
-                  <WorkCard item={item} />
-                ))}
+        pole && (
+          <article class="work-entry">
+            <p class="label">{studioLabel}</p>
+            <div class="work-entry-main">
+              <DeviceFrame
+                src={pole.desktop}
+                phone={pole.phone}
+                alt="Screenshot of the CNX Pole site"
+                address={pole.frameAddress}
+                href={pole.liveHref}
+              />
+              <dl class="ledger">
+                <div>
+                  <dt>Business</dt>
+                  <dd>Pole dance studio, Chiang Mai. Classes on the 2nd floor of the Chiang Mai Night Bazaar.</dd>
+                </div>
+                <div>
+                  <dt>What we built</dt>
+                  <dd>One long page: the schedule, the prices, and how to visit.</dd>
+                </div>
+                <div>
+                  <dt>Relationship</dt>
+                  <dd>Lily's own studio.</dd>
+                </div>
+              </dl>
             </div>
-          </div>
-        ))
+            <CnxlocalMock
+              name="CNX Pole"
+              category="Pole dance · Chiang Mai"
+              line="Classes on the 2nd floor of the Chiang Mai Night Bazaar."
+              photo="/sites/cnxpole/studio-cover.png"
+              shot={pole.desktop}
+              shotAlt="Screenshot of the CNX Pole site"
+              label="CNXlocal listing · preview"
+            />
+            <p>
+              <a href={u('/work/cnxpole/')}>See the case study</a>
+              {' · '}
+              <a href={u(pole.liveHref)}>Open the site</a>
+            </p>
+          </article>
+        )
       }
+      <div class="cells">
+        {samples.map((item) => <WorkCard item={item} category={categoryLabel[item.category]} />)}
+      </div>
     </div>
   </section>
 </BaseLayout>

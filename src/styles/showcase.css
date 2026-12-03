@@ -498,7 +498,7 @@ body.is-preview .built-by {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  max-width: 12rem;
+  max-width: none;
 }
 
 .mini-phone p,
@@ -651,7 +651,7 @@ body.is-preview .built-by {
 
 @media (min-width: 48rem) {
   .path-visual {
-    grid-template-columns: minmax(0, 1.4fr) auto 12rem auto auto;
+    grid-template-columns: minmax(0, 1.4fr) auto minmax(16rem, 0.85fr);
     align-items: center;
     margin-top: 1.75rem;
   }

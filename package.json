@@ -7,7 +7,8 @@
     "build": "astro build",
     "build:preview": "PUBLIC_PREVIEW=true astro build",
     "preview": "astro preview --host 0.0.0.0 --port 4477",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "design:check": "stylelint src/styles/app.css src/styles/showcase.css; bash scripts/design-gate.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -31,6 +32,7 @@
     ]
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "stylelint": "^18.2.0"
   }
 }

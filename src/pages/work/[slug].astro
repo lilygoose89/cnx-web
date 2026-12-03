@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeviceFrame from '../../components/DeviceFrame.astro';
 import MapsCard from '../../components/MapsCard.astro';
-import { tierLabel, work, type WorkItem } from '../../data/work';
+import CnxlocalMock from '../../components/CnxlocalMock.astro';
+import { studioLabel, tierLabel, work, type WorkItem } from '../../data/work';
 import { u } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -17,22 +18,23 @@ interface Props {
 }
 
 const { item } = Astro.props;
-const kind = item.kind === 'client' ? 'Client' : 'Fictional sample';
+const pole = item.slug === 'cnxpole';
+const kind = pole ? studioLabel : 'Fictional sample';
 ---
 
 <BaseLayout title={`${item.name} — CNX Web`} description={item.summary} ogImage={item.desktop}>
-  <section class="section section--hero">
+  <section class:list={['section', 'section--hero', pole && 'page-case']}>
     <div class="section-inner stack stack--hero">
-      <p class="kicker">{kind} · {tierLabel[item.tier]}</p>
+      <p class="label">{pole ? studioLabel : `${kind} · ${tierLabel[item.tier]}`}</p>
       <h1 class="hero-title">{item.name}</h1>
       <p class="lead">{item.summary}</p>
       <div class="case-cta">
-        <a class="btn btn--mint" href={u(item.cta.href)}>{item.cta.label}</a>
-        <a class="btn btn--outline-dark" href={u(item.liveHref)}>Open the site</a>
+        <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
+        <a class="btn" href={u(item.liveHref)}>Open the site</a>
       </div>
-      <div class="before-after">
+      <div class={pole ? 'case-frames' : 'before-after'}>
         <div class="stack">
-          <p class="kicker">Before · the listing</p>
+          <p class="label">Before · the listing</p>
           <MapsCard
             name={item.name}
             category={item.trade}
@@ -42,13 +44,30 @@ const kind = item.kind === 'client' ? 'Client' : 'Fictional sample';
           />
         </div>
         <div class="stack">
-          <p class="kicker">After · on a phone</p>
-          <figure class="phone">
-            <span>Phone</span>
+          <p class="label">After · on a phone</p>
+          <figure class:list={['phone', pole && 'frame']}>
+            {!pole && <span>Phone</span>}
             <img src={u(item.phone)} alt={`Phone screenshot of ${item.name}`} width="390" height="844" />
           </figure>
         </div>
       </div>
+      {
+        pole && (
+          <div class="stack">
+            <h2>Who</h2>
+            <p>Lily Szabo, owner. This is Lily's own studio.</p>
+            <CnxlocalMock
+              name="CNX Pole"
+              category="Pole dance · Chiang Mai"
+              line="Classes on the 2nd floor of the Chiang Mai Night Bazaar."
+              photo="/sites/cnxpole/studio-cover.png"
+              shot={item.desktop}
+              shotAlt="Screenshot of the CNX Pole site"
+              label="CNXlocal listing · preview"
+            />
+          </div>
+        )
+      }
       <div class="case-stage">
         <DeviceFrame
           src={item.desktop}
@@ -64,11 +83,15 @@ const kind = item.kind === 'client' ? 'Client' : 'Fictional sample';
   <section class="section">
     <div class="section-inner stack">
       <h2>What you get</h2>
-      <dl class="facts">
-        <div>
-          <dt>Tier</dt>
-          <dd>{tierLabel[item.tier]}</dd>
-        </div>
+      <dl class="ledger">
+        {
+          !pole && (
+            <div>
+              <dt>Tier</dt>
+              <dd>{tierLabel[item.tier]}</dd>
+            </div>
+          )
+        }
         <div>
           <dt>Pages</dt>
           <dd>{item.pages}</dd>
@@ -95,7 +118,7 @@ const kind = item.kind === 'client' ? 'Client' : 'Fictional sample';
           </div>
         )
       }
-      <a class="btn btn--mint" href={u(item.cta.href)}>{item.cta.label}</a>
+      <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
     </div>
   </section>
 </BaseLayout>

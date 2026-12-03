@@ -7,29 +7,26 @@ interface Props {
   category: string;
   line: string;
   photo: string;
+  shot: string;
+  shotAlt: string;
+  label?: string;
 }
 
-const { name, category, line, photo } = Astro.props;
+const { name, category, line, photo, shot, shotAlt, label } = Astro.props;
 ---
 
-<figure class="listing-pair">
-  <figcaption>Example of a CNXlocal listing, next to the site.</figcaption>
-  <div class="listing-pair-grid">
+<div class="set set--pair">
+  <div>
     <article class="cnxlocal-mock">
+      {label && <p class="label">{label}</p>}
       <img src={u(photo)} alt="" width="640" height="400" />
       <p class="cnxlocal-cat">{category}</p>
       <h3>{name}</h3>
       <p>{line}</p>
       <span class="cnxlocal-rule" aria-hidden="true"></span>
     </article>
-    <article class="site-mini">
-      <p class="maps-kicker">The site</p>
-      <h3>{name}</h3>
-      <p>Same name, your photos, and a way to message you. One small line says Built by CNX Web.</p>
-      <div class="chip-row" aria-label="Contact on the site">
-        <span>LINE</span>
-        <span>WhatsApp</span>
-      </div>
-    </article>
   </div>
-</figure>
+  <div>
+    <img src={u(shot)} alt={shotAlt} width="1280" height="800" />
+  </div>
+</div>

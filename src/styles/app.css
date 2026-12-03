@@ -1693,3 +1693,320 @@ legend {
 .placeholder-flag {
   color: var(--color-ink-mid);
 }
+
+/*
+ * Recipes. Section names match /build-tracker/.
+ * --heavy: unused this pass.
+ */
+:root {
+  --hair: 1px solid #00272b1a;
+  --edge: 1px solid #00272b;
+  --paper-2: #ebe4d8;
+  --label-size: 0.75rem;
+  --heavy: 2px solid #00272b;
+}
+
+/* S3 Content */
+.label {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--label-size);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--color-ink-mid);
+  margin: 0;
+  border: 0;
+}
+
+.ledger {
+  margin: 0;
+  width: 100%;
+}
+
+.ledger div {
+  padding-block: 0.9rem;
+  border-top: var(--hair);
+}
+
+.ledger dt {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--label-size);
+  color: var(--color-ink-mid);
+  margin-bottom: 0.25rem;
+}
+
+.ledger dd {
+  margin: 0;
+}
+
+.callout {
+  background: var(--paper-2);
+  border: 0;
+}
+
+.field {
+  border: var(--hair);
+  background: var(--color-white);
+}
+
+.field:user-invalid {
+  background: color-mix(in srgb, var(--color-error) 12%, white);
+}
+
+.field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* S2 Groups — layout. The ink edge is in the block below. */
+.set {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  min-width: 0;
+  width: 100%;
+}
+
+.set > * {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.set > * {
+  padding: 0;
+}
+
+.set--pair > * {
+  padding: 0.85rem;
+}
+
+.set .tier {
+  border: 0;
+}
+
+.set.set--pair > * + *,
+.set.set--tiers > * + * {
+  border-top: var(--hair);
+  border-left: 0;
+}
+
+.set--tiers .tier--free {
+  background: var(--color-bg);
+}
+
+.cells {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  background: #00272b1a;
+}
+
+.cells > .work-card {
+  border: 0;
+  background: var(--color-bg);
+  padding: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .set--pair {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .set.set--pair > * + * {
+    border-top: 0;
+    border-left: var(--hair);
+  }
+
+  .cells {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .set--tiers {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .set.set--tiers > * + * {
+    border-top: 0;
+    border-left: var(--hair);
+  }
+
+  .cells {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.set--pair img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cnxlocal-mock .label {
+  padding: 0.7rem 0.85rem 0;
+}
+
+/* S4 Compositions
+   .hero — home offer and the path diagram. src/pages/index.astro
+   .work-entry — studio shot beside a narrow fact column. src/pages/work/index.astro
+   .pricing-section — the three tiers. src/pages/index.astro
+   .contact-rows — the form beside what happens next. src/pages/free.astro
+*/
+.work-entry {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.contact-rows {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  align-items: start;
+}
+
+.pricing-section {
+  width: 100%;
+}
+
+@media (min-width: 64rem) {
+  .work-entry-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(14rem, 0.55fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .contact-rows {
+    grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.7fr);
+  }
+}
+
+/* .page-work
+   name: Work
+   what: the studio entry spans the full row, then one sample grid
+   where: src/pages/work/index.astro
+   why: one card in a two-column grid left an empty column
+*/
+
+/* .page-case
+   name: CNX Pole case study
+   what: before and after each fill a column
+   where: src/pages/work/cnxpole/
+   why: the phone frame used to leave an empty gap beside a 240px column
+*/
+.page-case .case-frames {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.page-case .phone.frame {
+  max-width: none;
+  width: 100%;
+}
+
+.page-case .phone.frame img {
+  border: 0;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 64rem) {
+  .page-case .case-frames {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+}
+
+/* .page-free
+   name: Free
+   what: the form sits beside what happens next
+   where: src/pages/free.astro
+   why: the apply step and the calendar belong in one view
+*/
+
+/* EDGE-START */
+.frame,
+.device.frame,
+.maps-card.frame,
+.mini-phone.frame,
+.phone.frame,
+.form-paper.frame {
+  border: var(--edge);
+}
+
+.btn {
+  border: var(--edge);
+}
+
+.btn--primary,
+.btn--mint {
+  background: var(--color-highlight);
+  color: var(--color-dark);
+  border: var(--edge);
+}
+
+.set {
+  border: var(--edge);
+}
+
+.set .frame,
+.phone.frame img {
+  border: 0;
+}
+
+.field:focus,
+.field:focus-visible {
+  outline: var(--edge);
+  outline-offset: 2px;
+}
+/* EDGE-END */
+
+.btn--gold {
+  border-color: var(--color-accent);
+}
+
+.btn--teal,
+.btn--outline {
+  border-color: var(--color-primary);
+}
+
+.btn--ghost {
+  border-color: color-mix(in srgb, var(--color-bg) 45%, transparent);
+}
+
+.tier--ink {
+  background: var(--color-dark);
+  color: var(--color-bg);
+}
+
+.tier--ink h3,
+.tier--ink p,
+.tier--ink li,
+.tier--ink .label,
+.tier--ink .price {
+  color: var(--color-bg);
+}
+
+.tier--ink .form-help {
+  color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+}
+
+.page-case .case-frames > .stack {
+  align-items: stretch;
+  width: 100%;
+}
+
+.page-case .maps-card,
+.page-case .phone {
+  width: 100%;
+}
