@@ -14,7 +14,7 @@ import { u } from '../lib/url';
       <p class="kicker">One each month</p>
       <h1 class="hero-title">Claim a free website.</h1>
       <p class="lead">
-        Each month we choose one Chiang Mai business and build a one-page site, free. It lives at an address like yourbusiness.[our-domain], and you also get a listing on CNXlocal. After the build, you look after the site. If you'd rather we handle it for a year, that's a separate fee (฿—).
+        Each month we choose one Chiang Mai business and build a one-page site, free. It lives at an address on the CNX Web domain, and you also get a listing on CNXlocal. After the build, you look after the site. If you'd rather we handle it for a year, that's a separate fee (฿—).
       </p>
     </div>
   </section>
@@ -25,7 +25,7 @@ import { u } from '../lib/url';
       <dl class="facts">
         <div>
           <dt>Address</dt>
-          <dd>yourbusiness.[our-domain]</dd>
+          <dd>An address on the CNX Web domain</dd>
         </div>
         <div>
           <dt>Listing</dt>
@@ -47,6 +47,10 @@ import { u } from '../lib/url';
           <dt>After it is live</dt>
           <dd>You look after it. We can manage it for a year, for a fee (฿—).</dd>
         </div>
+        <div>
+          <dt>If you're chosen</dt>
+          <dd>We'll show the finished site as an example: on our Work page, on CNXlocal, and in a short before-and-after post. Please apply only if that's OK with you.</dd>
+        </div>
       </dl>
       <CnxlocalMock
         name="Ladder & Latch"
@@ -63,15 +67,34 @@ import { u } from '../lib/url';
       <p class="lead">
         We can build these quickly, so we give one away each month to a local business we want to meet.
       </p>
-      <p>We choose one business each month. Send your Google Maps link and a way to reach you.</p>
+      <p>
+        We choose one business each month. There is no draw and no entry fee. Lily makes the pick, using the four things listed in <a href="#how-we-choose"><strong>How we choose</strong></a> below.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="how-we-choose">
+    <div class="section-inner stack">
+      <h2>How we choose</h2>
+      <p>Applications close on the 15th of each month. We announce who's chosen by the 20th, then we build.</p>
+      <p>We look for four things:</p>
+      <ul>
+        <li><strong>A real need.</strong> You don't already have a site that does the job. If you're only on Google Maps or social media, or your old site is broken or out of date, that counts.</li>
+        <li><strong>A good fit.</strong> Your business suits one of our five site types, and one page is enough. If you need a shop or a booking system, we'll point you to Custom.</li>
+        <li><strong>Useful to people here.</strong> Someone searching in English for this kind of place in Chiang Mai would be glad to find you.</li>
+        <li><strong>Ready to go.</strong> You have a Google Maps listing, or will make one, and you can send us a way to reach you.</li>
+      </ul>
+      <p>There is no random draw. We don't ask you to like, follow, tag, or share anything. If two businesses look equally good, we go back through the list above in that order, then take the earlier application. If no application fits this month, we don't choose anyone.</p>
+      <p>Lily decides, and we publish the result each month with the owner's OK. If we already know the business or the owner, we say so.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="section-inner stack">
       <h2>If you are not chosen</h2>
+      <p>We'll write to you by LINE, WhatsApp, or email after we announce. If you ask why, we'll tell you in a line. You can apply again next month.</p>
       <p>
-        If you're not chosen this month, you can still ask us about a paid site. Basic is about five pages, your own domain, and more than one language (฿—). <a href={u('/custom/')}>Custom</a> is a full custom build (฿—).
+        If you'd like a site sooner, you can ask us about a paid one. Basic is about five pages, your own domain, and more than one language. <a href={u('/custom/')}>Custom</a> is a full custom build. We'll quote you before you decide anything.
       </p>
     </div>
   </section>
@@ -79,7 +102,7 @@ import { u } from '../lib/url';
   <section class="section" id="apply">
     <div class="section-inner stack">
       <h2>Apply</h2>
-      <p class="lead">Send your Google Maps link. If we need anything else, we'll ask.</p>
+      <p class="lead">Send your Google Maps link and a way to reach you. We'll ask if we need anything else. Applying is free, and we never ask you to buy anything.</p>
       <div class="form-wrap">
         <EnquiryForm
           kind="claim"
