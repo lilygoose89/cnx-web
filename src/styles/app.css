@@ -1761,7 +1761,7 @@ legend {
 .ledger dt {
   font-family: var(--font-heading);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   font-size: var(--label-size);
   color: var(--color-ink-mid);
   margin-bottom: 0.25rem;
@@ -1831,8 +1831,16 @@ legend {
   border-radius: 0;
 }
 
+.band--studio img {
+  object-position: center center;
+}
+
+.band--faces {
+  height: 42vh;
+}
+
 .band--faces img {
-  object-position: center 18%;
+  object-position: center 10%;
 }
 
 .band figcaption {
@@ -1851,6 +1859,10 @@ legend {
 @media (min-width: 48rem) {
   .band {
     height: 48vh;
+  }
+
+  .band--faces {
+    height: 66vh;
   }
 }
 
@@ -2020,6 +2032,19 @@ legend {
   gap: 1.25rem;
   width: 100%;
   align-items: start;
+}
+
+.menu-row {
+  align-items: stretch;
+}
+
+.menu-row > .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-row > .card > :last-child {
+  margin-top: auto;
 }
 
 .menu-feature {
