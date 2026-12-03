@@ -1861,7 +1861,8 @@ legend {
   margin: 0 0 0.25rem;
 }
 
-.ledger dd {
+.ledger dd,
+.ledger p {
   margin: 0;
 }
 
@@ -2352,8 +2353,13 @@ legend {
   background: transparent;
 }
 
+.next-steps h2 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
 .next-steps ol {
-  margin: 0.75rem 0 0;
+  margin: 0;
   padding-left: 1.25rem;
 }
 

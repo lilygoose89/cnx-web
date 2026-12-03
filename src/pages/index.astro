@@ -10,7 +10,6 @@ import { u } from '../lib/url';
   <section class="section section--hero hero page-home">
     <div class="section-inner">
       <div class="stack stack--hero">
-        <p class="label">Chiang Mai</p>
         <h1 class="hero-title">A Chiang Mai web studio, from the team behind CNXlocal.</h1>
         <p class="lead">
           We build websites for local businesses. Each month, one of them gets a free one-page site, built from its Google Maps listing.
@@ -25,7 +24,6 @@ import { u } from '../lib/url';
 
   <section class="section break-tint page-home">
     <div class="section-inner stack">
-      <p class="label">On this site</p>
       <h2>Where to go next.</h2>
       <div class="menu-row">
         <a class="card" href={u('/free/')}>
@@ -52,7 +50,6 @@ import { u } from '../lib/url';
     <div class="section-inner break-split-grid">
       <img src={u('/team/lily-and-kris.webp')} alt="Lily and Kris" width="1337" height="1400" />
       <div class="stack">
-        <p class="label">Who we are</p>
         <h2>Lily and Kris Szabo.</h2>
         <p class="lead">
           Half Thai and half American, Lily was raised in Chiang Mai and came back in 2017. Kris is a Canadian software developer who has lived in Chiang Mai since 2018. They run CNXlocal.
@@ -70,24 +67,20 @@ import { u } from '../lib/url';
   <section class="section page-home">
     <div class="section-inner stack">
       <h2>Why trust us</h2>
-      <dl class="ledger">
+      <div class="ledger">
         <div>
-          <dt class="label">A person checks it</dt>
-          <dd>A person checks every site before it goes live.</dd>
+          <p><strong>A person checks it.</strong> A person checks every site before it goes live.</p>
         </div>
         <div>
-          <dt class="label">If we know you</dt>
-          <dd>If we already know the business or the owner, we say so.</dd>
+          <p><strong>If we know you.</strong> If we already know the business or the owner, we say so.</p>
         </div>
         <div>
-          <dt class="label">We live here</dt>
-          <dd>We are in Chiang Mai, and we already run a guide people use.</dd>
+          <p><strong>We live here.</strong> We are in Chiang Mai, and we already run a guide people use.</p>
         </div>
         <div>
-          <dt class="label">The price is on the page</dt>
-          <dd>Free, Basic, and Custom are written down. <a href={u('/packages/')}>See packages</a>.</dd>
+          <p><strong>The price is on the page.</strong> Free, Basic, and Custom are written down. <a href={u('/packages/')}>See packages</a>.</p>
         </div>
-      </dl>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -43,7 +43,6 @@ for (const field of fields) {
   {
     groups.map((group) => (
       <div class="form-group">
-        {group.name && <p class="label">{group.name}</p>}
         {group.fields.map((field) => (
           <div class="form-field">
             {field.type !== 'checkbox' && (

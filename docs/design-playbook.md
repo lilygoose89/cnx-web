@@ -20,7 +20,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
-**`.label`.** Purpose: a small name above a thing. When: a kicker or a ledger term. When not: a heading or a boxed tag. Constraint: `font-size: var(--label-size)` exactly. Never a smaller size. Never outlined.
+**`.label`.** Purpose: a functional name. When: a footer column title, an honesty label such as “Fictional sample”, or a portfolio ledger key. When not: a kicker above a heading. Constraint: `font-size: var(--label-size)` exactly. Never a smaller size. Never outlined. Never placed directly above an `h1`, `h2`, or `h3`.
 
 **`.callout`.** Purpose: a short note. When: one aside. When not: a section. Constraint: paper-2 fill, no border.
 
@@ -44,7 +44,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.maps-card`.** Purpose: a listing beside a site. When: the proof pair on the free page, or a before-state on a case study. When not: a browser window, or a decoration. Constraint: phone-ish, raised, ink edge, same top line as the window beside it. No hover. The photo is the listing photo, not a second copy of the site.
 
-**`.apply-grid`.** Purpose: a long form with what happens next. When: the free-site entry. When not: a short contact form. Constraint: the form panel is about 7 of 12 columns and stays raised. The steps are a flat text column, no shadow, sticky under the header. On a phone the steps sit above the form. Field groups take a `.label` subhead.
+**`.apply-grid`.** Purpose: a long form with what happens next. When: the free-site entry. When not: a short contact form. Constraint: the form panel is about 7 of 12 columns and stays raised. The steps are a flat text column, no shadow, sticky under the header. On a phone the steps sit above the form. Field groups are separated by space, not by kickers.
 
 **Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, a Maps card, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, the “what happens next” column, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. The soft shadow does not move. A control, or a card or window that is itself a link, takes the hard offset when you act on it. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
 
@@ -53,6 +53,10 @@ Never use the same break twice in a row. Every break recipe owns its own vertica
 ## Page jobs
 
 Home is an editorial menu. It is not the offer page. The free website is the offer. Portfolio shows the work. Packages is the price page, downstream of the offer. How we build is the checks. Contact is LINE, then hi@cnxlocal.com.
+
+## Typography
+
+League Gothic for headings. IBM Plex Sans, with IBM Plex Sans Thai, for body. One small size, `--label-size`, and only for functional labels: form fields, footer column titles, honesty labels on samples, and portfolio ledger keys. No eyebrows or kickers above headings on CNXweb. A heading starts the section. Trust points use a bold lead-in in the body, not an uppercase micro-label.
 
 ## Photo rules
 
@@ -63,6 +67,7 @@ Match the photo’s orientation to the recipe. Never crop a portrait into a stri
 - `.break-photo` — CNXweb never uses full-width photos (owner, 3 Dec 2026).
 - “box-shadow must be none” — retired. Surfaces use `--shadow-raised`. Controls use `--btn-shadow`, `--btn-shadow-hover`, and `--btn-shadow-press`.
 - `--shadow-hover` and `--shadow-press` — retired. The blurred press was the wrong signal. A hard offset means you can press it.
+- Eyebrows and kickers above headings — retired. `.kicker` is not a CNXweb recipe.
 
 ## Rules learned
 
