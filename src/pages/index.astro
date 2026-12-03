@@ -36,7 +36,7 @@ const strip = ['cnxpole', 'mango-door', 'alley-rooms']
 
   <section class="section" id="work">
     <div class="section-inner stack">
-      <p class="label">Work</p>
+      <p class="label">Portfolio</p>
       <h2>Their brand, not ours.</h2>
       <p class="lead">
         Your site keeps your colors and type. These cards are just a frame. Open one and our header disappears.
@@ -44,7 +44,7 @@ const strip = ['cnxpole', 'mango-door', 'alley-rooms']
       <div class="cells">
         {strip.map((item) => <WorkCard item={item} />)}
       </div>
-      <a class="btn" href={u('/work/')}>See the work</a>
+      <a class="btn" href={u('/portfolio/')}>See the portfolio</a>
     </div>
   </section>
 
@@ -147,12 +147,19 @@ const strip = ['cnxpole', 'mango-door', 'alley-rooms']
   </section>
 
   <section class="section" id="team">
-    <div class="section-inner stack">
-      <p class="label">From the team behind CNXlocal</p>
-      <h2>Who this is</h2>
-      <p class="lead">
-        We're Lily and Kris Szabo. We run <a href="https://cnxlocal.com">CNXlocal</a>, a Chiang Mai local guide, and we build websites for local businesses.
-      </p>
+    <div class="section-inner">
+      <div class="who">
+        <div class="stack">
+          <p class="label">From the team behind CNXlocal</p>
+          <h2>Who this is</h2>
+          <p class="lead">
+            We're Lily and Kris Szabo. We run <a href="https://cnxlocal.com">CNXlocal</a>, a Chiang Mai local guide, and we build websites for local businesses.
+          </p>
+        </div>
+        <figure class="photo">
+          <img src={u('/team/lily-and-kris.webp')} alt="Lily and Kris" width="1337" height="1400" />
+        </figure>
+      </div>
     </div>
   </section>
 

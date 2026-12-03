@@ -30,7 +30,7 @@ pnpm preview
 
 ## Showcase
 
-Client sites are not wrapped in the CNX Web header. `/work/` is a neutral index of screenshots. Each case study adds a phone frame and a few facts. The site itself (`/sample/…`, and CNX Pole at `/sites/cnxpole/`) keeps its own CSS and carries a one-line “Built by CNX Web” bar. The reasoning is on the build tracker.
+Client sites are not wrapped in the CNX Web header. `/portfolio/` is a neutral index of screenshots. `/work/` redirects there. Each case study adds a phone frame and a few facts. The site itself (`/sample/…`, and CNX Pole at `/sites/cnxpole/`) keeps its own CSS and carries a one-line “Built by CNX Web” bar. The reasoning is on the build tracker.
 
 Five businesses under `/sample/` are fictional: Mango Door (cafe), Jasmine Hour (massage), Alley Rooms (guesthouse), Ladder & Latch (home repair), Sunday Clay (pottery class). CNX Pole is a client site.
 

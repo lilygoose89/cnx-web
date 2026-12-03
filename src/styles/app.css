@@ -1436,6 +1436,35 @@ legend {
   }
 }
 
+.who {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .who {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+  }
+}
+
+.photo {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+
 .photo-well {
   margin: 0;
   background: var(--color-white);
@@ -1946,14 +1975,14 @@ legend {
 /* .page-work
    name: Work
    what: the studio entry spans the full row, then one sample grid
-   where: src/pages/work/index.astro
+   where: src/pages/portfolio/index.astro
    why: one card in a two-column grid left an empty column
 */
 
 /* .page-case
    name: CNX Pole case study
    what: before and after each fill a column
-   where: src/pages/work/cnxpole/
+   where: src/pages/portfolio/cnxpole/
    why: the phone frame used to leave an empty gap beside a 240px column
 */
 .page-case .case-frames {
