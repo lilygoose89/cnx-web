@@ -1893,6 +1893,8 @@ legend {
   height: auto;
   border: 0;
   border-radius: 0;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .break-chapter {
@@ -1907,6 +1909,17 @@ legend {
 
 .pair--proof {
   align-items: start;
+}
+
+.proof-listing {
+  width: min(100%, 22rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.proof-listing .label {
+  margin: 0;
 }
 
 @media (min-width: 48rem) {
@@ -2110,17 +2123,25 @@ legend {
   align-items: start;
 }
 
-.menu-row {
+.menu-row,
+.tier-row {
   align-items: stretch;
+}
+
+.menu-row > a.card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.tier > .btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .menu-row > .card {
   display: flex;
   flex-direction: column;
-}
-
-.menu-row > .card > :last-child {
-  margin-top: auto;
+  gap: 0.65rem;
 }
 
 .menu-feature {
@@ -2226,8 +2247,63 @@ legend {
    name: Free
    what: the form sits beside what happens next
    where: src/pages/free.astro
-   why: the apply step and the calendar belong in one view
+   why: the apply step and the steps belong in one view
 */
+.apply-grid {
+  display: grid;
+  gap: 1.75rem 2rem;
+  align-items: start;
+  width: 100%;
+}
+
+.apply-grid > .form-paper {
+  max-width: none;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-group > .label {
+  margin: 0;
+}
+
+.next-steps {
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+
+.next-steps ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.next-steps li + li {
+  margin-top: 0.65rem;
+}
+
+@media (min-width: 48rem) {
+  .apply-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .apply-grid > .form-paper {
+    order: 1;
+  }
+
+  .next-steps {
+    order: 2;
+    position: sticky;
+    top: 5rem;
+  }
+
+  body.is-preview .next-steps {
+    top: calc(4rem + var(--preview-h, 2.4rem) + 0.75rem);
+  }
+}
 
 /* EDGE-START */
 .btn {
@@ -2254,6 +2330,7 @@ legend {
 .window,
 .form-paper,
 .tier,
+.maps-card,
 .menu-row > .card {
   border: var(--edge);
 }
@@ -2310,6 +2387,16 @@ legend {
   color: var(--color-bg);
 }
 
+.tier--ink li::marker {
+  color: var(--color-bg);
+}
+
+.tier--ink .btn {
+  color: var(--color-bg);
+  border-color: var(--color-bg);
+  background: transparent;
+}
+
 .page-case .case-frames > .stack {
   align-items: stretch;
   width: 100%;
@@ -2320,22 +2407,30 @@ legend {
   width: 100%;
 }
 
+.maps-card {
+  overflow: hidden;
+  background: var(--color-white);
+}
+
 .btn,
 .window,
 .form-paper,
 .tier,
+.maps-card,
 .menu-row > .card {
   border-radius: var(--radius-tactile);
   box-shadow: var(--shadow-raised);
 }
 
 .btn:hover,
-a.window:hover {
+a.window:hover,
+.menu-row > a.card:hover {
   box-shadow: var(--shadow-hover);
 }
 
 .btn:active,
-a.window:active {
+a.window:active,
+.menu-row > a.card:active {
   box-shadow: var(--shadow-press);
   transform: translate(1px, 1px);
 }

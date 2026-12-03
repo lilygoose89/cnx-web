@@ -9,6 +9,7 @@ interface Field {
   options?: string[];
   placeholder?: string;
   help?: string;
+  group?: string;
 }
 
 interface Props {
@@ -20,6 +21,15 @@ interface Props {
 
 const { kind, fields, submit, consent } = Astro.props;
 const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+const groups: { name: string; fields: Field[] }[] = [];
+let groupName = '';
+for (const field of fields) {
+  if (field.group) groupName = field.group;
+  const current = groups.at(-1);
+  if (!current || current.name !== groupName) groups.push({ name: groupName, fields: [field] });
+  else current.fields.push(field);
+}
 ---
 
 <form class="form-paper card" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
@@ -31,52 +41,57 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
   </div>
 
   {
-    fields.map((field) => (
-      <div class="form-field">
-        {field.type !== 'checkbox' && (
-          <label class="form-label" for={field.id}>
-            {field.label}
-            {field.required && (
-              <span class="req" aria-hidden="true">
-                {' '}
-                *
-              </span>
+    groups.map((group) => (
+      <div class="form-group">
+        {group.name && <p class="label">{group.name}</p>}
+        {group.fields.map((field) => (
+          <div class="form-field">
+            {field.type !== 'checkbox' && (
+              <label class="form-label" for={field.id}>
+                {field.label}
+                {field.required && (
+                  <span class="req" aria-hidden="true">
+                    {' '}
+                    *
+                  </span>
+                )}
+              </label>
             )}
-          </label>
-        )}
-        {field.type === 'checkbox' ? (
-          <label class="check">
-            <input id={field.id} name={field.name} type="checkbox" value="yes" />
-            <span>{field.label}</span>
-          </label>
-        ) : field.type === 'textarea' ? (
-          <textarea
-            class="form-input field"
-            id={field.id}
-            name={field.name}
-            rows={4}
-            required={field.required}
-            placeholder={field.placeholder || ' '}
-          />
-        ) : field.type === 'select' ? (
-          <select class="form-input field" id={field.id} name={field.name} required={field.required}>
-            <option value="">Choose</option>
-            {field.options?.map((option) => <option>{option}</option>)}
-          </select>
-        ) : (
-          <input
-            class="form-input field"
-            id={field.id}
-            name={field.name}
-            type={field.type || 'text'}
-            autocomplete={field.autocomplete}
-            required={field.required}
-            placeholder={field.placeholder || ' '}
-            spellcheck={field.type === 'url' ? 'false' : undefined}
-            inputmode={field.type === 'url' ? 'url' : undefined}
-          />
-        )}
-        {field.help && <p class="form-help">{field.help}</p>}
+            {field.type === 'checkbox' ? (
+              <label class="check">
+                <input id={field.id} name={field.name} type="checkbox" value="yes" />
+                <span>{field.label}</span>
+              </label>
+            ) : field.type === 'textarea' ? (
+              <textarea
+                class="form-input field"
+                id={field.id}
+                name={field.name}
+                rows={4}
+                required={field.required}
+                placeholder={field.placeholder || ' '}
+              />
+            ) : field.type === 'select' ? (
+              <select class="form-input field" id={field.id} name={field.name} required={field.required}>
+                <option value="">Choose</option>
+                {field.options?.map((option) => <option>{option}</option>)}
+              </select>
+            ) : (
+              <input
+                class="form-input field"
+                id={field.id}
+                name={field.name}
+                type={field.type || 'text'}
+                autocomplete={field.autocomplete}
+                required={field.required}
+                placeholder={field.placeholder || ' '}
+                spellcheck={field.type === 'url' ? 'false' : undefined}
+                inputmode={field.type === 'url' ? 'url' : undefined}
+              />
+            )}
+            {field.help && <p class="form-help">{field.help}</p>}
+          </div>
+        ))}
       </div>
     ))
   }

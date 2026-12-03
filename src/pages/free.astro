@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import CnxlocalMock from '../components/CnxlocalMock.astro';
+import MapsCard from '../components/MapsCard.astro';
 import DeviceFrame from '../components/DeviceFrame.astro';
 import FaqList from '../components/FaqList.astro';
 import { u } from '../lib/url';
@@ -20,17 +20,16 @@ import { u } from '../lib/url';
         We build a one-page website from the business’s Google Maps listing. It lives on the CNXweb domain. The price is ฿0.
       </p>
       <div class="pair pair--proof">
-        <CnxlocalMock
-          name="Ladder & Latch"
-          category="Home repair · Chiang Mai"
-          line="Small jobs around the house. Monday to Saturday, 09:00–17:00."
-          photo="/samples/ladder/tools.jpg"
-          shot="/work/shots/ladder-latch.png"
-          shotAlt="Screenshot of the Ladder and Latch sample site"
-          address="CNXweb domain"
-          label="Fictional sample"
-          listingOnly
-        />
+        <div class="proof-listing">
+          <MapsCard
+            name="Ladder & Latch"
+            category="Home repair · Chiang Mai"
+            hours="Monday to Saturday, 09:00–17:00"
+            address="Chiang Mai city"
+            photo="/samples/ladder/tools.jpg"
+          />
+          <p class="label">Fictional sample</p>
+        </div>
         <DeviceFrame
           src="/work/shots/ladder-latch.png"
           phone="/work/shots/ladder-latch-phone.png"
@@ -91,19 +90,30 @@ import { u } from '../lib/url';
   </section>
 
   <section class="section" id="apply">
-    <div class="section-inner stack">
+    <div class="section-inner">
+      <div class="apply-grid">
+      <div class="next-steps">
+        <p class="label">What happens next</p>
+        <ol>
+          <li>We read every entry.</li>
+          <li>We check with the owner if you nominated the business.</li>
+          <li>We build a first version from what you sent.</li>
+          <li>We follow up for feedback and details like your menu, then it goes live on the CNXweb domain.</li>
+        </ol>
+      </div>
       <EnquiryForm
         kind="claim"
         submit="Send the entry"
         consent={`I agree that CNXweb may use this entry to reply, and to consider the business for a free site. <a href="${u('/privacy/')}">Privacy notice</a>.`}
         fields={[
-          { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true },
+          { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true, group: 'The business' },
           {
             id: 'maps-url',
             name: 'maps_url',
             label: 'Google Maps link',
             type: 'url',
             help: 'Paste the listing link. If you do not have one yet, tick the box instead.',
+            group: 'Where we find you',
           },
           {
             id: 'maps-none',
@@ -120,6 +130,7 @@ import { u } from '../lib/url';
             label: 'Where we can get photos',
             required: true,
             help: 'A Facebook link or a Google Drive folder.',
+            group: 'Photos',
           },
           {
             id: 'role',
@@ -128,6 +139,7 @@ import { u } from '../lib/url';
             type: 'select',
             required: true,
             options: ['I am the owner', 'I am nominating this business'],
+            group: 'Who is sending this',
           },
           {
             id: 'nominator-name',
@@ -159,6 +171,7 @@ import { u } from '../lib/url';
               'Solo service provider',
               'Hospitality',
             ],
+            group: 'Optional',
           },
           { id: 'instagram', name: 'instagram', label: 'Instagram', type: 'url' },
           { id: 'whatsapp', name: 'whatsapp', label: 'WhatsApp' },
@@ -167,6 +180,7 @@ import { u } from '../lib/url';
           { id: 'known-for', name: 'known_for', label: 'What you’re known for', help: 'One line.' },
         ]}
       />
+      </div>
     </div>
   </section>
 

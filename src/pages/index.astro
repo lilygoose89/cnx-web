@@ -28,26 +28,22 @@ import { u } from '../lib/url';
       <p class="label">On this site</p>
       <h2>Where to go next.</h2>
       <div class="menu-row">
-        <article class="card">
+        <a class="card" href={u('/free/')}>
           <h3>Free site</h3>
           <p>One Chiang Mai business a month. A one-page website, built from the Google Maps listing. ฿0.</p>
-          <p><a href={u('/free/')}>See how to enter</a></p>
-        </article>
-        <article class="card">
+        </a>
+        <a class="card" href={u('/portfolio/')}>
           <h3>Portfolio</h3>
-          <p>CNX Pole is our own studio, built to the free-site spec. The other sites are fictional samples.</p>
-          <p><a href={u('/portfolio/')}>See the portfolio</a></p>
-        </article>
-        <article class="card">
+          <p>CNX Pole is our own studio. The other sites are fictional samples.</p>
+        </a>
+        <a class="card" href={u('/packages/')}>
           <h3>Packages</h3>
           <p>Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000).</p>
-          <p><a href={u('/packages/')}>See packages</a></p>
-        </article>
-        <article class="card">
+        </a>
+        <a class="card" href={u('/contact/')}>
           <h3>Contact</h3>
           <p>LINE is the fastest way to reach us. You can also email hi@cnxlocal.com.</p>
-          <p><a href={u('/contact/')}>Contact us</a></p>
-        </article>
+        </a>
       </div>
     </div>
   </section>

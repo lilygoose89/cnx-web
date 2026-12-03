@@ -16,7 +16,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.field`.** Purpose: an input. When: a form control. When not: a card. Constraint: hairline border. Focus is a mint outline. No shadow.
 
-**`.card`.** Purpose: a highlight, chosen by what it holds. When: a raised paper-2 card in a menu, or a tier. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around a window. Constraint: raised, with `--radius-tactile` and a 1px ink edge. No hover unless the card itself is the link.
+**`.card`.** Purpose: a highlight, chosen by what it holds. When: a raised paper-2 card in a menu, or a tier. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around a window. Constraint: raised, with `--radius-tactile` and a 1px ink edge. No hover unless the card itself is the link. Home’s menu cards are the link: the whole card is the target, and it takes hover and press. Tiers in a row stretch to one height, and each tier’s button sits at the bottom of its card.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
@@ -36,9 +36,13 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-chapter`.** Purpose: a mood shift. When: the page turns, for example from the pitch to the form. When not: a small topic change, or the same break as the one before it. Constraint: a large League Gothic heading alone, with generous space. No rule. No photo.
 
-**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside. Raised, with an ink edge. Hover and press only when the window itself is a link.
+**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside, `object-position: top`, so the site’s header stays in frame. Raised, with an ink edge. Hover and press only when the window itself is a link.
 
-**Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. Buttons, and a window or card that is itself a link, tighten to `--shadow-hover` and press with `--shadow-press` and a 1px shift. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
+**`.maps-card`.** Purpose: a listing beside a site. When: the proof pair on the free page, or a before-state on a case study. When not: a browser window, or a decoration. Constraint: phone-ish, raised, ink edge, same top line as the window beside it. No hover. The photo is the listing photo, not a second copy of the site.
+
+**`.apply-grid`.** Purpose: a long form with what happens next. When: the free-site entry. When not: a short contact form. Constraint: the form panel is about 7 of 12 columns and stays raised. The steps are a flat text column, no shadow, sticky under the header. On a phone the steps sit above the form. Field groups take a `.label` subhead.
+
+**Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, a Maps card, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, the “what happens next” column, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. Buttons, a window that is a link, and a card that is itself a link tighten to `--shadow-hover` and press with `--shadow-press` and a 1px shift. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
 
 Never use the same break twice in a row. Every break recipe owns its own vertical spacing. A neighboring section does not cancel it.
 

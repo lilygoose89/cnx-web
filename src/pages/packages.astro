@@ -23,13 +23,14 @@ import { u } from '../lib/url';
           <p class="label">Free</p>
           <h3>A free one-page site</h3>
           <p class="price">฿0</p>
-          <p>One business a month gets a free site on the shared CNXweb domain, built to the free-site spec. You look after it once it is live.</p>
+          <p>One business a month gets a one-page site built from your Google Maps listing. It lives on the CNXweb domain. You look after it once it is live.</p>
           <ul>
             <li>An address on the CNXweb domain</li>
             <li>Built from the Google Maps listing</li>
             <li>LINE, WhatsApp, Instagram, Facebook in one place</li>
           </ul>
           <p class="form-help">You own the words and the photos. We hold the address, because it is on our domain.</p>
+          <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
         </article>
         <article class="card tier tier--basic">
           <p class="label">Basic</p>
@@ -42,6 +43,7 @@ import { u } from '../lib/url';
             <li>A person checks it before it goes live</li>
           </ul>
           <p class="form-help">Founding rate: 50% off, ฿15,000 (~$440), for our first five clients.</p>
+          <a class="btn" href={u('/contact/')}>Contact us</a>
         </article>
         <article class="card tier tier--ink">
           <p class="label">Custom</p>
@@ -54,12 +56,8 @@ import { u } from '../lib/url';
             <li>We check it before it goes live</li>
           </ul>
           <p class="form-help">Managed hosting and care from ฿3,400 (~$100) a month.</p>
-          <p><a href={u('/custom/')}>Ask about a custom build</a></p>
+          <a class="btn" href={u('/custom/')}>Ask about a custom build</a>
         </article>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
-        <a class="btn" href={u('/contact/')}>Contact us</a>
       </div>
     </div>
   </section>
