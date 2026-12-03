@@ -1731,6 +1731,8 @@ legend {
   --hair: 1px solid #00272b1a;
   --edge: 1px solid #00272b;
   --paper-2: #ebe4d8;
+  --surface: #fff;
+  --shadow-card: 0 1px 2px rgba(0, 39, 43, 0.08), 0 8px 24px rgba(0, 39, 43, 0.1);
   --label-size: 0.75rem;
   --space: 1.25rem;
   --heavy: 2px solid #00272b;
@@ -1800,6 +1802,59 @@ legend {
 .callout {
   background: var(--paper-2);
   border: 0;
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  border-radius: 0;
+}
+
+.band {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 32vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+
+.band--faces img {
+  object-position: center 18%;
+}
+
+.band figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--label-size);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  text-shadow: 0 1px 2px rgba(0, 39, 43, 0.55);
+}
+
+@media (min-width: 48rem) {
+  .band {
+    height: 48vh;
+  }
 }
 
 .field {
@@ -1924,6 +1979,7 @@ legend {
   }
 }
 
+.pair img,
 .set--pair .cnxlocal-mock,
 .set--pair img {
   width: 100%;
@@ -1959,6 +2015,71 @@ legend {
   width: 100%;
 }
 
+.pair,
+.menu-feature,
+.tier-row,
+.menu-row {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  align-items: start;
+}
+
+.menu-feature {
+  align-items: center;
+}
+
+.card {
+  padding: var(--space);
+}
+
+.device.card,
+.maps-card.card,
+.pair .card,
+.menu-feature .device.card {
+  padding: 0;
+}
+
+.path-apps span {
+  border: 0;
+}
+
+.tier-row .tier {
+  border: 0;
+}
+
+.tier--ink.card {
+  background: var(--color-dark);
+  color: var(--color-bg);
+}
+
+@media (min-width: 48rem) {
+  .pair,
+  .menu-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .menu-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .menu-row > * + * {
+    border-left: var(--hair);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tier-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .tier-row > * + * {
+    border-left: var(--hair);
+  }
+}
+
 @media (min-width: 64rem) {
   .work-entry-main {
     display: grid;
@@ -1991,12 +2112,12 @@ legend {
   width: 100%;
 }
 
-.page-case .phone.frame {
+.page-case .phone.card {
   max-width: none;
   width: 100%;
 }
 
-.page-case .phone.frame img {
+.page-case .phone.card img {
   border: 0;
   width: 100%;
   height: auto;
@@ -2018,15 +2139,6 @@ legend {
 */
 
 /* EDGE-START */
-.frame,
-.device.frame,
-.maps-card.frame,
-.mini-phone.frame,
-.phone.frame,
-.form-paper.frame {
-  border: var(--edge);
-}
-
 .btn {
   border: var(--edge);
 }
@@ -2038,12 +2150,19 @@ legend {
   border: var(--edge);
 }
 
-.set {
+.set:not(.set--pair) {
   border: var(--edge);
 }
 
-.set .frame,
-.phone.frame img {
+.set--pair,
+.device.card,
+.maps-card.card,
+.mini-phone.card,
+.phone.card,
+.form-paper.card,
+.tier.card,
+.cnxlocal-mock.card,
+.card .frame {
   border: 0;
 }
 
@@ -2082,6 +2201,10 @@ legend {
 
 .tier--ink .form-help {
   color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+}
+
+.tier--ink a {
+  color: var(--color-bg);
 }
 
 .page-case .case-frames > .stack {

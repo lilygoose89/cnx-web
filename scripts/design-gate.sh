@@ -26,6 +26,20 @@ if "var(--edge)" in outside:
     print("FAIL var(--edge) appears outside the EDGE block in app.css")
     sys.exit(1)
 print("ok edge block")
+import re
+bad = []
+for name in ("src/styles/app.css", "src/styles/showcase.css"):
+    for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
+        if "box-shadow" not in line:
+            continue
+        if "var(--shadow-card)" in line or re.search(r"box-shadow:\s*none", line):
+            continue
+        bad.append(f"{name}:{i}")
+if bad:
+    print("FAIL box-shadow must be var(--shadow-card) or none")
+    print("\n".join(bad))
+    sys.exit(1)
+print("ok box-shadow")
 PY
 if [[ $? -ne 0 ]]; then fail=1; fi
 
@@ -52,7 +66,7 @@ else
 fi
 
 # Marketing pages: flag inline style= and long <style> blocks. Report only.
-if grep -R -n -E 'style=' src/pages/index.astro src/pages/work src/pages/free.astro src/pages/custom.astro src/pages/contact.astro src/pages/faq.astro src/pages/how-we-build.astro src/pages/privacy.astro src/components --exclude-dir=samples; then
+if grep -R -n -E 'style=' src/pages/index.astro src/pages/packages.astro src/pages/portfolio src/pages/free.astro src/pages/custom.astro src/pages/contact.astro src/pages/faq.astro src/pages/how-we-build.astro src/pages/privacy.astro src/components --exclude-dir=samples; then
   say "FAIL inline style= on a marketing page or component"
   fail=1
 else

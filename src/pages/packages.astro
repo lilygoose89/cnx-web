@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import { u } from '../lib/url';
+---
+
+<BaseLayout
+  title="Packages — CNX Web"
+  description="Free and Basic are websites with a set shape. Custom is scoped with you. Prices are still shown as ฿—."
+  showCta
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <p class="label">Packages</p>
+      <h1 class="hero-title">Websites, in three shapes.</h1>
+      <p class="lead">Prices are still being set, so they're shown as ฿—. We'll confirm the price with you before you pay.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <div class="tier-row pricing-section">
+        <article class="card tier tier--free">
+          <p class="label">Free</p>
+          <h3>A free one-page site</h3>
+          <p class="price">฿—</p>
+          <p>One business a month. A one-time build. You maintain it after that.</p>
+          <ul>
+            <li>An address on the CNX Web domain</li>
+            <li>A listing on CNXlocal too</li>
+            <li>Built from the Maps listing</li>
+            <li>LINE, WhatsApp, Instagram, Facebook in one place</li>
+          </ul>
+          <p class="form-help">If you'd rather we look after the site for a year, that's a separate fee (฿—). We'll confirm hosting and languages with you.</p>
+        </article>
+        <article class="card tier tier--basic">
+          <p class="label">Basic</p>
+          <h3>Your own site</h3>
+          <p class="price">฿—</p>
+          <p>About five pages, your own domain, and more than one language.</p>
+          <ul>
+            <li>Your own domain</li>
+            <li>More than one language</li>
+            <li>About 5 pages</li>
+            <li>A person checks it before it goes live</li>
+          </ul>
+          <p class="form-help">We'll confirm languages, hosting, and whose name the domain is registered in before we start.</p>
+        </article>
+        <article class="card tier tier--ink">
+          <p class="label">Custom</p>
+          <h3>Full custom build</h3>
+          <p class="price">฿—</p>
+          <p>A project we scope with you, not a template. We'll agree the work before we start.</p>
+          <p>A different kind of engagement, scoped with you, from a minimum budget.</p>
+          <ul>
+            <li>Built around what you need</li>
+            <li>As many pages as the job requires</li>
+            <li>We check it before it goes live</li>
+          </ul>
+          <p class="form-help">Price is set per project (฿—). We'll talk through scope and cost before any work begins.</p>
+          <p><a href={u('/custom/')}>Ask about a custom build</a></p>
+        </article>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
+        <a class="btn" href={u('/contact/')}>Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-inner stack">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Send your Maps link</h3>
+          <p>You send the business's Google Maps link.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>We build a draft</h3>
+          <p>We turn that listing into a site, with your Facebook, Instagram, WhatsApp, and LINE in one place.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Checked by a person</h3>
+          <p>A person checks the draft before it goes live. <a href={u('/how-we-build/')}>See what we check</a>.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>You're live</h3>
+          <p>The site goes up at an address on the CNX Web domain, and you also get a listing on CNXlocal.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="section-inner stack">
+      <h2>Price and ownership</h2>
+      <FaqList only={['catch', 'own', 'languages', 'later']} />
+      <p><a href={u('/faq/')}>All the questions</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -24,7 +24,7 @@ const { kind, fields, submit, consent } = Astro.props;
 const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
-<form class="form-paper frame" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
+<form class="form-paper card" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
   <input type="hidden" name="kind" value={kind} />
   <input type="hidden" name="back" value={back} />
   <div class="visually-hidden" aria-hidden="true">

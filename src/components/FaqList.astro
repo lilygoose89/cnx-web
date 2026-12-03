@@ -1,52 +1,70 @@
 ---
 import { u } from '../lib/url';
 
+interface Props {
+  only?: string[];
+}
+
+const { only } = Astro.props;
+
 const items = [
   {
+    id: 'catch',
     q: 'What’s the catch with a free website?',
     html: `It's a one-time build, and then you look after the site. If you'd rather we manage it for a year, that's a separate fee (<strong>฿—</strong>). The site lives at an address on the CNX Web domain, and you also get a listing on CNXlocal. We choose one business each month.`,
   },
   {
+    id: 'own',
     q: 'Do I own it? Can I leave? Who holds the domain?',
     html: `We'll confirm who owns the files, and whose name is on the domain, before we start. A free site lives at an address on our domain. A Basic site includes a custom domain.`,
   },
   {
+    id: 'maps',
     q: 'How does this use Google and my Maps listing?',
     html: `We use your Google Maps listing for the basics: the name, the place, the hours, and the photos you already have. We also add your Facebook, Instagram, WhatsApp, and LINE when you have them. We don't promise a Google ranking. If you edit your Maps listing later, the site does not change on its own.`,
   },
   {
+    id: 'languages',
     q: 'Will it be in Thai and English?',
     html: `A Basic site is in more than one language. We'll confirm which ones with you. Languages for the free site aren't fixed yet. This marketing site is in English. The Basic samples, Mango Door and Jasmine Hour, show an English and Thai switch, with made-up copy, so you can see the shape. <a href="${u('/portfolio/')}">See the portfolio</a>.`,
   },
   {
+    id: 'later',
     q: 'Can I change things later?',
     html: `After a free site is built, you look after it. We can manage it for a year, for a fee (<strong>฿—</strong>). We'll show you how changes work when we set the site up.`,
   },
   {
+    id: 'facebook',
     q: 'Why a website if I already have Facebook or LINE?',
     html: `Keep Facebook and LINE. The site doesn't replace them. It's one page for your business, with those links in one place, plus a listing on CNXlocal. Someone who isn't on Facebook can still open it.`,
   },
   {
+    id: 'choose',
     q: 'How do you choose the free business?',
     html: `We read each application and pick the one that fits four things: a real need, a good fit for one of our site types, a business people here would be glad to find, and an owner who is ready to go. Lily decides, and we post the result each month. The details are on the <a href="${u('/free/')}">free website page</a>.`,
   },
   {
+    id: 'draw',
     q: 'Is this a lottery or a prize draw?',
     html: `No. There is no draw and nothing is left to chance. We choose a business for stated reasons, and we tell you what those reasons are. Applying costs nothing, and you don't have to like, follow, or share anything.`,
   },
   {
+    id: 'give',
     q: "What do I give back if I'm chosen?",
     html: `You send us your Maps link and any photos you want used, and you look after the site once it's live. We'll also show the finished site as an example on our Portfolio page, on CNXlocal, and in a short before-and-after post. If that doesn't suit you, please don't apply.`,
   },
   {
+    id: 'miss',
     q: "What if I'm not chosen?",
     html: `We'll write to you after we announce. You can apply again next month, or ask about a paid site. We won't push.`,
   },
   {
+    id: 'again',
     q: 'Can I apply every month?',
     html: `Yes. Each month starts fresh. We don't carry applications over, so please apply again.`,
   },
   {
+    id: 'real',
     q: 'Are the sites in Portfolio real clients?',
     html: `Five of them are fictional on purpose: a cafe, a massage shop, a guesthouse, a handyman, and a pottery class. They are labeled as samples. <a href="${u('/portfolio/cnxpole/')}">CNX Pole</a> is our own studio, built to the free-site spec.`,
   },
@@ -55,11 +73,13 @@ const items = [
 
 <div class="ledger faq-ledger">
   {
-    items.map((item) => (
-      <div>
-        <h3>{item.q}</h3>
-        <p set:html={item.html} />
-      </div>
-    ))
+    items
+      .filter((item) => !only || only.includes(item.id))
+      .map((item) => (
+        <div id={item.id}>
+          <h3>{item.q}</h3>
+          <p set:html={item.html} />
+        </div>
+      ))
   }
 </div>

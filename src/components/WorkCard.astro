@@ -14,7 +14,6 @@ const label = item.kind === 'client' ? studioLabel : 'Fictional sample';
 ---
 
 <article class="work-card">
-  {category && <p class="label">{category}</p>}
   <DeviceFrame
     src={item.desktop}
     phone={item.phone}
@@ -22,6 +21,7 @@ const label = item.kind === 'client' ? studioLabel : 'Fictional sample';
     address={item.frameAddress}
     href={`/portfolio/${item.slug}/`}
   />
+  {category && <p class="label">{category}</p>}
   <p class="label">{label}</p>
   <h3>{item.name}</h3>
   <p>{item.pages}</p>
