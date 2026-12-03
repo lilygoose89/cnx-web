@@ -50,7 +50,7 @@ body.is-preview .built-by {
 .built-by {
   background: #f5f0e8;
   color: #00272b;
-  border-bottom: 1px solid #00272b1f;
+  border-bottom: 1px solid #00272b;
   padding: 0.4rem 1rem;
   font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
   font-size: 0.78rem;
@@ -94,7 +94,7 @@ body.is-preview .built-by {
 
 .work-grid {
   display: grid;
-  gap: 2.5rem 2rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -111,15 +111,15 @@ body.is-preview .built-by {
 }
 
 .work-card {
-  background: transparent;
-  border: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 .work-body {
-  padding: 0.85rem 0 0;
+  padding: 0.9rem 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -146,8 +146,8 @@ body.is-preview .built-by {
   display: block;
   text-decoration: none;
   color: inherit;
-  background: transparent;
-  border: 0;
+  background: #e6e1d8;
+  border-bottom: 1px solid var(--color-dark);
 }
 
 .device-bar {
@@ -199,7 +199,7 @@ body.is-preview .built-by {
 }
 
 .case-stage .device {
-  border: 0;
+  border: 1px solid var(--color-dark);
   min-width: 0;
 }
 
@@ -210,9 +210,9 @@ body.is-preview .built-by {
 }
 
 .phone {
-  border: 0;
-  background: transparent;
-  padding: 0;
+  border: 1px solid var(--color-dark);
+  background: #fff;
+  padding: 0.55rem 0.55rem 0.7rem;
   width: 100%;
   max-width: 240px;
   min-width: 0;
@@ -233,7 +233,7 @@ body.is-preview .built-by {
 
 .phone img {
   aspect-ratio: 390 / 844;
-  border: 0;
+  border: 1px solid var(--color-border);
 }
 
 .tier-grid .tier ul {
@@ -242,10 +242,13 @@ body.is-preview .built-by {
   color: inherit;
 }
 
-.tier--basic,
+.tier--basic {
+  background: var(--color-white);
+}
+
 .tier--ink {
-  background: transparent;
-  color: var(--color-dark);
+  background: var(--color-dark);
+  color: var(--color-bg);
 }
 
 .tier--ink h3,
@@ -253,11 +256,11 @@ body.is-preview .built-by {
 .tier--ink li,
 .tier--ink .kicker,
 .tier--ink .price {
-  color: var(--color-dark);
+  color: var(--color-bg);
 }
 
 .tier--ink .form-help {
-  color: var(--color-ink-light);
+  color: color-mix(in srgb, var(--color-bg) 78%, transparent);
 }
 
 .price-note {
@@ -267,7 +270,7 @@ body.is-preview .built-by {
 
 .faq-grid {
   display: grid;
-  gap: 2rem 2.5rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
@@ -278,14 +281,14 @@ body.is-preview .built-by {
 }
 
 .faq-card {
-  background: transparent;
-  border: 0;
-  padding: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
+  padding: 1rem 1.05rem 1.1rem;
   margin: 0;
 }
 
 .faq-card:nth-child(even) {
-  background: transparent;
+  background: color-mix(in srgb, var(--color-highlight) 42%, white);
 }
 
 .faq-card h3 {
@@ -304,7 +307,7 @@ body.is-preview .built-by {
 
 .check-groups {
   display: grid;
-  gap: 2.25rem 2.5rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
@@ -315,14 +318,14 @@ body.is-preview .built-by {
 }
 
 .check-card {
-  border: 0;
-  background: transparent;
-  padding: 0;
+  border: 1px solid var(--color-dark);
+  background: var(--color-white);
+  padding: 1rem 1rem 0.4rem;
   margin: 0;
 }
 
 .check-card:nth-child(even) {
-  background: transparent;
+  background: color-mix(in srgb, var(--color-highlight) 28%, white);
 }
 
 .check-card h3 {
@@ -346,29 +349,29 @@ body.is-preview .built-by {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.45rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 0;
-  background: var(--color-highlight);
+  top: 0.35rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid var(--color-dark);
+  background: var(--color-bg);
 }
 
 .notice-stack {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
 .notice-card {
-  background: transparent;
-  border: 0;
-  padding: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
+  padding: 1rem 1.1rem;
   margin: 0;
 }
 
 .notice-card:nth-child(even) {
-  background: transparent;
+  background: color-mix(in srgb, var(--color-highlight) 24%, white);
 }
 
 .notice-card h2 {
@@ -382,9 +385,9 @@ body.is-preview .built-by {
   left: 0.75rem;
   right: 0.75rem;
   bottom: 4.75rem;
-  background: var(--color-bg);
-  border: 0;
-  padding: 0.8rem 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
+  padding: 0.8rem 0.9rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -475,8 +478,8 @@ body.is-preview .built-by {
 
 .path-apps span,
 .mini-phone {
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--color-dark);
+  background: var(--color-white);
 }
 
 .path-apps span {
@@ -527,8 +530,8 @@ body.is-preview .built-by {
 }
 
 .maps-card {
-  background: transparent;
-  border: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
   min-width: 0;
 }
 
@@ -542,7 +545,7 @@ body.is-preview .built-by {
 }
 
 .maps-card-body {
-  padding: 0.7rem 0 0;
+  padding: 0.75rem 0.85rem 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -622,9 +625,9 @@ body.is-preview .built-by {
 }
 
 .site-mini {
-  border: 0;
-  background: transparent;
-  padding: 0.25rem 0 0;
+  border: 1px solid var(--color-dark);
+  background: var(--color-white);
+  padding: 0.85rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
