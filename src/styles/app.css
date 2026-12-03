@@ -1825,7 +1825,7 @@ legend {
    .break-rule — topic shifts, mood does not. The default.
    .break-split — a portrait or place, at its own ratio, beside the story.
    .break-tint — a self-contained set, such as a menu or a list.
-   .break-photo is retired. CNXweb never uses a full-width photo.
+   Full-width photos are retired. CNXweb does not use them.
 */
 .break-rule {
   display: block;
