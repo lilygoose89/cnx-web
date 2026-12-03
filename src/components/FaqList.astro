@@ -53,13 +53,13 @@ const items = [
 ];
 ---
 
-<div class="faq-grid">
+<div class="ledger faq-ledger">
   {
     items.map((item) => (
-      <article class="faq-card">
+      <div>
         <h3>{item.q}</h3>
         <p set:html={item.html} />
-      </article>
+      </div>
     ))
   }
 </div>
