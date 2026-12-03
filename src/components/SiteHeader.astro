@@ -32,33 +32,35 @@ const links = [
           ))
         }
       </ul>
+    </nav>
+    <div class="header-end">
       <a class="btn btn--mint btn--sm" href={u('/free/')} aria-current={isHere(path, u('/free/')) ? 'page' : undefined}>
         Claim a free website
       </a>
-    </nav>
-    <details class="nav-disclosure">
-      <summary class="nav-toggle">
-        <span class="when-closed">Menu</span>
-        <span class="when-open">Close</span>
-      </summary>
-      <div class="nav-panel">
-        <nav aria-label="Primary">
-          <ul class="nav-list">
-            {
-              links.map((link) => (
-                <li>
-                  <a href={u(link.href)} aria-current={isHere(path, u(link.href)) ? 'page' : undefined}>
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-        <a class="btn btn--mint btn--sm" href={u('/free/')} aria-current={isHere(path, u('/free/')) ? 'page' : undefined}>
-          Claim a free website
-        </a>
-      </div>
-    </details>
+      <details class="nav-disclosure">
+        <summary class="nav-toggle">
+          <span class="when-closed">Menu</span>
+          <span class="when-open">Close</span>
+        </summary>
+        <div class="nav-panel">
+          <nav aria-label="Primary">
+            <ul class="nav-list">
+              {
+                links.map((link) => (
+                  <li>
+                    <a href={u(link.href)} aria-current={isHere(path, u(link.href)) ? 'page' : undefined}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <a class="btn btn--mint btn--sm" href={u('/free/')} aria-current={isHere(path, u('/free/')) ? 'page' : undefined}>
+            Claim a free website
+          </a>
+        </div>
+      </details>
+    </div>
   </div>
 </header>

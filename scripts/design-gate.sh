@@ -38,7 +38,7 @@ for name in ("src/styles/app.css", "src/styles/showcase.css"):
         if "inset" in code:
             bad.append(f"{name}:{i} inset shadow")
             continue
-        if re.search(r"box-shadow:\s*(none|var\(--shadow-(?:raised|hover|press)\))\s*;?\s*$", code):
+        if re.search(r"box-shadow:\s*(none|var\(--shadow-raised\)|var\(--btn-shadow(?:-hover|-press)?\))\s*;?\s*$", code):
             continue
         bad.append(f"{name}:{i}")
 if bad:

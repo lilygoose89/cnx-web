@@ -23,33 +23,48 @@ const { showCta = false } = Astro.props;
     }
     {showCta && <hr class="footer-rule" />}
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <a class="wordmark" href={u('/')}>
           CNXweb
         </a>
-        <p>We're Lily and Kris Szabo. CNXweb is the website side of <a href="https://cnxlocal.com">CNXlocal</a>, our Chiang Mai local guide.</p>
+        <p>The website side of <a href="https://cnxlocal.com">CNXlocal</a>, our Chiang Mai local guide.</p>
         <div class="lang-switch">
           <button type="button" aria-current="true">EN</button>
           <button type="button" disabled>TH</button>
         </div>
       </div>
-      <nav aria-label="Footer">
+      <nav aria-label="Studio">
+        <p class="label">Studio</p>
         <ul class="footer-links">
           <li><a href={u('/portfolio/')}>Portfolio</a></li>
-          <li><a href={u('/packages/')}>Packages</a></li>
-          <li><a href={u('/sample/')}>Fictional samples</a></li>
-          <li><a href={u('/free/')}>Free site</a></li>
-          <li><a href={u('/custom/')}>Custom</a></li>
           <li><a href={u('/how-we-build/')}>How we build</a></li>
-          <li><a href={u('/faq/')}>FAQ</a></li>
+          <li><a href={u('/sample/')}>Fictional samples</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Work with us">
+        <p class="label">Work with us</p>
+        <ul class="footer-links">
+          <li><a href={u('/free/')}>Free site</a></li>
+          <li><a href={u('/packages/')}>Packages</a></li>
+          <li><a href={u('/custom/')}>Custom</a></li>
           <li><a href={u('/contact/')}>Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Info">
+        <p class="label">Info</p>
+        <ul class="footer-links">
+          <li><a href={u('/faq/')}>FAQ</a></li>
           <li><a href={u('/privacy/')}>Privacy notice</a></li>
           <li><a href={u('/build-tracker/')}>Build tracker</a></li>
         </ul>
       </nav>
-      <p>
-        Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000). Care is from ฿3,400 (~$100) a month.
-      </p>
+    </div>
+    <p class="footer-prices">
+      Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000). Care is from ฿3,400 (~$100) a month.
+    </p>
+    <div class="footer-base">
+      <p>© CNX Web, Chiang Mai</p>
+      <a href="https://cnxlocal.com">Part of CNXlocal</a>
     </div>
   </div>
 </footer>

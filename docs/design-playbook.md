@@ -4,7 +4,7 @@ The source for the CNXweb site and every client site built from this factory. It
 
 ## Tokens
 
-Ink `--color-dark` `#00272b`. Mint `--color-highlight` `#afe3c0`. Background `--color-bg` `#f5f0e8`. Paper-2 `--paper-2` `#ebe4d8`. Hair `--hair` `1px solid #00272b1a`. Edge `--edge` `1px solid #00272b`. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai. Labels are `--label-size` `0.75rem`, letter-spaced capitals. Corners are square, except raised surfaces and buttons, which use `--radius-tactile` `10px`. Shadows are only `--shadow-raised`, `--shadow-hover`, and `--shadow-press`. Every raised surface also keeps a 1px ink edge.
+Ink `--color-dark` `#00272b`. Mint `--color-highlight` `#afe3c0`. Background `--color-bg` `#f5f0e8`. Paper-2 `--paper-2` `#ebe4d8`. Hair `--hair` `1px solid #00272b1a`. Edge `--edge` `1px solid #00272b`. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai. Labels are `--label-size` `0.75rem`, letter-spaced capitals. Corners are square, except raised surfaces and buttons, which use `--radius-tactile` `10px`. A soft shadow is only `--shadow-raised` (`3px 3px 8px` ink at 30%). A hard shadow is only `--btn-shadow` (`2px 2px 0 #00272b`), `--btn-shadow-hover` (`1px 1px 0 #00272b`), and `--btn-shadow-press` (`none`). Soft means a surface. Hard means you can press it. Every raised surface also keeps a 1px ink edge.
 
 ## Recipes
 
@@ -12,11 +12,11 @@ Each recipe has one job. Use it for that job only.
 
 **`.frame` / `.card--edge`.** Purpose: hold an artifact. When: a screenshot, browser frame, phone, listing mock, or Maps card. When not: a menu entry, a tier, or a story. Constraint: exactly one `--edge`, plus the browser bar. No second border on the image.
 
-**`.btn`.** Purpose: an action. When: one secondary next to a primary. When not: a text link. Constraint: ink edge. `.btn--primary` is mint fill, ink edge, ink text.
+**`.btn`.** Purpose: an action. When: one secondary next to a primary. When not: a text link. Constraint: 1px ink edge and a hard offset, `--btn-shadow`, with no blur. Hover moves it `1px` and tightens the offset. Press moves it `2px` and drops the shadow. `prefers-reduced-motion` removes the move. `.btn--primary` is mint fill, ink edge, ink text. Buttons keep `--radius-tactile`. The hard offset is what says “press”; a square corner would split buttons from the rounded cards you can also press.
 
 **`.field`.** Purpose: an input. When: a form control. When not: a card. Constraint: hairline border. Focus is a mint outline. No shadow.
 
-**`.card`.** Purpose: a highlight, chosen by what it holds. When: a raised paper-2 card in a menu, or a tier. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around a window. Constraint: raised, with `--radius-tactile` and a 1px ink edge. No hover unless the card itself is the link. Home’s menu cards are the link: the whole card is the target, and it takes hover and press. Tiers in a row stretch to one height, and each tier’s button sits at the bottom of its card.
+**`.card`.** Purpose: a highlight, chosen by what it holds. When: a raised paper-2 card in a menu, or a tier. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around a window. Constraint: raised, with `--radius-tactile`, `--shadow-raised`, and a 1px ink edge. No hover unless the card itself is the link. Home’s menu cards are the link. On hover they take the hard offset, the same press as a button, so the soft shadow stays the resting surface. Tiers in a row stretch to one height, and each tier’s button sits at the bottom of its card.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
@@ -36,13 +36,17 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-chapter`.** Purpose: a mood shift. When: the page turns, for example from the pitch to the form. When not: a small topic change, or the same break as the one before it. Constraint: a large League Gothic heading alone, with generous space. No rule. No photo.
 
-**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside, `object-position: top`, so the site’s header stays in frame. Raised, with an ink edge. Hover and press only when the window itself is a link.
+**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside, `object-position: top`, so the site’s header stays in frame. Raised with the soft shadow and an ink edge. Hover and the hard offset only when the window itself is a link.
+
+**Header.** Purpose: the same left and right edges as the page. When: every marketing page. Constraint: the bar uses the section’s padding and the `1100px` container, so the wordmark’s left edge is the heading’s left edge. Three zones: wordmark left, nav centered on the bar (`1fr auto 1fr`), the claim button on the right edge. One center line. Below `64rem` the nav collapses and the menu sits on the right.
+
+**Footer.** Purpose: the way out, in columns. When: every page. Constraint: the content grid. Brand, then Studio, Work with us, and Info, each with a `.label`. Links are left-aligned. A price line sits under the columns. A hairline row carries the copyright and the CNXlocal link. Narrow widths go to two columns, then one.
 
 **`.maps-card`.** Purpose: a listing beside a site. When: the proof pair on the free page, or a before-state on a case study. When not: a browser window, or a decoration. Constraint: phone-ish, raised, ink edge, same top line as the window beside it. No hover. The photo is the listing photo, not a second copy of the site.
 
 **`.apply-grid`.** Purpose: a long form with what happens next. When: the free-site entry. When not: a short contact form. Constraint: the form panel is about 7 of 12 columns and stays raised. The steps are a flat text column, no shadow, sticky under the header. On a phone the steps sit above the form. Field groups take a `.label` subhead.
 
-**Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, a Maps card, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, the “what happens next” column, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. Buttons, a window that is a link, and a card that is itself a link tighten to `--shadow-hover` and press with `--shadow-press` and a 1px shift. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
+**Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, a Maps card, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, the “what happens next” column, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. The soft shadow does not move. A control, or a card or window that is itself a link, takes the hard offset when you act on it. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
 
 Never use the same break twice in a row. Every break recipe owns its own vertical spacing. A neighboring section does not cancel it.
 
@@ -57,7 +61,8 @@ Match the photo’s orientation to the recipe. Never crop a portrait into a stri
 ## Retired
 
 - `.break-photo` — CNXweb never uses full-width photos (owner, 3 Dec 2026).
-- “box-shadow must be none” — retired. The only shadows are `--shadow-raised`, `--shadow-hover`, and `--shadow-press`.
+- “box-shadow must be none” — retired. Surfaces use `--shadow-raised`. Controls use `--btn-shadow`, `--btn-shadow-hover`, and `--btn-shadow-press`.
+- `--shadow-hover` and `--shadow-press` — retired. The blurred press was the wrong signal. A hard offset means you can press it.
 
 ## Rules learned
 

@@ -217,7 +217,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <div class="shadow-demo" style="box-shadow: none; border: 0">--shadow-lift · not used</div>
         <div class="shadow-demo">Hairline border · used</div>
       </div>
-      <p class="delta"><strong>Changed.</strong> The only shadows are <code>--shadow-raised</code>, <code>--shadow-hover</code>, and <code>--shadow-press</code>. Every raised surface also keeps a 1px ink edge. Custom stays an ink fill.</p>
+      <p class="delta"><strong>Changed.</strong> Surfaces use <code>--shadow-raised</code>. Buttons use a hard offset, <code>--btn-shadow</code>, with no blur. Every raised surface also keeps a 1px ink edge. Custom stays an ink fill.</p>
       <p class="delta"><strong>Kept.</strong> Motion is --motion-fast 0.15s, --motion-base 0.2s, --motion-slow 0.3s. Buttons animate background and border only. prefers-reduced-motion removes transitions.</p>
     </div>
   </section>
