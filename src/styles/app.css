@@ -66,6 +66,10 @@
   --radius-card: 2px 12px 2px 14px / 14px 2px 12px 2px;
   --radius-organic: 30px 2px 30% 3px / 4px 10px 3px 30px;
   --shadow-lift: 0 8px 28px #00272b21;
+  --shadow-raised: 3px 3px 8px color-mix(in srgb, #00272b 30%, transparent);
+  --shadow-hover: 1px 1px 3px color-mix(in srgb, #00272b 35%, transparent);
+  --shadow-press: 1px 1px 0 color-mix(in srgb, #00272b 45%, transparent);
+  --radius-tactile: 10px;
   --motion-fast: 0.15s;
   --motion-base: 0.2s;
   --motion-slow: 0.3s;
@@ -960,7 +964,7 @@ legend {
   background: transparent;
   border-radius: 0;
   padding: 0.2rem 0.45rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   text-decoration: none;
   display: inline-flex;
@@ -1402,6 +1406,7 @@ legend {
   *::after {
     transition: none !important;
     animation: none !important;
+    transform: none !important;
   }
 }
 
@@ -1606,7 +1611,7 @@ legend {
   font-family: var(--font-heading);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--color-ink-mid);
 }
 
@@ -1854,16 +1859,68 @@ legend {
   border-radius: 0;
 }
 
+.window {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-bg);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--paper-2);
+  border-bottom: var(--hair);
+}
+
+.window-address {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--color-ink-mid);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.break-chapter {
+  padding-block: 3.5rem 0.5rem;
+}
+
+.break-chapter h2 {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  max-width: 12ch;
+}
+
+.pair--proof {
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .pair--proof {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  }
+}
+
 .break-tint {
   background: var(--paper-2);
 }
 
 .break-tint .menu-row {
-  gap: 0;
-}
-
-.break-tint .menu-row > .card + .card {
-  border-top: var(--hair);
+  gap: 1.25rem;
 }
 
 @media (min-width: 48rem) {
@@ -1880,8 +1937,8 @@ legend {
     gap: 2rem;
   }
 
-  .break-tint .menu-row > .card + .card {
-    border-top: 0;
+  .break-tint .menu-row {
+    gap: 1.25rem;
   }
 }
 
@@ -2086,15 +2143,9 @@ legend {
   border: 0;
 }
 
-.tier-row .tier {
-  border: 0;
-}
-
 .tier--ink.card {
   background: var(--color-dark);
   color: var(--color-bg);
-  border: 0;
-  box-shadow: none;
 }
 
 @media (min-width: 48rem) {
@@ -2103,24 +2154,20 @@ legend {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .menu-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
+  .pair.pair--proof {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
   }
 
-  .menu-row > * + * {
-    border-left: var(--hair);
+  .menu-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 }
 
 @media (min-width: 64rem) {
   .tier-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .tier-row > * + * {
-    border-left: var(--hair);
+    gap: 1.25rem;
   }
 }
 
@@ -2204,16 +2251,18 @@ legend {
   box-shadow: none;
 }
 
-.form-paper.card,
-.tier.card:not(.tier--ink) {
-  border: 0;
-  box-shadow: none;
+.window,
+.form-paper,
+.tier,
+.menu-row > .card {
+  border: var(--edge);
 }
 
 .field:focus,
 .field:focus-visible {
-  outline: var(--edge);
+  outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 .break-rule {
@@ -2239,17 +2288,6 @@ legend {
   border: 0;
 }
 
-@media (min-width: 48rem) {
-  .menu-row > .card + .card {
-    border-left: var(--hair);
-  }
-}
-
-@media (min-width: 64rem) {
-  .tier-row > .card + .card {
-    border-left: var(--hair);
-  }
-}
 
 .tier--ink {
   background: var(--color-dark);
@@ -2280,4 +2318,24 @@ legend {
 .page-case .maps-card,
 .page-case .phone {
   width: 100%;
+}
+
+.btn,
+.window,
+.form-paper,
+.tier,
+.menu-row > .card {
+  border-radius: var(--radius-tactile);
+  box-shadow: var(--shadow-raised);
+}
+
+.btn:hover,
+a.window:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.btn:active,
+a.window:active {
+  box-shadow: var(--shadow-press);
+  transform: translate(1px, 1px);
 }

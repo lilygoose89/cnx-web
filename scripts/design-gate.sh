@@ -32,11 +32,17 @@ for name in ("src/styles/app.css", "src/styles/showcase.css"):
     for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
         if "box-shadow" not in line:
             continue
-        if re.search(r"box-shadow:\s*none", line):
+        code = line.split("/*", 1)[0]
+        if "box-shadow" not in code:
+            continue
+        if "inset" in code:
+            bad.append(f"{name}:{i} inset shadow")
+            continue
+        if re.search(r"box-shadow:\s*(none|var\(--shadow-(?:raised|hover|press)\))\s*;?\s*$", code):
             continue
         bad.append(f"{name}:{i}")
 if bad:
-    print("FAIL box-shadow must be none")
+    print("FAIL box-shadow must be none or a shadow token")
     print("\n".join(bad))
     sys.exit(1)
 print("ok box-shadow")

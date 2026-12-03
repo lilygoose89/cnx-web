@@ -11,11 +11,24 @@ interface Props {
   shotAlt: string;
   address: string;
   label?: string;
+  listingOnly?: boolean;
 }
 
-const { name, category, line, photo, shot, shotAlt, address, label } = Astro.props;
+const { name, category, line, photo, shot, shotAlt, address, label, listingOnly = false } = Astro.props;
 ---
 
+{listingOnly ? (
+  <div>
+    <article class="card card--edge cnxlocal-mock">
+      <img src={u(photo)} alt="" width="640" height="400" />
+      <p class="cnxlocal-cat">{category}</p>
+      <h3>{name}</h3>
+      <p>{line}</p>
+      <span class="cnxlocal-rule" aria-hidden="true"></span>
+    </article>
+    {label && <p class="label">{label}</p>}
+  </div>
+) : (
 <div class="pair">
   <div>
     <article class="card card--edge cnxlocal-mock">
@@ -40,3 +53,4 @@ const { name, category, line, photo, shot, shotAlt, address, label } = Astro.pro
     <p class="label">The site</p>
   </div>
 </div>
+)}

@@ -4,7 +4,7 @@ The source for the CNXweb site and every client site built from this factory. It
 
 ## Tokens
 
-Ink `--color-dark` `#00272b`. Mint `--color-highlight` `#afe3c0`. Background `--color-bg` `#f5f0e8`. Paper-2 `--paper-2` `#ebe4d8`. Hair `--hair` `1px solid #00272b1a`. Edge `--edge` `1px solid #00272b`. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai. Labels are `--label-size` `0.75rem`, letter-spaced capitals. Corners are square. `box-shadow` is `none`.
+Ink `--color-dark` `#00272b`. Mint `--color-highlight` `#afe3c0`. Background `--color-bg` `#f5f0e8`. Paper-2 `--paper-2` `#ebe4d8`. Hair `--hair` `1px solid #00272b1a`. Edge `--edge` `1px solid #00272b`. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai. Labels are `--label-size` `0.75rem`, letter-spaced capitals. Corners are square, except raised surfaces and buttons, which use `--radius-tactile` `10px`. Shadows are only `--shadow-raised`, `--shadow-hover`, and `--shadow-press`. Every raised surface also keeps a 1px ink edge.
 
 ## Recipes
 
@@ -14,9 +14,9 @@ Each recipe has one job. Use it for that job only.
 
 **`.btn`.** Purpose: an action. When: one secondary next to a primary. When not: a text link. Constraint: ink edge. `.btn--primary` is mint fill, ink edge, ink text.
 
-**`.field`.** Purpose: an input. When: a form control. When not: a card. Constraint: hairline border. Focus is an `--edge` outline.
+**`.field`.** Purpose: an input. When: a form control. When not: a card. Constraint: hairline border. Focus is a mint outline. No shadow.
 
-**`.card`.** Purpose: a highlight, chosen by what it holds. When: a paper-2 fill with no border, for an entry or a Free/Basic tier. One `--edge`, for an artifact. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around an artifact. Constraint: square corners, no shadow.
+**`.card`.** Purpose: a highlight, chosen by what it holds. When: a raised paper-2 card in a menu, or a tier. Ink fill, for Custom only. When not: a photo, a section break, or a second frame around a window. Constraint: raised, with `--radius-tactile` and a 1px ink edge. No hover unless the card itself is the link.
 
 **`.ledger`.** Purpose: a list of facts. When: trust points, FAQ, price and ownership. When not: a menu of pages. Constraint: a top hairline on each row. No outline. No mint fill.
 
@@ -34,11 +34,17 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-tint`.** Purpose: a set that belongs together. When: a menu or a list. When not: a single sentence, or a photo. Constraint: full-width paper-2. No extra frame around the set.
 
+**`.break-chapter`.** Purpose: a mood shift. When: the page turns, for example from the pitch to the form. When not: a small topic change, or the same break as the one before it. Constraint: a large League Gothic heading alone, with generous space. No rule. No photo.
+
+**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside. Raised, with an ink edge. Hover and press only when the window itself is a link.
+
+**Raised surfaces.** Purpose: make the work and the form feel tactile. When: a window, the form panel, a highlight card, or a tier, at rest. When not: a static screenshot’s hover, a ledger, or a label. Constraint: `--shadow-raised` plus a 1px ink edge. Buttons, and a window or card that is itself a link, tighten to `--shadow-hover` and press with `--shadow-press` and a 1px shift. Fields take a mint focus outline and no shadow. `prefers-reduced-motion` removes the shift.
+
 Never use the same break twice in a row. Every break recipe owns its own vertical spacing. A neighboring section does not cancel it.
 
 ## Page jobs
 
-Home tells who we are, why we matter, and why to trust us, and it menus the rest of the site. It is not the offer page. Portfolio shows competence and real Chiang Mai relationships, visually, without a click away. Packages is the offer. Free site is how a site is chosen. How we build is the checks. Contact is the way to write to us.
+Home is an editorial menu. It is not the offer page. The free website is the offer. Portfolio shows the work. Packages is the price page, downstream of the offer. How we build is the checks. Contact is LINE, then hi@cnxlocal.com.
 
 ## Photo rules
 
@@ -47,6 +53,7 @@ Match the photo’s orientation to the recipe. Never crop a portrait into a stri
 ## Retired
 
 - `.break-photo` — CNXweb never uses full-width photos (owner, 3 Dec 2026).
+- “box-shadow must be none” — retired. The only shadows are `--shadow-raised`, `--shadow-hover`, and `--shadow-press`.
 
 ## Rules learned
 

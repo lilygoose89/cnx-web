@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeviceFrame from '../../components/DeviceFrame.astro';
 import MapsCard from '../../components/MapsCard.astro';
-import CnxlocalMock from '../../components/CnxlocalMock.astro';
 import { studioLabel, tierLabel, work, type WorkItem } from '../../data/work';
 import { u } from '../../lib/url';
 
@@ -56,23 +55,12 @@ const kind = pole ? studioLabel : 'Fictional sample';
           <div class="stack">
             <h2>Who</h2>
             <p>Lily Szabo, owner. This is Lily's own studio.</p>
-            <CnxlocalMock
-              name="CNX Pole"
-              category="Pole dance · Chiang Mai"
-              line="Classes on the 2nd floor of the Chiang Mai Night Bazaar."
-              photo="/sites/cnxpole/studio-cover.png"
-              shot="/work/shots/cnxpole-week.png"
-              shotAlt="Screenshot of the CNX Pole site"
-              address="cnxpole.cnxweb.com"
-              label="CNXlocal listing · preview"
-            />
           </div>
         )
       }
       <div class="case-stage">
         <DeviceFrame
           src={item.desktop}
-          phone={item.phone}
           alt={`Screenshot of ${item.name}`}
           address={item.frameAddress}
           href={item.liveHref}

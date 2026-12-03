@@ -1,18 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DeviceFrame from '../components/DeviceFrame.astro';
-import PathVisual from '../components/PathVisual.astro';
-import CnxlocalMock from '../components/CnxlocalMock.astro';
-import { work } from '../data/work';
 import { u } from '../lib/url';
-
-const pole = work.find((item) => item.slug === 'cnxpole');
 ---
 
 <BaseLayout
   title="CNXweb — a Chiang Mai web studio"
-  description="CNXweb is a Chiang Mai web studio from the team behind CNXlocal. We build websites that help local businesses get found."
-  ogImage="/work/shots/mango-door.png"
+  description="CNXweb is a Chiang Mai web studio from the team behind CNXlocal. Each month one local business gets a free one-page website."
 >
   <section class="section section--hero hero page-home">
     <div class="section-inner">
@@ -20,42 +13,13 @@ const pole = work.find((item) => item.slug === 'cnxpole');
         <p class="label">Chiang Mai</p>
         <h1 class="hero-title">A Chiang Mai web studio, from the team behind CNXlocal.</h1>
         <p class="lead">
-          We help local businesses get found by the international community that reads CNXlocal. Websites are what we build.
+          We build websites for local businesses. Each month, one of them gets a free one-page site, built from its Google Maps listing.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--primary" href={u('/portfolio/')}>See the portfolio</a>
-          <a class="btn" href={u('/packages/')}>See packages</a>
+          <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
+          <a class="btn" href={u('/portfolio/')}>See the portfolio</a>
         </div>
       </div>
-      <PathVisual />
-    </div>
-  </section>
-
-  <section class="section page-home">
-    <div class="section-inner stack">
-      <h2>A site next to the listing.</h2>
-      <p class="lead">A CNXweb site sits next to a listing there.</p>
-      <CnxlocalMock
-        name="CNX Pole"
-        category="Pole dance · Chiang Mai"
-        line="Classes on the 2nd floor of the Chiang Mai Night Bazaar."
-        photo="/sites/cnxpole/studio-cover.png"
-        shot="/work/shots/cnxpole-week.png"
-        shotAlt="The CNX Pole weekly schedule"
-        address="cnxpole.cnxweb.com"
-        label="CNXlocal listing · preview"
-      />
-    </div>
-  </section>
-
-  <hr class="break-rule" />
-
-  <section class="section page-home">
-    <div class="section-inner section-inner--reading stack">
-      <h2>Why CNXlocal matters</h2>
-      <p>
-        CNXlocal is where that community looks: local guides, directories, the What's On listings, and the Facebook Page and groups.
-      </p>
     </div>
   </section>
 
@@ -63,45 +27,25 @@ const pole = work.find((item) => item.slug === 'cnxpole');
     <div class="section-inner stack">
       <p class="label">On this site</p>
       <h2>Where to go next.</h2>
-      {
-        pole && (
-          <div class="menu-feature">
-            <div class="stack">
-              <h2>Portfolio</h2>
-              <p>
-                CNX Pole is our own studio, built to the free-site spec. The other sites are fictional samples, so you can see the range.
-              </p>
-              <p><a href={u('/portfolio/')}>See the portfolio</a></p>
-            </div>
-            <DeviceFrame
-              src={pole.desktop}
-              phone={pole.phone}
-              alt="Screenshot of the CNX Pole site"
-              address={pole.frameAddress}
-              href="/portfolio/"
-            />
-          </div>
-        )
-      }
       <div class="menu-row">
         <article class="card">
+          <h3>Free site</h3>
+          <p>One Chiang Mai business a month. A one-page website, built from the Google Maps listing. ฿0.</p>
+          <p><a href={u('/free/')}>See how to enter</a></p>
+        </article>
+        <article class="card">
+          <h3>Portfolio</h3>
+          <p>CNX Pole is our own studio, built to the free-site spec. The other sites are fictional samples.</p>
+          <p><a href={u('/portfolio/')}>See the portfolio</a></p>
+        </article>
+        <article class="card">
           <h3>Packages</h3>
-          <p>Free is ฿0. Basic is ฿30,000 (~$880). Custom starts at ฿135,000 (~$4,000).</p>
+          <p>Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000).</p>
           <p><a href={u('/packages/')}>See packages</a></p>
         </article>
         <article class="card">
-          <h3>Free site</h3>
-          <p>Each month we choose one local business and build a one-page site.</p>
-          <p><a href={u('/free/')}>How we choose</a></p>
-        </article>
-        <article class="card">
-          <h3>How we build</h3>
-          <p>A person checks the draft against a list before it goes live.</p>
-          <p><a href={u('/how-we-build/')}>See what we check</a></p>
-        </article>
-        <article class="card">
           <h3>Contact</h3>
-          <p>Send a message and we'll get back to you.</p>
+          <p>LINE is the fastest way to reach us. You can also email hi@cnxlocal.com.</p>
           <p><a href={u('/contact/')}>Contact us</a></p>
         </article>
       </div>
@@ -115,7 +59,7 @@ const pole = work.find((item) => item.slug === 'cnxpole');
         <p class="label">Who we are</p>
         <h2>Lily and Kris Szabo.</h2>
         <p class="lead">
-          Lily is a Chiang Mai native. Kris is a Canadian developer who moved here in 2018. They run CNXlocal and raise their family here.
+          Lily is a Chiang Mai native. Kris is a Canadian developer who moved here in 2018. They run CNXlocal.
         </p>
         <p>
           We live here, we already run a local guide people use, and we say how we choose and how we price.
@@ -140,37 +84,14 @@ const pole = work.find((item) => item.slug === 'cnxpole');
           <dd>If we already know the business or the owner, we say so.</dd>
         </div>
         <div>
-          <dt class="label">How we choose</dt>
-          <dd>We tell you how a free site is chosen. <a href={u('/free/#how-we-choose')}>Read it</a>.</dd>
+          <dt class="label">We live here</dt>
+          <dd>We are in Chiang Mai, and we already run a guide people use.</dd>
         </div>
         <div>
-          <dt class="label">A listing</dt>
-          <dd>You also get a listing on CNXlocal.</dd>
+          <dt class="label">The price is on the page</dt>
+          <dd>Free, Basic, and Custom are written down. <a href={u('/packages/')}>See packages</a>.</dd>
         </div>
       </dl>
-      <div class="ledger">
-        <div>
-          <h3><a href={u('/packages/#catch')}>What’s the catch with a free website?</a></h3>
-        </div>
-        <div>
-          <h3><a href={u('/packages/#own')}>Do I own it?</a></h3>
-        </div>
-        <div>
-          <h3><a href={u('/packages/#later')}>Can I change things later?</a></h3>
-        </div>
-      </div>
-      <p><a href={u('/packages/#questions')}>The answers are on Packages</a></p>
-    </div>
-  </section>
-
-  <section class="section page-home">
-    <div class="section-inner stack">
-      <h2>See the websites.</h2>
-      <p class="lead">Start with the portfolio, or read how a site is packaged.</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href={u('/portfolio/')}>See the portfolio</a>
-        <a class="btn" href={u('/packages/')}>See packages</a>
-      </div>
     </div>
   </section>
 </BaseLayout>

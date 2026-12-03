@@ -210,14 +210,14 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <div class="radius-demo" style="border-radius: var(--radius-card)">--radius-card · not used</div>
         <div class="radius-demo" style="border-radius: var(--radius-organic)">--radius-organic · not used</div>
       </div>
-      <p class="delta"><strong>Changed.</strong> Every control, card, and button is square (radius 0). CNXlocal’s organic card radius and the irregular --radius-card are kept as tokens and not applied. --radius-minimal was already banished on CNXlocal and stays unused.</p>
+      <p class="delta"><strong>Changed.</strong> Raised surfaces and buttons use <code>--radius-tactile</code> (10px). Everything else stays square. <code>--radius-card</code> and <code>--radius-organic</code> stay unused.</p>
       <h3>Shadow</h3>
       <div class="shadow-row">
         <div class="shadow-demo" style="box-shadow: none; border: 0">No shadow</div>
         <div class="shadow-demo" style="box-shadow: none; border: 0">--shadow-lift · not used</div>
         <div class="shadow-demo">Hairline border · used</div>
       </div>
-      <p class="delta"><strong>Changed.</strong> No box-shadow anywhere. <code>--shadow-card</code> and <code>--surface</code> are dropped. <code>--shadow-lift</code> stays unused. Highlight cards use a <code>--paper-2</code> fill. Artifacts use one ink edge. Custom is an ink fill.</p>
+      <p class="delta"><strong>Changed.</strong> The only shadows are <code>--shadow-raised</code>, <code>--shadow-hover</code>, and <code>--shadow-press</code>. Every raised surface also keeps a 1px ink edge. Custom stays an ink fill.</p>
       <p class="delta"><strong>Kept.</strong> Motion is --motion-fast 0.15s, --motion-base 0.2s, --motion-slow 0.3s. Buttons animate background and border only. prefers-reduced-motion removes transitions.</p>
     </div>
   </section>
@@ -346,7 +346,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <strong>Kept.</strong> Marketing pages still do not use gold, teal, or coral as CNXweb paint, and they do not use an editorial serif for our own type. The sample businesses use their own photos (Unsplash License, listed in the README). CNX Pole is presented as a finished client site. Its logo is only in the nav, and the line under the title does not repeat the title.
       </p>
       <p class="delta">
-        <strong>Changed.</strong> The tier block is three cards (mint, white, ink) instead of one dense comparison table. FAQ answers are cards, two tints, not a single open list. The review list on How we build is written. A Basic site launches in about two weeks. The sole-proprietorship line is removed. It was not verified.
+        <strong>Changed.</strong> The tier block is three cards (mint, white, ink) instead of one dense comparison table. FAQ answers are cards, two tints, not a single open list. The review list on How we build is written. The sole-proprietorship line is removed. It was not verified.
       </p>
     </div>
   </section>
@@ -357,7 +357,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <p><a href={u('/')}>Home</a> — the studio, the proof, and a menu. Prices live on Packages: Free ฿0, Basic ฿30,000 (~$880), Custom from ฿135,000 (~$4,000).</p>
       <p><a href={u('/portfolio/')}>Portfolio</a> — the case studies live under it. Old <code>/work/</code> paths redirect here. <a href={u('/sample/')}>Samples</a> lists the five fictional sites without the case-study frame.</p>
       <p><a href={u('/packages/')}>Packages</a> — Free, Basic, and Custom, how a site gets built, and the price and ownership questions. <a href={u('/free/')}>Free</a> is the procedure. <a href={u('/custom/')}>Custom</a> is the scoped build. <a href={u('/claim/')}>/claim/</a> is the same application.</p>
-      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Portfolio and the home showcase. Free sites are described as an address on the CNXweb domain. The browser bars use cnxweb.com, for example cnxpole.cnxweb.com.</p>
+      <p><a href={u('/sites/cnxpole/')}>CNX Pole</a> is our own studio, built to the free-site spec. It leads Portfolio. Free sites are described as living on the CNXweb domain. Browser bars do not name a URL.</p>
       <p>
         English-first. The cookie banner is not mounted. GA4 code stays in <code>ConsentBanner.astro</code> until a real measurement ID exists. Every page is <code>noindex</code> until launch. <code>robots.txt</code> is still <code>Disallow: /</code>. Static <code>dist/</code> is what Cloudflare Pages serves. The GitHub Pages preview is a separate build with base <code>/cnx-web/</code>.
       </p>
@@ -413,14 +413,16 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       <h3>S4 Compositions</h3>
       <ul>
         <li><code>.hero</code> — the offer and the path diagram. The three boxed steps under it are gone. LINE and WhatsApp sit inside the site card.</li>
-        <li><code>.work-entry</code> — CNX Pole, full width: framed desktop shot, narrow facts, then the listing pair.</li>
-        <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you. Free is ฿0. Basic is ฿30,000 (~$880). Custom starts at ฿135,000 (~$4,000).</li>
+        <li><code>.work-entry</code> — CNX Pole, a large <code>.window</code> with the facts ledger beside it.</li>
+        <li><code>.pricing-section</code> — the tier set. Custom is a different kind of engagement. Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000). Care is from ฿3,400 (~$100) a month.</li>
         <li><code>.contact-rows</code> — the form beside what happens next.</li>
-        <li><code>.card</code> — square corners, no shadow. Purpose decides the fill. Paper-2, no border: the Home editorial menu entries, and the Free and Basic tiers. One <code>--edge</code> (<code>.card--edge</code>): screenshots and the listing mock, each with that single edge and its browser bar. Ink fill only: the Custom tier.</li>
+        <li><code>.card</code> — a raised highlight or tier. <code>--radius-tactile</code>, <code>--shadow-raised</code>, and a 1px ink edge. Ink fill only: the Custom tier. No hover unless the card itself is the link.</li>
+        <li><code>.window</code> — a quiet browser window for every site sample. Thin title bar, IBM Plex Mono address, screenshot inside. Raised, with an ink edge. Hover and press only when the window is a link.</li>
         <li><code>.break-rule</code> — a content-width <code>--edge</code>, with space above and below. The default break, when the topic shifts and the mood does not.</li>
         <li><code>.break-photo</code> is retired. CNXweb never uses full-width photos (owner, 3 Dec 2026). “Why CNXlocal matters” is a <code>.break-rule</code> and a reading column.</li>
         <li><code>.break-split</code> — a photo at its own ratio beside the story, about 5 of 12 columns, top-aligned with the heading. Home uses it for Lily and Kris (<code>public/team/lily-and-kris.webp</code>, 1337×1400). Portraits stay portrait.</li>
         <li><code>.break-tint</code> — a full-width <code>--paper-2</code> section for a self-contained set. Home uses it for the “Where to go next” menu.</li>
+        <li><code>.break-chapter</code> — a large League Gothic heading alone, for a mood shift. Free uses it before the form. Never the same break twice in a row.</li>
       </ul>
       <p>
         Page variations are <code>.page-work</code>, <code>.page-case</code>, and <code>.page-free</code>. Each comment in the stylesheet names what it changes, where, and why. They change layout, spacing, order, and size only.
@@ -432,7 +434,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. That pair is the proof, and it stays an artifact. CNX Pole photos are not used as decoration on CNXweb pages. Lily and Kris appear once, in the split beside “Who we are,” at the portrait’s own ratio. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
       </p>
       <p>
-        On Free, the fact ledger says who holds the address, who has access, and what happens if you leave. You own the content. We hold a free address on our domain. If you leave, we hand over the files. Basic hosting after year one is ฿3,000 (~$90) a year.
+        On Free, the offer is one page built from a Google Maps listing. Managed care is from ฿3,400 (~$100) a month. Hosting and care are set out in writing before we build.
       </p>
       <p class="delta">
         <strong>Checks, report only.</strong> <code>stylelint</code> allows a border value of <code>var(--hair)</code>, <code>var(--edge)</code>, <code>var(--heavy)</code>, <code>0</code>, or <code>none</code>. <code>scripts/design-gate.sh</code> checks that <code>var(--edge)</code> sits between <code>EDGE-START</code> and <code>EDGE-END</code> in <code>app.css</code>, that marketing pages do not grow inline styles or long style blocks, that client and sample CSS do not use the studio tokens, and that samples do not load <code>app.css</code>. Both run in CI with <code>continue-on-error</code>. They do not block the preview. The build tracker still uses inline swatches; the gate reports them.

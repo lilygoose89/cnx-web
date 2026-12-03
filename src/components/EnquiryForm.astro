@@ -3,7 +3,7 @@ interface Field {
   id: string;
   name: string;
   label: string;
-  type?: 'text' | 'url' | 'email' | 'textarea' | 'select';
+  type?: 'text' | 'url' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox';
   autocomplete?: string;
   required?: boolean;
   options?: string[];
@@ -33,16 +33,23 @@ const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
   {
     fields.map((field) => (
       <div class="form-field">
-        <label class="form-label" for={field.id}>
-          {field.label}
-          {field.required && (
-            <span class="req" aria-hidden="true">
-              {' '}
-              *
-            </span>
-          )}
-        </label>
-        {field.type === 'textarea' ? (
+        {field.type !== 'checkbox' && (
+          <label class="form-label" for={field.id}>
+            {field.label}
+            {field.required && (
+              <span class="req" aria-hidden="true">
+                {' '}
+                *
+              </span>
+            )}
+          </label>
+        )}
+        {field.type === 'checkbox' ? (
+          <label class="check">
+            <input id={field.id} name={field.name} type="checkbox" value="yes" />
+            <span>{field.label}</span>
+          </label>
+        ) : field.type === 'textarea' ? (
           <textarea
             class="form-input field"
             id={field.id}

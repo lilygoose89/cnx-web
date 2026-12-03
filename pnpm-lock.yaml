@@ -17,6 +17,9 @@ importers:
       '@fontsource/fredoka':
         specifier: 5.2.8
         version: 5.2.8
+      '@fontsource/ibm-plex-mono':
+        specifier: 5.2.6
+        version: 5.2.6
       '@fontsource/ibm-plex-sans':
         specifier: 5.3.0
         version: 5.3.0
@@ -462,6 +465,9 @@ packages:
 
   '@fontsource/fredoka@5.2.8':
     resolution: {integrity: sha512-l3wJLKWlOeSvLCcTztPFmKQK/MV7dreg24ls8I7hdJQLhU8BNLDIVyqMYdmMhvblfyL0/QPLNjHP7MTGQFK2ug==}
+
+  '@fontsource/ibm-plex-mono@5.2.6':
+    resolution: {integrity: sha512-LTZJNTcpoT19fmwERZNMDI+ljHueuyhF2Qn+bICJ4Y4hxBLAAoJ2MRsGnyp0QNutW6t/25eyZpvaUK1LDrCo7Q==}
 
   '@fontsource/ibm-plex-sans-thai@5.3.0':
     resolution: {integrity: sha512-olXzgcA/CTk0PibqGMJrheml3/z8N9VzNLcHkzv9tCoBqnaMoxYYwZp4PZrDkPuOCUe1gW942e9f5fGOOlr3zg==}
@@ -2146,6 +2152,8 @@ snapshots:
   '@fontsource/fraunces@5.3.0': {}
 
   '@fontsource/fredoka@5.2.8': {}
+
+  '@fontsource/ibm-plex-mono@5.2.6': {}
 
   '@fontsource/ibm-plex-sans-thai@5.3.0': {}
 

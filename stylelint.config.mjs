@@ -8,7 +8,7 @@ export default {
         'border-right': ['/^var\\(--(?:hair|edge|heavy)\\)$/', '0', 'none'],
         'border-bottom': ['/^var\\(--(?:hair|edge|heavy)\\)$/', '0', 'none'],
         'border-left': ['/^var\\(--(?:hair|edge|heavy)\\)$/', '0', 'none'],
-        'box-shadow': ['none'],
+        'box-shadow': ['none', 'var(--shadow-raised)', 'var(--shadow-hover)', 'var(--shadow-press)'],
       },
     ],
   },
