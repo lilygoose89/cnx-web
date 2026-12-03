@@ -4,7 +4,7 @@ Design draft for CNX Web, the web-design arm of [CNXlocal](https://cnxlocal.com)
 
 Nothing here is the live site. `robots.txt` is `Disallow: /`, and every page sends `noindex, nofollow`. Do not flip either until launch. Do not deploy to Cloudflare, do not change DNS, and do not push to `master` from a draft task.
 
-A free site in the product would live at an address on the CNX Web domain and sit alongside a CNXlocal directory listing. The domain is not chosen. Home and the work frames still use the `[our-domain]` placeholder. Free and the FAQ say “an address on the CNX Web domain.” Canonical URLs on a root-domain build use `CNX_SITE`, or the reserved stand-in `https://cnxweb.example` when that variable is unset. `cnxweb.example` is not a domain we own and it is not written into the visible pages.
+A free site in the product would live at an address on the CNX Web domain and sit alongside a CNXlocal directory listing. Page copy says “an address on the CNX Web domain.” Browser bars on the work cards use cnxweb.com, for example cnxpole.cnxweb.com. Canonical URLs on a root-domain build use `CNX_SITE`, or the reserved stand-in `https://cnxweb.example` when that variable is unset. `cnxweb.example` is not a domain we own and it is not written into the visible pages.
 
 The build tracker (`/build-tracker/`) records the design system and the showcase approach. It stays noindex, and the sitemap leaves it out.
 
