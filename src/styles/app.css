@@ -1808,61 +1808,117 @@ legend {
   border-radius: 0;
 }
 
-.band {
+/* Section breaks. One treatment per shift. Never the same break twice in a row.
+   .break-rule — topic shifts, mood does not. The default.
+   .break-photo — one landscape photo per page, for the biggest shift.
+   .break-split — a portrait or place, at its own ratio, beside the story.
+   .break-tint — a self-contained set, such as a menu or a list.
+*/
+.break-rule {
+  display: block;
+  width: min(100% - 2rem, var(--container-1100));
+  height: 0;
+  margin: 0.75rem auto 0;
+  padding: 0;
+  border: 0;
+}
+
+.break-rule + .section {
+  padding-top: 3rem;
+}
+
+.break-photo {
   position: relative;
   display: block;
   width: 100%;
-  height: 32vh;
+  height: 50vh;
+  max-height: 560px;
+  min-height: 16rem;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  background: var(--color-bg);
+  background: var(--color-dark);
 }
 
-.band img {
+.break-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 42%;
   display: block;
   border: 0;
   border-radius: 0;
 }
 
-.band--studio img {
-  object-position: center center;
-}
-
-.band--faces {
-  height: 42vh;
-}
-
-.band--faces img {
-  object-position: center 10%;
-}
-
-.band figcaption {
+.break-photo-panel {
   position: absolute;
   left: 1rem;
   bottom: 1rem;
+  max-width: min(34rem, calc(100% - 2rem));
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--label-size);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: 1rem 1.15rem 1.05rem;
+  background: var(--color-dark);
   color: var(--color-bg);
-  text-shadow: 0 1px 2px rgba(0, 39, 43, 0.55);
+}
+
+.break-photo-panel h2,
+.break-photo-panel p {
+  color: var(--color-bg);
+  margin: 0;
+}
+
+.break-photo-panel h2 {
+  margin-bottom: 0.45rem;
+}
+
+.break-photo-panel p {
+  max-width: 38em;
+}
+
+.break-split-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.break-split-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+
+.break-tint {
+  background: var(--paper-2);
+}
+
+.break-tint .menu-row {
+  gap: 0;
+}
+
+.break-tint .menu-row > .card + .card {
+  border-top: var(--hair);
 }
 
 @media (min-width: 48rem) {
-  .band {
-    height: 48vh;
+  .break-rule {
+    width: min(100% - 4rem, var(--container-1100));
   }
 
-  .band--faces {
-    height: 66vh;
+  .break-rule + .section {
+    padding-top: 4.5rem;
+  }
+
+  .break-split-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 2rem;
+  }
+
+  .break-tint .menu-row > .card + .card {
+    border-top: 0;
   }
 }
 
@@ -2195,6 +2251,10 @@ legend {
 .field:focus-visible {
   outline: var(--edge);
   outline-offset: 2px;
+}
+
+.break-rule {
+  border-top: var(--edge);
 }
 /* EDGE-END */
 

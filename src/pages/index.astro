@@ -33,11 +33,8 @@ const pole = work.find((item) => item.slug === 'cnxpole');
 
   <section class="section page-home">
     <div class="section-inner stack">
-      <p class="label">Why CNXlocal matters</p>
       <h2>A site next to the listing.</h2>
-      <p class="lead">
-        CNXlocal is where that community looks: local guides, directories, the What's On listings, and the Facebook Page and groups. A CNX Web site sits next to a listing there.
-      </p>
+      <p class="lead">A CNX Web site sits next to a listing there.</p>
       <CnxlocalMock
         name="CNX Pole"
         category="Pole dance · Chiang Mai"
@@ -51,12 +48,22 @@ const pole = work.find((item) => item.slug === 'cnxpole');
     </div>
   </section>
 
-  <figure class="band band--studio">
-    <img src={u('/sites/cnxpole/g4.webp')} alt="A class in the CNX Pole studio" width="2560" height="1920" />
-    <figcaption>CNX Pole</figcaption>
-  </figure>
+  <section class="break-photo">
+    <img
+      src={u('/places/chiang-mai-old-city.webp')}
+      alt="Chiang Mai, the old city and the mountains beyond"
+      width="2436"
+      height="1325"
+    />
+    <div class="break-photo-panel">
+      <h2>Why CNXlocal matters</h2>
+      <p>
+        CNXlocal is where that community looks: local guides, directories, the What's On listings, and the Facebook Page and groups.
+      </p>
+    </div>
+  </section>
 
-  <section class="section page-home">
+  <section class="section break-tint page-home">
     <div class="section-inner stack">
       <p class="label">On this site</p>
       <h2>Where to go next.</h2>
@@ -105,24 +112,24 @@ const pole = work.find((item) => item.slug === 'cnxpole');
     </div>
   </section>
 
-  <figure class="band band--faces">
-    <img src={u('/team/lily-and-kris.webp')} alt="Lily and Kris" width="1337" height="1400" />
-    <figcaption>Lily and Kris</figcaption>
-  </figure>
-
-  <section class="section page-home" id="who">
-    <div class="section-inner stack">
-      <p class="label">Who we are</p>
-      <h2>Lily and Kris Szabo.</h2>
-      <p class="lead">
-        Lily is a Chiang Mai native. Kris is a Canadian developer who moved here in 2018. They run CNXlocal and raise their family here.
-      </p>
-      <p>
-        We live here, we already run a local guide people use, and we say how we choose and how we price.
-        <a href={u('/contact/')}>We also help with copy and marketing; ask us.</a>
-      </p>
+  <section class="section break-split page-home" id="who">
+    <div class="section-inner break-split-grid">
+      <img src={u('/team/lily-and-kris.webp')} alt="Lily and Kris" width="1337" height="1400" />
+      <div class="stack">
+        <p class="label">Who we are</p>
+        <h2>Lily and Kris Szabo.</h2>
+        <p class="lead">
+          Lily is a Chiang Mai native. Kris is a Canadian developer who moved here in 2018. They run CNXlocal and raise their family here.
+        </p>
+        <p>
+          We live here, we already run a local guide people use, and we say how we choose and how we price.
+          <a href={u('/contact/')}>We also help with copy and marketing; ask us.</a>
+        </p>
+      </div>
     </div>
   </section>
+
+  <hr class="break-rule" />
 
   <section class="section page-home">
     <div class="section-inner stack">

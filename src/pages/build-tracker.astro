@@ -13,7 +13,7 @@ const appliedInk = [
 
 const appliedMint = [
   ['--color-highlight', '#afe3c0', 'Mint fill. Buttons, the free tier, callouts, selection. CNXlocal uses this as jade / highlight.'],
-  ['--color-season-wet', '#95daac', 'Mint mark. The small square in the wordmark. CNXlocal’s tracker calls this the mint highlight.'],
+  ['--color-season-wet', '#95daac', 'Mint mark. The wordmark square is removed until the new wordmark. The token stays.'],
 ];
 
 const neutrals = [
@@ -50,6 +50,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
       </p>
       <p>
         Token values were copied from the live CNXlocal stylesheet and the public tracker at cnxlocal.com/build-tracker on 22 Nov 2026. Hex values below are those exact values. Nothing here was recolored.
+        The design playbook is the source of truth for the site and for client sites: <a href="https://github.com/lilygoose89/cnx-web/blob/cursor/showcase-and-preview-2f87/docs/design-playbook.md">docs/design-playbook.md</a>.
       </p>
       <ul class="toc">
         <li><a href="#fonts">Fonts</a></li>
@@ -416,7 +417,10 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         <li><code>.pricing-section</code> — the tier set. Custom adds that it is a different kind of engagement, scoped with you, from a minimum budget. Prices stay ฿—.</li>
         <li><code>.contact-rows</code> — the form beside what happens next.</li>
         <li><code>.card</code> — square corners, no shadow. Purpose decides the fill. Paper-2, no border: the Home editorial menu entries, and the Free and Basic tiers. One <code>--edge</code> (<code>.card--edge</code>): screenshots and the listing mock, each with that single edge and its browser bar. Ink fill only: the Custom tier.</li>
-        <li><code>.band</code> — a full-bleed photo, about 48vh on desktop and shorter on a phone, <code>object-fit: cover</code>, no frame. Home uses two: a CNX Pole class photo (2560px wide, not the listing triptych), and Lily and Kris. The founders band is taller so both faces stay in the frame.</li>
+        <li><code>.break-rule</code> — a content-width <code>--edge</code>, with space above and below. The default break, when the topic shifts and the mood does not.</li>
+        <li><code>.break-photo</code> — one full-bleed landscape per page, about 50vh and at most 560px, for the biggest shift. Heading and one line sit on a solid ink panel, bottom-left. No gradient. The source is landscape, at least 1600px wide, and about CNXweb or Chiang Mai, never a client. Home uses the Chiang Mai old-city view from <a href="https://cnxlocal.com/media/theme/images/home-video-bg.webp">cnxlocal.com/media/theme/images/home-video-bg.webp</a>, saved as <code>public/places/chiang-mai-old-city.webp</code> (2436×1325).</li>
+        <li><code>.break-split</code> — a photo at its own ratio beside the story, about 5 of 12 columns, top-aligned with the heading. Home uses it for Lily and Kris (<code>public/team/lily-and-kris.webp</code>, 1337×1400). Portraits stay portrait.</li>
+        <li><code>.break-tint</code> — a full-width <code>--paper-2</code> section for a self-contained set. Home uses it for the “Where to go next” menu.</li>
       </ul>
       <p>
         Page variations are <code>.page-work</code>, <code>.page-case</code>, and <code>.page-free</code>. Each comment in the stylesheet names what it changes, where, and why. They change layout, spacing, order, and size only.
@@ -425,7 +429,7 @@ const gray = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900
         CNX Pole is labeled “Our own studio · built to the free-site spec” on the home card, the Portfolio lede, the Portfolio entry, and the case-study eyebrow. The public pages do not call it a client, and they do not tag it Free. The five samples sit in one cells grid. Each cell’s category is a label, and the tag is “Fictional sample.”
       </p>
       <p>
-        The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. Founders are named beside the hero actions. Their photo sits beside “Who this is,” unframed, and only on the home page. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
+        The home listing pair is CNX Pole, not Mango Door. The label on that artifact is “CNXlocal listing · preview.” There is no listing URL yet, so it is not a link. That pair is the proof, and it stays an artifact. CNX Pole photos are not used as decoration on CNXweb pages. Lily and Kris appear once, in the split beside “Who we are,” at the portrait’s own ratio. Lily Szabo is a Chiang Mai native who runs CNXlocal. Kris Szabo is a developer.
       </p>
       <p>
         On Free, the fact ledger gains three rows that are still open: who holds the address, who has access, and what happens if you stop or move. Each says “Still being set.” That is not a legal claim. The address, who looks after the site, and the managed year at ฿— were already decided and stay in the ledger.
