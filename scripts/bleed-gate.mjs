@@ -46,6 +46,7 @@ const mime = {
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   let rel = decodeURIComponent(url.pathname);
+  if (rel === '/cnx-web' || rel.startsWith('/cnx-web/')) rel = rel.slice('/cnx-web'.length) || '/';
   if (rel.endsWith('/')) rel += 'index.html';
   const file = path.join(dist, rel);
   if (!file.startsWith(dist)) {
