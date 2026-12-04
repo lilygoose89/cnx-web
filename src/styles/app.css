@@ -7,17 +7,18 @@
  */
 
 :root {
-  --font-heading: "League Gothic", "IBM Plex Sans Thai", Impact, "Arial Narrow Bold", sans-serif;
-  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-decorative: "Reenie Beanie", cursive;
-  --font-cnxlocal-body: "Source Serif 4", Georgia, serif;
+  --font-heading: "League Gothic", "IBM Plex Sans Thai", sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
 
-  --text-2xs: 0.7rem;
-  --text-3xs: 0.65rem;
-  --text-4xs: 0.6rem;
-  --text-h1-landing: clamp(2.8rem, 6vw, 5rem);
-  --tracking-eyebrow: 0.22em;
-  --tracking-hero: 0.28em;
+  --text-body: 18px;
+  --text-h1: clamp(2.25rem, 4.5vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 2.6vw, 2.5rem);
+  --text-h3: 1.5rem;
+  --text-h4: 1.25rem;
+  --text-h5: 1.125rem;
+  --text-h6: 1rem;
+  --tracking-display: 0;
+  --tracking-label: 0.06em;
 
   --color-primary: #057080;
   --color-primary-dark: #044d57;
@@ -96,7 +97,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.7;
   color: var(--color-dark);
@@ -124,7 +125,7 @@ h6 {
   font-weight: 400;
   font-synthesis: none;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-display);
   line-height: 1;
   color: var(--color-dark);
   margin: 0 0 0.5rem;
@@ -132,28 +133,27 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-size: var(--text-h1);
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: var(--text-h2);
 }
 
 h3 {
-  font-size: 1.9rem;
+  font-size: var(--text-h3);
 }
 
 h4 {
-  font-size: 1.5rem;
+  font-size: var(--text-h4);
 }
 
 h5 {
-  font-size: 1.3rem;
+  font-size: var(--text-h5);
 }
 
 h6 {
-  letter-spacing: 0.1em;
-  font-size: 1rem;
+  font-size: var(--text-h6);
 }
 
 p {
@@ -296,7 +296,7 @@ main:focus {
   font-family: var(--font-heading);
   font-weight: 400;
   font-size: 0.75rem;
-  letter-spacing: var(--tracking-eyebrow);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-ink-mid);
   margin: 0;
@@ -304,14 +304,14 @@ main:focus {
 
 .lead {
   color: var(--color-ink-mid);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.7;
   max-width: var(--container-760);
   margin: 0;
 }
 
 .eyebrow {
-  font-family: var(--font-decorative);
+  font-family: var(--font-body);
   color: var(--color-primary);
   font-size: 1.5rem;
   line-height: 1;
@@ -364,7 +364,7 @@ main:focus {
   font-family: var(--font-heading);
   font-size: 1.85rem;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--tracking-display);
   text-transform: none;
   text-decoration: none;
   color: var(--color-dark);
@@ -524,9 +524,11 @@ main:focus {
   background: transparent;
   color: var(--color-dark);
   transition:
-    background-color var(--motion-fast),
-    color var(--motion-fast),
-    border-color var(--motion-fast);
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out,
+    color 120ms ease-out,
+    border-color 120ms ease-out;
 }
 
 .btn--sm {
@@ -1107,7 +1109,7 @@ legend {
 }
 
 .sample h1 {
-  font-size: clamp(2.6rem, 7vw, 4.25rem);
+  font-size: var(--text-h1);
 }
 
 .sample-wrap {
@@ -1429,7 +1431,7 @@ legend {
 }
 
 .serif-specimen {
-  font-family: var(--font-cnxlocal-body);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.75;
 }
@@ -1441,9 +1443,9 @@ legend {
 
 .h-sample {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: var(--text-h2);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-display);
   line-height: 1;
   margin: 0;
 }
@@ -1516,7 +1518,8 @@ legend {
 }
 
 .hero-title {
-  font-size: clamp(2.35rem, 6vw, 4.4rem);
+  font-size: var(--text-h1);
+  letter-spacing: var(--tracking-display);
   max-width: 18ch;
 }
 
@@ -1832,7 +1835,7 @@ legend {
   font-family: var(--font-heading);
   font-weight: 400;
   font-size: var(--label-size);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   line-height: 1.35;
   color: var(--color-ink-mid);
@@ -1854,7 +1857,7 @@ legend {
   font-family: var(--font-heading);
   font-weight: 400;
   font-size: var(--label-size);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   line-height: 1.35;
   color: var(--color-ink-mid);
@@ -1955,8 +1958,9 @@ legend {
 }
 
 .window-address {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
+  letter-spacing: var(--tracking-label);
   line-height: 1.3;
   color: var(--color-ink-mid);
   overflow: hidden;
@@ -1980,8 +1984,9 @@ legend {
 
 .break-chapter h2 {
   margin: 0;
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  max-width: 12ch;
+  font-size: var(--text-h1);
+  letter-spacing: var(--tracking-display);
+  max-width: 16ch;
 }
 
 .pair--proof {
@@ -2501,6 +2506,15 @@ legend {
 .menu-row > .card {
   border-radius: var(--radius-tactile);
   box-shadow: var(--shadow-raised);
+}
+
+.btn,
+.nav-toggle,
+a.window,
+.menu-row > a.card {
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
 }
 
 .btn,

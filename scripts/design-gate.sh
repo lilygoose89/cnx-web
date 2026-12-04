@@ -30,10 +30,10 @@ import re
 bad = []
 for name in ("src/styles/app.css", "src/styles/showcase.css"):
     for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
-        if "box-shadow" not in line:
+        if "box-shadow:" not in line:
             continue
         code = line.split("/*", 1)[0]
-        if "box-shadow" not in code:
+        if "box-shadow:" not in code:
             continue
         if "inset" in code:
             bad.append(f"{name}:{i} inset shadow")

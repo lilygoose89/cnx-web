@@ -36,7 +36,7 @@ Each recipe has one job. Use it for that job only.
 
 **`.break-chapter`.** Purpose: a mood shift. When: the page turns, for example from the pitch to the form. When not: a small topic change, or the same break as the one before it. Constraint: a large League Gothic heading alone, with generous space. No rule. No photo.
 
-**`.window`.** Purpose: show a site. When: every sample and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Mono address. The screenshot sits inside, `object-position: top`, so the site’s header stays in frame. Raised with the soft shadow and an ink edge. Hover and the hard offset only when the window itself is a link.
+**`.window`.** Purpose: show a site. When: every client site and the studio piece. When not: a portrait of a person, or a decoration. Constraint: a thin title bar and a small IBM Plex Sans address. The screenshot sits inside, `object-position: top`, so the site’s header stays in frame. Raised with the soft shadow and an ink edge. Hover and the hard offset only when the window itself is a link.
 
 **Header.** Purpose: the same left and right edges as the page. When: every marketing page. Constraint: the bar uses the section’s padding and the `1100px` container, so the wordmark’s left edge is the heading’s left edge. Three zones: wordmark left, nav centered on the bar (`1fr auto 1fr`), the claim button on the right edge. One center line. Below `64rem` the nav collapses and the menu sits on the right.
 
@@ -56,7 +56,24 @@ Home is an editorial menu. It is not the offer page. The free website is the off
 
 ## Typography
 
-League Gothic for headings. IBM Plex Sans, with IBM Plex Sans Thai, for body. One small size, `--label-size`, and only for functional labels: form fields, footer column titles, the studio label on Portfolio, and portfolio ledger keys. No eyebrows or kickers above headings on CNXweb. A heading starts the section. Trust points use a bold lead-in in the body, not an uppercase micro-label. Portfolio shows real client work only. There are no fictional samples.
+Two families only. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai as the script fallback. A hosted client site may keep its own type. CNXweb pages may not.
+
+Body copy is `--text-body` `18px`. The heading scale, at a 16px root, is:
+
+- `--text-h1` `clamp(2.25rem, 4.5vw, 4.5rem)` — 36px to 72px
+- `--text-h2` `clamp(1.75rem, 2.6vw, 2.5rem)` — 28px to 40px
+- `--text-h3` `1.5rem` — 24px
+- `--text-h4` `1.25rem` — 20px
+- `--text-h5` `1.125rem` — 18px
+- `--text-h6` `1rem` — 16px
+
+Nothing on a CNXweb page is larger than 72px. Small UI (labels, nav, the window address) may sit under 18px.
+
+Tracking runs inverse to size. `--tracking-display` is `0` on headings and the wordmark. Never use positive tracking on a large heading. `--tracking-label` is `0.06em`, only on the small functional labels.
+
+One small size, `--label-size`, and only for functional labels: form fields, footer column titles, the studio label on Portfolio, and portfolio ledger keys. No eyebrows or kickers above headings on CNXweb. A heading starts the section. Trust points use a bold lead-in in the body, not an uppercase micro-label. Portfolio shows real client work only. There are no fictional samples.
+
+Buttons keep the hard offset. Hover and press move over `120ms ease-out`. `prefers-reduced-motion` removes the move.
 
 ## Photo rules
 

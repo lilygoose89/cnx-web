@@ -606,14 +606,14 @@ body.is-preview .built-by {
 }
 
 .cnxlocal-cat {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: var(--font-body);
   color: #044d57;
   padding: 0.7rem 0.85rem 0.15rem;
   font-size: 0.95rem;
 }
 
 .cnxlocal-mock p:last-of-type {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: var(--font-body);
   padding: 0.35rem 0.85rem 0.8rem;
   line-height: 1.45;
 }
