@@ -10,17 +10,24 @@ import '@fontsource/ibm-plex-sans/latin-ext-600.css';
 import '@fontsource/ibm-plex-sans-thai/thai-400.css';
 import '@fontsource/ibm-plex-sans-thai/thai-500.css';
 import '@fontsource/ibm-plex-sans-thai/thai-600.css';
-import '../styles/app.css';
+import { isPreview } from '../config';
 
 interface Props {
   title: string;
   description: string;
   bodyClass?: string;
   themeColor?: string;
+  /** Root path of a social image. Defaults to the CNX Web card. */
+  ogImage?: string;
 }
 
-const { title, description, bodyClass = '', themeColor = '#f5f0e8' } = Astro.props;
+const { title, description, bodyClass = '', themeColor = '#f5f0e8', ogImage = '/og/card.png' } = Astro.props;
 const colorScheme = bodyClass.includes('pole-dark') ? 'dark' : 'light';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imagePath = `${import.meta.env.BASE_URL}${ogImage.replace(/^\//, '')}`;
+const imageUrl = Astro.site ? new URL(imagePath, Astro.site).href : imagePath;
+// Launch: switch this to "index, follow" and edit public/robots.txt. Not before.
+const robots = 'noindex, nofollow';
 ---
 
 <!doctype html>
@@ -29,13 +36,31 @@ const colorScheme = bodyClass.includes('pole-dark') ? 'dark' : 'light';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content={robots} />
     <meta name="color-scheme" content={colorScheme} />
     <meta name="theme-color" content={themeColor} />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content="CNXweb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass, isPreview && 'is-preview']}>
+    {
+      isPreview && (
+        <div class="preview-bar">
+          <span class="mark" aria-hidden="true" />
+          <p>
+            <strong>Draft preview.</strong> Not the live site. noindex. lilygoose89.github.io/cnx-web
+          </p>
+        </div>
+      )
+    }
     <a class="skip-link" href="#main">Skip to main content</a>
     <slot />
   </body>

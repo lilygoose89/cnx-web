@@ -1,0 +1,109 @@
+---
+interface Field {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'url' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox';
+  autocomplete?: string;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+  help?: string;
+  group?: string;
+}
+
+interface Props {
+  kind: 'claim' | 'contact' | 'custom';
+  fields: Field[];
+  submit: string;
+  consent: string;
+}
+
+const { kind, fields, submit, consent } = Astro.props;
+const back = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+const groups: { name: string; fields: Field[] }[] = [];
+let groupName = '';
+for (const field of fields) {
+  if (field.group) groupName = field.group;
+  const current = groups.at(-1);
+  if (!current || current.name !== groupName) groups.push({ name: groupName, fields: [field] });
+  else current.fields.push(field);
+}
+---
+
+<form class="form-paper card" method="post" action={`${import.meta.env.BASE_URL}api/enquiry`}>
+  <input type="hidden" name="kind" value={kind} />
+  <input type="hidden" name="back" value={back} />
+  <div class="visually-hidden" aria-hidden="true">
+    <label for={`${kind}-company-website`}>Company website</label>
+    <input id={`${kind}-company-website`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    groups.map((group) => (
+      <div class="form-group">
+        {group.fields.map((field) => (
+          <div class="form-field">
+            {field.type !== 'checkbox' && (
+              <label class="form-label" for={field.id}>
+                {field.label}
+                {field.required && (
+                  <span class="req" aria-hidden="true">
+                    {' '}
+                    *
+                  </span>
+                )}
+              </label>
+            )}
+            {field.type === 'checkbox' ? (
+              <label class="check">
+                <input id={field.id} name={field.name} type="checkbox" value="yes" />
+                <span>{field.label}</span>
+              </label>
+            ) : field.type === 'textarea' ? (
+              <textarea
+                class="form-input field"
+                id={field.id}
+                name={field.name}
+                rows={4}
+                required={field.required}
+                placeholder={field.placeholder || ' '}
+              />
+            ) : field.type === 'select' ? (
+              <select class="form-input field" id={field.id} name={field.name} required={field.required}>
+                <option value="">Choose</option>
+                {field.options?.map((option) => <option>{option}</option>)}
+              </select>
+            ) : (
+              <input
+                class="form-input field"
+                id={field.id}
+                name={field.name}
+                type={field.type || 'text'}
+                autocomplete={field.autocomplete}
+                required={field.required}
+                placeholder={field.placeholder || ' '}
+                spellcheck={field.type === 'url' ? 'false' : undefined}
+                inputmode={field.type === 'url' ? 'url' : undefined}
+              />
+            )}
+            {field.help && <p class="form-help">{field.help}</p>}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>
+      <Fragment set:html={consent} />
+    </span>
+  </label>
+
+  <div class="stack">
+    <button class="btn btn--primary" type="submit">{submit}</button>
+    <p class="form-help">Please tick the box so we can reply.</p>
+  </div>
+</form>

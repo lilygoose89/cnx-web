@@ -1,45 +1,90 @@
 ---
+import { u } from '../lib/url';
+
+interface Props {
+  only?: string[];
+}
+
+const { only } = Astro.props;
+
 const items = [
   {
+    id: 'catch',
     q: 'What’s the catch with a free website?',
-    open: true,
-    html: `A free site is a one-time build. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is not priced yet (฿—). The address looks like yourbusiness.[our-domain], and the site sits alongside a CNXlocal directory listing. It is free because automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses. One business is chosen each month. <span class="placeholder-flag">Placeholder: any other condition is not set yet.</span>`,
+    html: `A free site is <strong>฿0</strong>. One business a month gets a one-page site on the CNXweb domain, built from the Google Maps listing. After we build it, you look after it.`,
   },
   {
-    q: 'Do I own it? Can I leave? Who holds the domain?',
-    open: true,
-    html: `<span class="placeholder-flag">Placeholder: ownership, leaving, and whose name a domain is registered in are not decided yet.</span> A free address is written here as yourbusiness.[our-domain]. Basic includes a custom domain. This draft does not promise that you can export the site, or that CNX Web will not hold a login.`,
+    id: 'own',
+    q: 'Do I own it? Can I leave?',
+    html: `You keep the words and photos you send us. A free site lives on the CNXweb domain. If you leave, we hand you the files. Hosting and care are set out in writing before we build.`,
   },
   {
-    q: 'How does this use Google and my Maps listing?',
-    open: false,
-    html: `The Google Maps listing is the content source. The site also brings the business’s Facebook, Instagram, WhatsApp, and LINE together in one place. <span class="placeholder-flag">Placeholder: this draft does not promise a Google ranking, or that later edits on Maps update the site.</span>`,
+    id: 'maps',
+    q: 'How does this use my Google Maps listing?',
+    html: `The site is built from your Google Maps listing: the name, the place, the hours, and the photos you point us to. We do not promise a Google ranking.`,
   },
   {
+    id: 'languages',
     q: 'Will it be in Thai and English?',
-    open: false,
-    html: `Basic includes multilingual. <span class="placeholder-flag">Placeholder: which languages, and who writes or checks the Thai, are not set.</span> This marketing site is English-first. Thai text is given extra line-height so vowel and tone marks are not clipped when it is added.`,
+    html: `A Basic site is multilingual. A free site is a single page built from what you send. <a href="${u('/portfolio/')}">See the portfolio</a>.`,
   },
   {
+    id: 'later',
     q: 'Can I change things later?',
-    open: false,
-    html: `On a free site, the business maintains it. For an upcharge, CNX Web manages it for a year (฿—). <span class="placeholder-flag">Placeholder: how you send a change, and how soon it is done, are not set.</span> LINE is the contact we expect to list first. The LINE account is still a placeholder.`,
+    html: `Your site is built from your Google Maps listing, so keep your hours, photos and details up to date there. For anything else, message us on LINE. Managed care, when you want it, is from <strong>฿3,400 (~$100)</strong> a month.`,
   },
   {
+    id: 'facebook',
     q: 'Why a website if I already have Facebook or LINE?',
-    open: false,
-    html: `Facebook and LINE stay. The site is a page built from the Maps listing, with those links in one place, sitting alongside a CNXlocal directory listing. <span class="placeholder-flag">Placeholder: this draft does not claim the site replaces those apps.</span>`,
+    html: `Keep Facebook and LINE. The site does not replace them. It is one page for the business, with those links in one place. Someone who is not on Facebook can still open it.`,
+  },
+  {
+    id: 'nominate',
+    q: 'Can I nominate someone else’s business?',
+    html: `Yes. Say so on the form, and add your contact and a way to reach the owner. We check with the owner before we build.`,
+  },
+  {
+    id: 'choose',
+    q: 'How do you choose the free business?',
+    html: `We read every entry and pick one Chiang Mai business that a one-page site would actually help. Lily decides. There is no draw. If nothing fits, we do not pick anyone that month.`,
+  },
+  {
+    id: 'draw',
+    q: 'Is this a lottery or a prize draw?',
+    html: `No. There is no draw and nothing is left to chance. We choose a business for stated reasons, and we tell you what those reasons are. Applying costs nothing, and you don't have to like, follow, or share anything.`,
+  },
+  {
+    id: 'give',
+    q: "What do I give back if I'm chosen?",
+    html: `You send what the form asks for, and you look after the page once it is live.`,
+  },
+  {
+    id: 'miss',
+    q: "What if I'm not chosen?",
+    html: `We write to you either way. You can enter again next month, or ask about a paid site.`,
+  },
+  {
+    id: 'again',
+    q: 'Can I apply every month?',
+    html: `Yes. Each month starts fresh. We don't carry applications over, so please apply again.`,
+  },
+  {
+    id: 'real',
+    q: 'Are the sites in Portfolio real clients?',
+    html: `Yes. These are real sites built for real businesses. Some have since moved on or been redesigned. <a href="${u('/portfolio/cnxpole/')}">CNX Pole</a> is our own studio.`,
   },
 ];
 ---
 
-<div>
+<div class="ledger faq-ledger">
   {
-    items.map((item) => (
-      <details class="faq" open={item.open}>
-        <summary>{item.q}</summary>
-        <p set:html={item.html} />
-      </details>
-    ))
+    items
+      .filter((item) => !only || only.includes(item.id))
+      .map((item) => (
+        <div id={item.id}>
+          <h3>{item.q}</h3>
+          <p set:html={item.html} />
+        </div>
+      ))
   }
 </div>

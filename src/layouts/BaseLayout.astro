@@ -1,4 +1,6 @@
 ---
+import '../styles/showcase.css';
+import '../styles/app.css';
 import Document from './Document.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -7,16 +9,16 @@ interface Props {
   title: string;
   description: string;
   showCta?: boolean;
+  ogImage?: string;
 }
 
-const { title, description, showCta = false } = Astro.props;
+const { title, description, showCta = false, ogImage } = Astro.props;
 ---
 
-<Document title={title} description={description}>
+<Document title={title} description={description} ogImage={ogImage}>
   <SiteHeader />
   <main id="main" tabindex="-1">
     <slot />
   </main>
   <SiteFooter showCta={showCta} />
-  <a class="btn btn--mint line-sticky" href="/contact/#line">LINE <span class="visually-hidden">placeholder</span></a>
 </Document>

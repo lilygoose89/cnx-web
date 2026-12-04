@@ -1,9 +1,8 @@
 ---
 /**
- * DRAFT client site for CNX Pole.
+ * Client site for CNX Pole.
  * Nothing submits. noindex is on the document.
  * Facts are from their Facebook page (22 Nov 2026), plus earlier Carrd/Setmore/Maps notes.
- * Missing files and conflicting prices are marked Placeholder.
  */
 import '@fontsource/fredoka/latin-500.css';
 import '@fontsource/fredoka/latin-600.css';
@@ -11,7 +10,8 @@ import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/fredoka/latin-ext-500.css';
 import '@fontsource/fredoka/latin-ext-600.css';
 import '../../../styles/pole.css';
-import Document from '../../../layouts/Document.astro';
+import SampleLayout from '../../../layouts/SampleLayout.astro';
+import { u } from '../../../lib/url';
 
 const book = 'https://cnxpole.setmore.com/';
 const facebook = 'https://www.facebook.com/cnxpole/';
@@ -112,23 +112,19 @@ const teachers = [
 ];
 ---
 
-<Document
+<SampleLayout
   title="CNX Pole — pole dance and fitness in Chiang Mai"
   description="Pole dance and fitness in Chiang Mai. Classes at the Night Bazaar, 2nd floor. Book at cnxpole.setmore.com."
   bodyClass="pole-body"
   themeColor="#fff8fb"
+  credit="Client site"
+  caseHref="/portfolio/cnxpole/"
+  ogImage="/work/shots/cnxpole.png"
 >
-  <div class="pole-draft">
-    <p>
-      <strong>CNX Web draft.</strong> Nothing on this page submits.
-      <a href="/">Back to CNX Web</a>
-    </p>
-  </div>
-
-  <header class="pole-header">
+  <header class="pole-header client-header">
     <div class="pole-wrap pole-header-inner">
       <a class="pole-brand" href="#top">
-        <img src="/sites/cnxpole/logo-trim.png" alt="CNX Pole logo" width="200" height="200" />
+        <img src={u('/sites/cnxpole/logo-trim.png')} alt="CNX Pole logo" width="200" height="200" />
         CNX Pole
       </a>
       <nav class="pole-nav-desktop" aria-label="CNX Pole">
@@ -161,10 +157,9 @@ const teachers = [
       <div class="pole-wrap pole-hero-grid">
         <div class="pole-hero-copy">
           <p class="pole-kicker">Chiang Mai · Thai and English</p>
-          <img class="hero-logo" src="/sites/cnxpole/logo-trim.png" alt="" width="400" height="400" />
           <h1>Pole dance and fitness in Chiang Mai.</h1>
           <p class="pole-lead">
-            Pole dance and fitness in Chiang Mai, Thailand. The studio is on the 2nd floor of the Chiang Mai Night Bazaar.
+            Classes on the 2nd floor of the Chiang Mai Night Bazaar.
           </p>
           <div class="pole-actions">
             <a class="pole-btn" href={book}>Book on Setmore</a>
@@ -172,12 +167,12 @@ const teachers = [
           </div>
         </div>
         <figure class="studio-hero">
-          <img src="/sites/cnxpole/studio-cover.png" alt="Three views of a dancer on a chrome pole in the bright CNX Pole studio" width="1200" height="750" />
+          <img src={u('/sites/cnxpole/studio-cover.png')} alt="Three views of a dancer on a chrome pole in the bright CNX Pole studio" width="1200" height="750" />
         </figure>
       </div>
     </section>
 
-    <section class="pole-section" id="prices">
+    <section class="pole-section" id="prices" data-shot>
       <div class="pole-wrap">
         <div class="section-intro">
           <p class="pole-kicker">Drop-in</p>
@@ -204,10 +199,6 @@ const teachers = [
             <p>1.5 hours. Spin pole, climbing, inverting, and spinning, for students who already train regularly.</p>
           </article>
         </div>
-        <p class="note-box" style="margin-top: 1rem;">
-          Placeholder for Lily: Setmore lists most classes at ฿500 (Aerial Hoop Beginner is ฿450 for 1 hour; Baby Exotic and Baby Low flow are ฿360). The Facebook sheet shows ฿300 and ฿360 for the 1-hour beginner classes. Please confirm which prices are current. Booking on this page still goes to Setmore.
-        </p>
-
         <div class="section-intro" style="margin-top: 2rem;">
           <p class="pole-kicker">90-minute lessons</p>
           <h2>Packages</h2>
@@ -267,9 +258,6 @@ const teachers = [
         <p class="pole-lead" style="margin-top: 1rem;">
           Open Pole self-practice: Monday 17:30–19:00 and Friday 17:00–18:30.
         </p>
-        <p class="note-box">
-          Placeholder: Monday 17:30–19:00 is listed as both Pole Flow with Sam and Open Pole self-practice. Friday 17:00–18:30 is both Exotic with Suki and Open Pole. Please confirm how those overlap.
-        </p>
       </div>
     </section>
 
@@ -278,13 +266,12 @@ const teachers = [
         <div class="section-intro">
           <p class="pole-kicker">The people you train with</p>
           <h2>Instructors</h2>
-          <p class="pole-lead">Classes below are only the ones on the November 2026 grid. Photos and longer introductions are not in yet.</p>
+          <p class="pole-lead">Classes below are the ones on the November 2026 grid.</p>
         </div>
         <div class="teacher-grid">
           {
             teachers.map((teacher) => (
               <article class="teacher">
-                <div class="teacher-photo">Photo placeholder</div>
                 <h3>{teacher.name}</h3>
                 {teacher.note ? <p>{teacher.note}</p> : null}
                 <ul>
@@ -304,19 +291,16 @@ const teachers = [
         <div class="section-intro">
           <p class="pole-kicker">The room</p>
           <h2>Studio and space</h2>
-          <p class="pole-lead">White walls, a light wood floor, chrome poles, and purple and teal light along the windows. More photos of the space can go in this grid.</p>
+          <p class="pole-lead">White walls, a light wood floor, chrome poles, and purple and teal light along the windows.</p>
         </div>
         <div class="studio-grid">
           <figure>
-            <img src="/sites/cnxpole/studio-cover.png" alt="A dancer training on a chrome pole in the bright CNX Pole studio" width="1200" height="800" />
-            <figcaption>Stand-in from the Facebook cover. Room for more facility photos.</figcaption>
+            <img src={u('/sites/cnxpole/studio-cover.png')} alt="A dancer training on a chrome pole in the bright CNX Pole studio" width="1200" height="800" />
+            <figcaption>The studio.</figcaption>
           </figure>
           <figure>
-            <img src="/sites/cnxpole/studio-group.png" alt="Students together on the studio floor beside a pole, with coloured light along the windows" width="900" height="1100" />
-            <figcaption>Stand-in from a Facebook photo.</figcaption>
-          </figure>
-          <figure>
-            <div class="teacher-photo" style="aspect-ratio: 16/10;">Photo placeholder · another view of the space</div>
+            <img src={u('/sites/cnxpole/studio-group.png')} alt="Students together on the studio floor beside a pole, with coloured light along the windows" width="900" height="1100" />
+            <figcaption>A class on the floor.</figcaption>
           </figure>
         </div>
       </div>
@@ -360,9 +344,6 @@ const teachers = [
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <p class="note-box" style="margin-top: 0.75rem;">
-          The map pin uses 18.785079, 98.999762 from the earlier listing. The button uses the Facebook Maps link. Placeholder: confirm those are the same door.
-        </p>
       </div>
     </section>
 
@@ -423,15 +404,12 @@ const teachers = [
             <a href={book}>cnxpole.setmore.com</a>
           </li>
         </ul>
-        <p class="note-box" style="margin-top: 1rem;">
-          Placeholder: the original high-resolution logo file is still needed. This draft uses the low-resolution Facebook crop, which includes the blue profile ring. Instagram, LINE, and WhatsApp are still not on file. Instructor photos are empty on purpose.
-        </p>
       </div>
     </section>
 
     <footer class="pole-footer">
       <div class="pole-wrap">
-        <p>CNX Pole · 2nd floor, Chiang Mai Night Bazaar. A CNX Web draft. <a href="/">CNX Web</a></p>
+        <p>CNX Pole · 2nd floor, Chiang Mai Night Bazaar. <a href={u('/portfolio/cnxpole/')}>See the case study</a></p>
       </div>
     </footer>
   </main>
@@ -440,4 +418,4 @@ const teachers = [
     <a class="pole-btn" href={book}>Book</a>
     <a class="pole-btn pole-btn--line" href="tel:+66640464595">Call</a>
   </div>
-</Document>
+</SampleLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { u } from '../lib/url';
+---
+
+<BaseLayout
+  title="Packages — CNXweb"
+  description="Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000). Care is from ฿3,400 (~$100) a month."
+  showCta
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <h1 class="hero-title">Websites, in three shapes.</h1>
+      <p class="lead">Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000).</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <div class="tier-row pricing-section">
+        <article class="card tier tier--free">
+          <h3>A free one-page site</h3>
+          <p class="price">฿0</p>
+          <p>One business a month gets a one-page site built from your Google Maps listing. It lives on the CNXweb domain. You look after it once it is live.</p>
+          <ul>
+            <li>An address on the CNXweb domain</li>
+            <li>Built from the Google Maps listing</li>
+            <li>LINE, WhatsApp, Instagram, Facebook in one place</li>
+          </ul>
+          <p class="form-help">You own the words and the photos. We hold the address, because it is on our domain.</p>
+          <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
+        </article>
+        <article class="card tier tier--basic">
+          <h3>Your own site</h3>
+          <p class="price">from ฿30,000 (~$880)</p>
+          <p>A multilingual site with about five pages, for a business that needs more than the free page.</p>
+          <ul>
+            <li>About five pages</li>
+            <li>Multilingual</li>
+            <li>A person checks it before it goes live</li>
+          </ul>
+          <p class="form-help">Founding rate: 50% off, ฿15,000 (~$440), for our first five clients.</p>
+          <a class="btn" href={u('/contact/')}>Contact us</a>
+        </article>
+        <article class="card tier tier--ink">
+          <h3>Full custom build</h3>
+          <p class="price">from ฿135,000 (~$4,000)</p>
+          <p>A different kind of engagement. We scope it with you, then we send a fixed quote.</p>
+          <ul>
+            <li>Built around what you need</li>
+            <li>As many pages as the job requires</li>
+            <li>We check it before it goes live</li>
+          </ul>
+          <p class="form-help">Managed hosting and care from ฿3,400 (~$100) a month.</p>
+          <a class="btn" href={u('/custom/')}>Ask about a custom build</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,79 +1,191 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ClaimForm from '../components/ClaimForm.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import MapsCard from '../components/MapsCard.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
+import FaqList from '../components/FaqList.astro';
+import { u } from '../lib/url';
 ---
 
 <BaseLayout
-  title="Claim a free website — CNX Web"
-  description="What a free CNX Web site includes, why one is given away each month, and a mock application form."
+  title="A free website — CNXweb"
+  description="One Chiang Mai business a month gets a free one-page website, built from its Google Maps listing."
+  showCta
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
-      <p class="kicker">One each month</p>
-      <h1 class="hero-title">Claim a free website.</h1>
+      <h1 class="hero-title">A free website for one Chiang Mai business a month.</h1>
       <p class="lead">
-        CNX Web chooses one business each month. A free site is a one-time build at yourbusiness.[our-domain]. It sits alongside a CNXlocal directory listing. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is ฿—.
+        We build a one-page website from the business’s Google Maps listing. It lives on the CNXweb domain. The price is ฿0.
+      </p>
+      <div class="pair pair--proof">
+        <div class="proof-listing">
+          <MapsCard
+            name="CNX Pole"
+            category="Pole dance studio, Chiang Mai"
+            hours="See the weekly schedule"
+            address="2nd floor, Chiang Mai Night Bazaar"
+            photo="/sites/cnxpole/studio-cover.png"
+          />
+        </div>
+        <DeviceFrame
+          src="/work/shots/cnxpole.png"
+          phone="/work/shots/cnxpole-phone.png"
+          alt="The CNX Pole site"
+          address="CNXweb domain"
+          href="/sites/cnxpole/"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner section-inner--reading stack">
+      <h2>Enter, or nominate a business.</h2>
+      <p>
+        If it is your business, send the form. If it is someone else’s, nominate them. We check with the owner before we build anything.
+      </p>
+      <p>You need a business name, a phone number, a LINE ID or link, and a place we can get photos. A Google Maps link helps. If you do not have one yet, say so on the form.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how-we-choose">
+    <div class="section-inner section-inner--reading stack">
+      <h2>How we choose.</h2>
+      <p>
+        We read every entry and pick one Chiang Mai business that a one-page site would actually help. Lily decides. There is no draw. If nothing fits, we do not pick anyone that month.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-inner stack">
-      <h2>What a free site includes</h2>
-      <dl class="facts">
-        <div>
-          <dt>Address</dt>
-          <dd>yourbusiness.[our-domain]</dd>
-        </div>
-        <div>
-          <dt>Listing</dt>
-          <dd>It sits alongside a CNXlocal directory listing.</dd>
-        </div>
-        <div>
-          <dt>Content</dt>
-          <dd>The business’s Google Maps listing is the content source.</dd>
-        </div>
-        <div>
-          <dt>Contact</dt>
-          <dd>Facebook, Instagram, WhatsApp, and LINE, in one place.</dd>
-        </div>
-        <div>
-          <dt>After it is live</dt>
-          <dd>The business maintains it. Managed for a year, for an upcharge (฿—).</dd>
-        </div>
-      </dl>
-      <p class="placeholder-flag">Placeholder: pages, hosting, SSL, languages, and revisions for the free tier are not set. They are marked Placeholder on the home tiers.</p>
-      <p><a href="/sites/cnxpole/">See the CNX Pole draft example</a></p>
+    <div class="section-inner section-inner--reading stack">
+      <h2>What’s included.</h2>
+      <ul>
+        <li>One page, built from the Google Maps listing you send.</li>
+        <li>Your name, hours, place, and the photos you point us to.</li>
+        <li>Your phone, LINE, and the other contact links you give us, in one place.</li>
+        <li>The page lives on the CNXweb domain.</li>
+        <li>A person checks it before it goes live.</li>
+      </ul>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-inner stack">
-      <h2>Why it is free</h2>
-      <p class="lead">
-        Automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses.
+    <div class="section-inner section-inner--reading stack">
+      <h2>How a site gets to launch.</h2>
+      <p>
+        We build a first version from what you send. Then we follow up and ask for the rest: feedback, and details such as your menu.
       </p>
-      <p>One business is chosen each month. This page does not list judging criteria.</p>
+      <p>When you are happy with that version, we put it on the CNXweb domain.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-inner stack">
-      <h2>If you are not chosen</h2>
-      <p class="placeholder-flag">
-        Placeholder: what CNX Web offers a business that is not chosen — another month, Basic, or something else — is not decided.
-      </p>
-      <p>Basic is the paid tier with a custom domain, multilingual pages, and about 5 pages. The price is ฿—. <a href="/custom/">Custom</a> is a separate full custom build, also ฿—.</p>
+  <section class="break-chapter">
+    <div class="section-inner">
+      <h2>Send an entry.</h2>
     </div>
   </section>
 
   <section class="section" id="apply">
-    <div class="section-inner stack">
-      <h2>Apply</h2>
-      <p class="lead">Six fields, then a consent line. The form is a mockup.</p>
-      <div class="form-wrap">
-        <ClaimForm />
+    <div class="section-inner">
+      <div class="apply-grid">
+      <div class="next-steps">
+        <h2>What happens next</h2>
+        <ol>
+          <li>We read every entry.</li>
+          <li>We check with the owner if you nominated the business.</li>
+          <li>We build a first version from what you sent.</li>
+          <li>We follow up for feedback and details like your menu, then it goes live on the CNXweb domain.</li>
+        </ol>
       </div>
+      <EnquiryForm
+        kind="claim"
+        submit="Send the entry"
+        consent={`I agree that CNXweb may use this entry to reply, and to consider the business for a free site. <a href="${u('/privacy/')}">Privacy notice</a>.`}
+        fields={[
+          { id: 'business-name', name: 'business_name', label: 'Business name', autocomplete: 'organization', required: true, group: 'The business' },
+          {
+            id: 'maps-url',
+            name: 'maps_url',
+            label: 'Google Maps link',
+            type: 'url',
+            help: 'Paste the listing link. If you do not have one yet, tick the box instead.',
+            group: 'Where we find you',
+          },
+          {
+            id: 'maps-none',
+            name: 'maps_none',
+            label: 'We don’t have a Google Maps listing yet',
+            type: 'checkbox',
+          },
+          { id: 'facebook', name: 'facebook', label: 'Facebook page link', type: 'url', required: true },
+          { id: 'phone', name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', required: true },
+          { id: 'line', name: 'line', label: 'LINE ID or link', required: true },
+          {
+            id: 'photos',
+            name: 'photos',
+            label: 'Where we can get photos',
+            required: true,
+            help: 'A Facebook link or a Google Drive folder.',
+            group: 'Photos',
+          },
+          {
+            id: 'role',
+            name: 'role',
+            label: 'I am the owner, or I am nominating this business',
+            type: 'select',
+            required: true,
+            options: ['I am the owner', 'I am nominating this business'],
+            group: 'Who is sending this',
+          },
+          {
+            id: 'nominator-name',
+            name: 'nominator_name',
+            label: 'Your name, if you are nominating',
+            help: 'Leave this blank if you are the owner.',
+          },
+          {
+            id: 'nominator-contact',
+            name: 'nominator_contact',
+            label: 'Your contact, if you are nominating',
+            help: 'LINE, phone, or email.',
+          },
+          {
+            id: 'owner-contact',
+            name: 'owner_contact',
+            label: 'The owner’s contact, if you are nominating',
+            help: 'We check with the owner before we build.',
+          },
+          {
+            id: 'business-type',
+            name: 'business_type',
+            label: 'Business type',
+            type: 'select',
+            options: [
+              'Food & drink',
+              'Wellness & beauty',
+              'Experiences & classes',
+              'Solo service provider',
+              'Hospitality',
+            ],
+            group: 'Optional',
+          },
+          { id: 'instagram', name: 'instagram', label: 'Instagram', type: 'url' },
+          { id: 'whatsapp', name: 'whatsapp', label: 'WhatsApp' },
+          { id: 'email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email' },
+          { id: 'logo', name: 'logo', label: 'Logo link', type: 'url' },
+          { id: 'known-for', name: 'known_for', label: 'What you’re known for', help: 'One line.' },
+        ]}
+      />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="section-inner stack">
+      <h2>Questions.</h2>
+      <FaqList only={['catch', 'nominate', 'choose', 'draw', 'give', 'miss', 'again', 'later', 'real']} />
     </div>
   </section>
 </BaseLayout>

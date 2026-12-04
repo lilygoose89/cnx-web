@@ -1,214 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FaqList from '../components/FaqList.astro';
-
-const rows = [
-  {
-    label: 'Pages',
-    free: 'Placeholder',
-    basic: 'About 5 pages',
-    custom: 'Full custom build',
-  },
-  {
-    label: 'Domain',
-    free: 'yourbusiness.[our-domain]',
-    basic: 'Custom domain',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Hosting',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'SSL',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Languages',
-    free: 'Placeholder',
-    basic: 'Multilingual',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Revisions',
-    free: 'Placeholder',
-    basic: 'Placeholder',
-    custom: 'Placeholder',
-  },
-  {
-    label: 'Year two / care',
-    free: 'You maintain it. Managed for a year, for an upcharge. ฿—',
-    basic: 'Placeholder. ฿—',
-    custom: 'Placeholder. ฿—',
-  },
-  {
-    label: 'Price',
-    free: '฿—',
-    basic: '฿—',
-    custom: '฿—',
-  },
-];
+import { u } from '../lib/url';
 ---
 
 <BaseLayout
-  title="CNX Web — websites for Chiang Mai businesses"
-  description="Websites for Chiang Mai businesses, built from your Google Maps listing. One business is chosen each month."
-  showCta
+  title="CNXweb — a Chiang Mai web studio"
+  description="CNXweb is a Chiang Mai web studio from the team behind CNXlocal. Each month one local business gets a free one-page website."
 >
-  <section class="section section--hero">
+  <section class="section section--hero hero page-home">
     <div class="section-inner">
-      <div class="hero-layout">
-        <div class="stack stack--hero">
-          <p class="kicker">Chiang Mai</p>
-          <h1 class="hero-title">Websites for Chiang Mai businesses, built from your Google Maps listing.</h1>
-          <p class="lead">One business is chosen each month. A free site is a one-time build. The business then maintains it.</p>
-          <div class="hero-actions">
-            <a class="btn btn--mint" href="/free/">Claim a free website</a>
-            <a class="btn btn--outline-dark" href="#tiers">See the tiers</a>
-          </div>
+      <div class="stack stack--hero">
+        <h1 class="hero-title">A Chiang Mai web studio, from the team behind CNXlocal.</h1>
+        <p class="lead">
+          We build websites for local businesses. Each month, one of them gets a free one-page site, built from its Google Maps listing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
+          <a class="btn" href={u('/portfolio/')}>See the portfolio</a>
         </div>
-        <figure class="photo-well">
-          <div class="photo-well-art">
-            <svg viewBox="0 0 640 480" role="img" aria-label="Photo placeholder. A Chiang Mai shopfront or street goes here.">
-              <rect width="640" height="480" fill="#f5f0e8"></rect>
-              <rect x="0" y="300" width="640" height="180" fill="#00272b"></rect>
-              <rect x="70" y="150" width="150" height="150" fill="#ffffff" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="250" y="90" width="170" height="210" fill="#afe3c0" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="450" y="170" width="130" height="130" fill="#ffffff" stroke="#00272b" stroke-width="4"></rect>
-              <rect x="290" y="210" width="40" height="90" fill="#00272b"></rect>
-              <rect x="100" y="190" width="36" height="36" fill="#00272b"></rect>
-              <rect x="154" y="190" width="36" height="36" fill="#00272b"></rect>
-              <rect x="480" y="200" width="28" height="28" fill="#00272b"></rect>
-              <rect x="522" y="200" width="28" height="28" fill="#00272b"></rect>
-            </svg>
-          </div>
-          <figcaption>Placeholder · a Chiang Mai shopfront or street</figcaption>
-        </figure>
-      </div>
-
-      <div class="flow" aria-label="From a Google Maps listing to a website">
-        <article class="flow-step">
-          <p class="kicker">1 · Listing</p>
-          <strong>Your Google Maps card</strong>
-          <p>Name, hours, photos. The listing is the content source.</p>
-        </article>
-        <p class="flow-arrow" aria-hidden="true">→</p>
-        <article class="flow-step">
-          <p class="kicker">2 · Website</p>
-          <strong>yourbusiness.[our-domain]</strong>
-          <p>A page for the business, alongside a CNXlocal directory listing.</p>
-        </article>
-        <p class="flow-arrow" aria-hidden="true">→</p>
-        <article class="flow-step">
-          <p class="kicker">3 · Contact</p>
-          <strong>One place to reach you</strong>
-          <div class="chip-row" aria-label="Messaging and social links">
-            <span>LINE</span>
-            <span>WhatsApp</span>
-            <span>Instagram</span>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how">
+  <section class="section break-tint page-home">
     <div class="section-inner stack">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-num">01</span>
-          <h3>Send the listing</h3>
-          <p>You send the business’s Google Maps link.</p>
-        </li>
-        <li>
-          <span class="step-num">02</span>
-          <h3>A draft is built</h3>
-          <p>The site is drafted from that listing, including Facebook, Instagram, WhatsApp, and LINE in one place.</p>
-        </li>
-        <li>
-          <span class="step-num">03</span>
-          <h3>Checked by a person</h3>
-          <p>A person checks the draft before it goes live.</p>
-        </li>
-        <li>
-          <span class="step-num">04</span>
-          <h3>You are live</h3>
-          <p>The address looks like yourbusiness.[our-domain]. It sits alongside a CNXlocal directory listing.</p>
-        </li>
-      </ol>
-      <p class="placeholder-flag">Placeholder: a turnaround range, in days, is not set yet.</p>
+      <h2>Where to go next.</h2>
+      <div class="menu-row">
+        <a class="card" href={u('/free/')}>
+          <h3>Free site</h3>
+          <p>One Chiang Mai business a month. A one-page website, built from the Google Maps listing. ฿0.</p>
+        </a>
+        <a class="card" href={u('/portfolio/')}>
+          <h3>Portfolio</h3>
+          <p>CNX Pole is our own studio. The other sites are ones we built for Chiang Mai businesses.</p>
+        </a>
+        <a class="card" href={u('/packages/')}>
+          <h3>Packages</h3>
+          <p>Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000).</p>
+        </a>
+        <a class="card" href={u('/contact/')}>
+          <h3>Contact</h3>
+          <p>LINE is the fastest way to reach us. You can also email hi@cnxlocal.com.</p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="tiers">
-    <div class="section-inner stack">
+  <section class="section break-split page-home" id="who">
+    <div class="section-inner break-split-grid">
+      <img src={u('/team/lily-and-kris.webp')} alt="Lily and Kris" width="1337" height="1400" />
       <div class="stack">
-        <h2>Three tiers</h2>
-        <p class="lead">Prices are placeholders, shown as ฿—. Cells marked Placeholder are not decided.</p>
+        <h2>Lily and Kris Szabo.</h2>
+        <p class="lead">
+          Half Thai and half American, Lily was raised in Chiang Mai and came back in 2017. Kris is a Canadian software developer who has lived in Chiang Mai since 2018. They run CNXlocal.
+        </p>
+        <p>
+          We live here, we already run a local guide people use, and we say how we choose and how we price.
+          <a href={u('/contact/')}>We also help with copy and marketing; ask us.</a>
+        </p>
       </div>
-      <div class="compare" role="table" aria-label="What each tier includes">
-        <div class="compare-head" aria-hidden="true">
-          <span></span>
-          <span>Free</span>
-          <span>Basic</span>
-          <span>Custom</span>
+    </div>
+  </section>
+
+  <hr class="break-rule" />
+
+  <section class="section page-home">
+    <div class="section-inner stack">
+      <h2>Why trust us</h2>
+      <div class="ledger">
+        <div>
+          <p><strong>A person checks it.</strong> A person checks every site before it goes live.</p>
         </div>
-        {
-          rows.map((row) => (
-            <div class="compare-row">
-              <h3>{row.label}</h3>
-              <div class="compare-values">
-                <p><span>Free</span> {row.free}</p>
-                <p><span>Basic</span> {row.basic}</p>
-                <p><span>Custom</span> {row.custom}</p>
-              </div>
-            </div>
-          ))
-        }
+        <div>
+          <p><strong>If we know you.</strong> If we already know the business or the owner, we say so.</p>
+        </div>
+        <div>
+          <p><strong>We live here.</strong> We are in Chiang Mai, and we already run a guide people use.</p>
+        </div>
+        <div>
+          <p><strong>The price is on the page.</strong> Free, Basic, and Custom are written down. <a href={u('/packages/')}>See packages</a>.</p>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn--mint" href="/free/">Free, in detail</a>
-        <a class="btn btn--outline-dark" href="/custom/">Custom, on its own page</a>
-      </div>
-      <p>
-        <a href="/sites/cnxpole/">CNX Pole</a> is a draft example of a free site. It is not a finished client launch.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="team">
-    <div class="section-inner stack">
-      <p class="kicker">From the team behind CNXlocal</p>
-      <h2>Who this is</h2>
-      <p class="lead">
-        CNX Web is the web-design arm of <a href="https://cnxlocal.com">CNXlocal</a>, a Chiang Mai local-guide business run by Lily and Kris Szabo.
-      </p>
-      <ul class="faces">
-        <li>
-          <div class="face">Photo placeholder</div>
-          <h3>Lily Szabo</h3>
-          <p>CNXlocal</p>
-        </li>
-        <li>
-          <div class="face">Photo placeholder</div>
-          <h3>Kris Szabo</h3>
-          <p>CNXlocal</p>
-        </li>
-      </ul>
-      <p class="placeholder-flag">Placeholder: portraits, and any longer bio, are not in this draft.</p>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="section-inner stack">
-      <h2>Questions</h2>
-      <FaqList />
-      <p><a href="/faq/">All of these questions on one page</a></p>
     </div>
   </section>
 </BaseLayout>
