@@ -16,9 +16,11 @@ const { title, description, skin = 'cnxweb' } = Astro.props;
 <Document title={title} description={description} showPreview={false} bodyClass="kit-site">
   <main id="main">
     <KitShell skin={skin}>
-      <p class="kit-example">
-        <a href={u('/kit/')}>Example built with the CNXweb kit, back to the library</a>
-      </p>
+      <div class="kit-wrap">
+        <p class="kit-example">
+          <a href={u('/kit/')}>Example built with the CNXweb kit, back to the library</a>
+        </p>
+      </div>
       <slot />
     </KitShell>
   </main>
