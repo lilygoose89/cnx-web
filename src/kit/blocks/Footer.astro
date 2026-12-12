@@ -9,8 +9,10 @@ interface Props {
   line: string;
   columns?: Col[];
   privacyHref?: string;
+  credit?: boolean;
+  google?: boolean;
 }
-const { variant = 'columns', name, line, privacyHref } = Astro.props;
+const { variant = 'columns', name, line, privacyHref, credit = false, google = false } = Astro.props;
 const columns = Astro.props.columns ?? [
   { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
   { title: 'Write', links: [{ label: 'LINE', href: '#contact' }, { label: 'Phone', href: '#contact' }] },
@@ -48,5 +50,7 @@ const columns = Astro.props.columns ?? [
       )
     }
     {privacyHref && <p><a href={privacyHref.startsWith('http') ? privacyHref : u(privacyHref)}>Privacy and terms</a></p>}
+    {google && <p class="kit-attr">Place details and ratings from Google.</p>}
+    {credit && <p class="kit-attr">Made by CNXweb</p>}
   </div>
 </footer>

@@ -253,6 +253,12 @@ body.kit-site .kit {
 }
 
 .kit-map a { text-decoration: underline; text-underline-offset: 0.18em; }
+.kit-map-frame {
+  width: 100%;
+  min-height: 16rem;
+  border: 0;
+  border-radius: var(--radius-tactile);
+}
 
 .kit-qr {
   width: 7rem;

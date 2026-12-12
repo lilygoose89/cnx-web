@@ -156,6 +156,61 @@ for (const file of list.filter((item) => item.includes(`${path.sep}skins${path.s
   if (ratio < 4.5) hits.push(`${rel}: button text on fill is ${ratio.toFixed(2)}:1 (need 4.5:1)`);
 }
 
+const decisionsText = await readFile('src/kit/decisions.ts', 'utf8');
+const siteNames = ['food', 'wellness', 'experiences', 'solo', 'hospitality'];
+for (let i = 0; i < siteNames.length; i++) {
+  const name = siteNames[i];
+  const start = decisionsText.indexOf(`  ${name}: {`);
+  const end = i + 1 < siteNames.length ? decisionsText.indexOf(`  ${siteNames[i + 1]}: {`) : decisionsText.length;
+  const block = decisionsText.slice(start, end);
+  const nav = block.match(/nav: \[([\s\S]*?)\],/)?.[1] ?? '';
+  const hrefs = [...nav.matchAll(/href: '([^']+)'/g)].map((match) => match[1]);
+  if (hrefs.length > 5) hits.push(`${name}: nav has ${hrefs.length} items (max 5)`);
+  const page = await readFile(`src/pages/kit/templates/${name}/index.astro`, 'utf8');
+  if (!page.includes(`decisions.${name}.nav`)) hits.push(`${name}: nav is not taken from the site decision`);
+  for (const href of hrefs) {
+    if (href.startsWith('#')) {
+      const id = href.slice(1);
+      if (!page.includes(`id="${id}"`) && !page.includes(`anchor="${id}"`)) {
+        hits.push(`${name}: nav ${href} has no matching anchor`);
+      }
+    } else if (href.startsWith('/kit/')) {
+      const rel = `src/pages${href.replace(/\/$/, '')}.astro`;
+      const index = `src/pages${href}index.astro`;
+      const { existsSync } = await import('node:fs');
+      if (!existsSync(rel) && !existsSync(index)) hits.push(`${name}: nav ${href} has no page`);
+    }
+  }
+  const hasOsm = /mapSrc=/.test(page);
+  const hasGoogle = /source: 'Google'/.test(page) || /variant="google"/.test(page);
+  if (hasOsm && hasGoogle) hits.push(`${name}: OpenStreetMap is paired with Google ratings or a Google visit`);
+}
+
+const { existsSync, readdirSync, readFileSync } = await import('node:fs');
+function walkHtml(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const file = `${dir}/${name.name}`;
+    if (name.isDirectory()) walkHtml(file, out);
+    else if (name.name.endsWith('.html')) out.push(file);
+  }
+  return out;
+}
+for (const file of walkHtml('dist/kit/templates')) {
+  const html = readFileSync(file, 'utf8');
+  const chunks = html.split(/<(?:section|header)\b/);
+  chunks.forEach((chunk, index) => {
+    if (index === 0) return;
+    const count = (chunk.match(/kit-btn--fill/g) || []).length;
+    if (count > 1) hits.push(`${file}: ${count} primary buttons in one section`);
+  });
+}
+
+const keyed = await readFile('src/kit/site-config.ts', 'utf8');
+if (/AIza[0-9A-Za-z_-]{10,}/.test(keyed) || /AIza[0-9A-Za-z_-]{10,}/.test(decisionsText)) {
+  hits.push('a Google Maps key is hard-coded');
+}
+
 if (hits.length) {
   console.error('kit-check: failed');
   console.error(hits.join('\n'));

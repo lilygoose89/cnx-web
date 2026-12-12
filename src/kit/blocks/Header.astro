@@ -5,8 +5,9 @@ interface Props {
   variant?: 'bar' | 'stack';
   name: string;
   links: Link[];
+  action?: Link;
 }
-const { variant = 'bar', name, links } = Astro.props;
+const { variant = 'bar', name, links, action } = Astro.props;
 ---
 
 <header class:list={['kit-block', 'kit-header', variant === 'stack' && 'kit-header--stack']}>
@@ -17,6 +18,7 @@ const { variant = 'bar', name, links } = Astro.props;
         {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
+    {action && <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>}
     <p class="kit-lang"><a href="?lang=en" aria-current="true">EN</a><a href="?lang=th">TH</a></p>
   </div>
 </header>

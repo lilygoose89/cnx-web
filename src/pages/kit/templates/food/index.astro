@@ -15,6 +15,7 @@ import Chat from '../../../../kit/blocks/Chat.astro';
 import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
 import Visit from '../../../../kit/blocks/Visit.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
+import { decisions } from '../../../../kit/decisions';
 
 const groups = [
   {
@@ -35,7 +36,7 @@ const groups = [
 ---
 
 <KitPage skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
-    <Header name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'Order', href: '#order' }]} />
+    <Header name="North Gate Kitchen" links={decisions.food.nav} action={decisions.food.action} />
     <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi from 11:00 to 14:30. Closed Tuesday." photo="/kit/kit-cafe-room.webp" photoAlt="Empty wooden tables in a small cafe" />
     <Story heading="A six-seat shop" text="Mai cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and the board on the wall is the whole menu." />
     <Menu anchor="menu" heading="On the board" groups={groups} />
@@ -45,10 +46,6 @@ const groups = [
     <PracticalInfo variant="payment" heading="How to pay" languages={['English', 'Thai']} items={['Cash', 'PromptPay', 'No card', 'Pay when the food arrives']} />
     <Chat heading="Find the shop" actions={[{ label: 'Instagram', href: exampleLinks.instagram }, { label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }]} />
     <Book anchor="order" heading="Delivery" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }]} />
-    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." mapSrc="/kit/maps/chang-phuak.webp" />
-    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={[
-      { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
-      { title: 'Order', links: [{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }] },
-      { title: 'Menu', links: [{ label: 'On the board', href: '#menu' }] },
-    ]} privacyHref="/kit/templates/food/privacy/" />
+    <Visit variant="google" anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." />
+    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={decisions.food.footer} privacyHref={decisions.food.privacy} credit={decisions.food.credit} google={decisions.food.google} />
 </KitPage>

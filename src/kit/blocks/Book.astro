@@ -14,7 +14,7 @@ const { variant = 'row', heading, actions, anchor } = Astro.props;
   <div class="kit-wrap">
     <h2>{heading}</h2>
     <div class:list={['kit-actions', variant === 'stack' && 'kit-actions--stack']}>
-      {actions.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
+      {actions.map((action, index) => <a class:list={['kit-btn', index === 0 && 'kit-btn--fill']} href={action.href}>{action.label}</a>)}
     </div>
   </div>
 </section>

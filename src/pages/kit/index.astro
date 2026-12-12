@@ -309,6 +309,10 @@ const photo = '/kit/kit-cafe-room.webp';
     <Visit heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
     </Specimen>
 
+    <Specimen variant="split, Google" code="visit/split-google">
+    <Visit variant="google" heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
+    </Specimen>
+
     <Specimen variant="split, nearby" code="visit/nearby">
     <Visit variant="nearby" heading="Around the shop" hours={['Tue–Sun 11:00–14:30']} address="18 Chang Phuak, Chiang Mai" nearby={['Chang Phuak Gate, 4 minutes on foot', 'Wat Lok Molee, 8 minutes on foot']} />
 
@@ -336,8 +340,14 @@ const photo = '/kit/kit-cafe-room.webp';
     <Form heading="Write to the shop" />
     </Specimen>
 
+    <Specimen variant="success" code="form/success">
+    <Form variant="success" heading="Message sent" />
+    </Specimen>
+    <Specimen variant="error" code="form/error">
+    <Form id="err" variant="error" heading="Try again" />
+    </Specimen>
     <Specimen variant="stack, note" code="form/note">
-    <Form id="note" variant="note" heading="Write to the shop" note="We reply on LINE the same day, between 11:00 and 14:30." />
+    <Form id="note" variant="note" heading="Write to the shop" note="We reply on the channel you chose, the same day, between 11:00 and 14:30." />
 
     </Specimen>
 

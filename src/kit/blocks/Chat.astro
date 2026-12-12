@@ -24,7 +24,7 @@ const links = actions ?? [
     <div class:list={[variant === 'split' && 'kit-split']}>
       {variant === 'split' && <div class="kit-qr" role="img" aria-label="LINE QR code"></div>}
       <div class="kit-actions">
-        {links.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
+        {links.map((action) => <a class="kit-btn" href={action.href}>{action.label}</a>)}
       </div>
     </div>
   </div>

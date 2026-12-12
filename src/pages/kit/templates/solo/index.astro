@@ -14,10 +14,11 @@ import Process from '../../../../kit/blocks/Process.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Faq from '../../../../kit/blocks/Faq.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
+import { decisions } from '../../../../kit/decisions';
 ---
 
 <KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
-    <Header name="Lantern Visa Desk" links={[{ label: 'Services', href: '#services' }, { label: 'Fit', href: '#fit' }, { label: 'Write', href: '#write' }]} />
+    <Header name="Lantern Visa Desk" links={decisions.solo.nav} action={decisions.solo.action} />
     <Hero variant="text" name="Lantern Visa Desk" line="Siri checks the form with you before you file it. One person, one desk, Chiang Mai." />
     <Offer anchor="services" heading="What the hour covers" items={[
       { name: 'Document check', price: '฿1,500 (~$44)', lines: ['One visa form, one hour, a written list of what is missing.'] },
@@ -33,5 +34,5 @@ import Footer from '../../../../kit/blocks/Footer.astro';
       { name: 'Scope', items: [{ q: 'Do you file for me?', a: 'Only if you already have the appointment, and only on the filing visit.' }] },
       { name: 'Money', items: [{ q: 'When do I pay?', a: 'At the end of the hour, by transfer or cash. There is no deposit.' }] },
     ]} />
-    <Footer variant="line" name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." privacyHref="/kit/templates/solo/privacy/" />
+    <Footer variant="line" name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." privacyHref={decisions.solo.privacy} credit={decisions.solo.credit} google={decisions.solo.google} />
 </KitPage>

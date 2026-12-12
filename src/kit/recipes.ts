@@ -13,7 +13,7 @@ export const food = [
   'showcase/single',
   'practical/payment',
   'book/row',
-  'visit/map',
+  'visit/split-google',
   'footer/row',
 ] as const;
 

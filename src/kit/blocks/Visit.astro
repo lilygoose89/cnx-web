@@ -1,9 +1,10 @@
 ---
 /** job: Visit */
 import { u } from '../../lib/url';
+import { mapsEmbedKey } from '../site-config';
 
 interface Props {
-  variant?: 'place' | 'nearby';
+  variant?: 'place' | 'nearby' | 'google';
   heading: string;
   hours: string[];
   address: string;
@@ -12,12 +13,29 @@ interface Props {
   mapSrc?: string;
   thai?: string;
   parking?: string;
+  placeId?: string;
+  mapsKey?: string;
 }
-const { variant = 'place', heading, hours, address, nearby = [], anchor, mapSrc, thai, parking } = Astro.props;
+const {
+  variant = 'place',
+  heading,
+  hours,
+  address,
+  nearby = [],
+  anchor,
+  mapSrc,
+  thai,
+  parking,
+  placeId = '',
+  mapsKey = mapsEmbedKey,
+} = Astro.props;
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+const embed = variant === 'google' && mapsKey && placeId
+  ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(mapsKey)}&q=place_id:${encodeURIComponent(placeId)}`
+  : '';
 ---
 
-<section class="kit-block" id={anchor}>
+<section class="kit-block" id={anchor} data-map={variant === 'google' ? 'google' : mapSrc ? 'osm' : 'none'}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
     <div class="kit-split">
@@ -28,10 +46,22 @@ const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
         <p>{address}</p>
         {thai && <p>{thai}</p>}
         {parking && <p>{parking}</p>}
-        <p class="kit-attr">Hours and address from Google Maps.</p>
+        {variant === 'google' && <p class="kit-attr">Hours and address from Google Maps.</p>}
       </div>
       {
-        variant === 'place' ? (
+        variant === 'nearby' ? (
+          <div>
+            <h3>Nearby</h3>
+            <ul class="kit-list">{nearby.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ) : variant === 'google' ? (
+          <figure class="kit-map">
+            {embed && <iframe class="kit-map-frame" title={`Map of ${address}`} src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+            <figcaption>
+              <a href={maps}>View on Google Maps</a>
+            </figcaption>
+          </figure>
+        ) : (
           <figure class="kit-map">
             {mapSrc && <img src={u(mapSrc)} alt={`Streets around ${address}`} width="720" height="400" />}
             <figcaption>
@@ -39,11 +69,6 @@ const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
               {mapSrc && <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>}
             </figcaption>
           </figure>
-        ) : (
-          <div>
-            <h3>Nearby</h3>
-            <ul class="kit-list">{nearby.map((item) => <li>{item}</li>)}</ul>
-          </div>
         )
       }
     </div>
