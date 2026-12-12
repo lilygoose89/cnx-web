@@ -24,6 +24,7 @@ const columns = Astro.props.columns ?? [
           <div>
             <p class="kit-brand">{name}</p>
             <p>{line}</p>
+            <p class="kit-lang"><a href="?lang=en">EN</a><a href="?lang=th">TH</a></p>
           </div>
           {columns.map((column) => (
             <div>
@@ -40,6 +41,7 @@ const columns = Astro.props.columns ?? [
         <div class="kit-footer-inner">
           <p class="kit-brand">{name}</p>
           <p>{line}</p>
+          <p class="kit-lang"><a href="?lang=en">EN</a><a href="?lang=th">TH</a></p>
         </div>
       )
     }

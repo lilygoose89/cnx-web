@@ -1,0 +1,13 @@
+---
+interface Props {
+  name: string;
+  detail?: string;
+  text?: string;
+}
+const { name, detail, text } = Astro.props;
+---
+
+<li>
+  <p><strong>{name}</strong>{detail ? ` · ${detail}` : ''}</p>
+  {text && <p>{text}</p>}
+</li>

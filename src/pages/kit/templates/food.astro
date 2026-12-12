@@ -9,7 +9,8 @@ import Menu from '../../../kit/blocks/Menu.astro';
 import Benefits from '../../../kit/blocks/Benefits.astro';
 import SocialProof from '../../../kit/blocks/SocialProof.astro';
 import Showcase from '../../../kit/blocks/Showcase.astro';
-import ContactActions from '../../../kit/blocks/ContactActions.astro';
+import Book from '../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../kit/blocks/PracticalInfo.astro';
 import Visit from '../../../kit/blocks/Visit.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 
@@ -39,8 +40,9 @@ const groups = [
     <Benefits heading="Today" items={[{ title: 'Tuesday is closed', text: 'The pot is washed and the next lunch is Wednesday at 11:00.' }, { title: 'Last order 14:15', text: 'The kitchen stops when the broth is gone, and never later than 14:15.' }]} />
     <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.8', count: '126 reviews' }, { source: 'Facebook', score: '4.7', count: '54 reviews' }]} />
     <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-khao-soi.webp', alt: 'Chicken khao soi with egg noodles and coconut curry' }]} />
-    <ContactActions anchor="order" variant="platforms" heading="Delivery" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }]} />
-    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
+    <PracticalInfo variant="payment" heading="How to pay" items={['Cash', 'PromptPay', 'No card', 'Pay when the food arrives']} />
+    <Book anchor="order" heading="Delivery" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }]} />
+    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." mapSrc="/kit/maps/chang-phuak.webp" />
     <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={[
       { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
       { title: 'Order', links: [{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }] },

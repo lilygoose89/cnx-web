@@ -1,0 +1,20 @@
+---
+/** job: Book or order */
+interface Action { label: string; href: string; }
+interface Props {
+  variant?: 'row' | 'stack';
+  heading: string;
+  actions: Action[];
+  anchor?: string;
+}
+const { variant = 'row', heading, actions, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <div class:list={['kit-actions', variant === 'stack' && 'kit-actions--stack']}>
+      {actions.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
+    </div>
+  </div>
+</section>

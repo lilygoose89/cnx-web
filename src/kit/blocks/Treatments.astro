@@ -1,5 +1,6 @@
 ---
 /** job: Treatments */
+import PricedRow from './PricedRow.astro';
 interface Item { name: string; duration: string; price: string; text: string; }
 interface Props {
   variant?: 'list' | 'rows';
@@ -15,11 +16,7 @@ const { variant = 'list', heading, items, anchor } = Astro.props;
     <h2>{heading}</h2>
     <ul class:list={['kit-plain', 'kit-rows', variant === 'rows' && 'kit-cols kit-cols--2']}>
       {items.map((item) => (
-        <li>
-          <h3>{item.name}</h3>
-          <p>{item.duration} · {item.price}</p>
-          <p>{item.text}</p>
-        </li>
+        <PricedRow name={item.name} detail={`${item.duration} · ${item.price}`} text={item.text} />
       ))}
     </ul>
   </div>

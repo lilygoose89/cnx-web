@@ -1,0 +1,30 @@
+---
+/** job: Chat */
+import { exampleLinks } from '../example-links';
+interface Action { label: string; href: string; }
+interface Props {
+  variant?: 'row' | 'split';
+  heading: string;
+  actions?: Action[];
+  anchor?: string;
+}
+const { variant = 'split', heading, actions, anchor } = Astro.props;
+const links = actions ?? [
+  { label: 'LINE', href: exampleLinks.line },
+  { label: 'WhatsApp', href: exampleLinks.whatsapp },
+  { label: 'Messenger', href: exampleLinks.messenger },
+  { label: '053 000 221', href: exampleLinks.phone },
+];
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <div class:list={[variant === 'split' && 'kit-split']}>
+      {variant === 'split' && <div class="kit-qr" role="img" aria-label="LINE QR code"></div>}
+      <div class="kit-actions">
+        {links.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
 /** job: Rooms */
+import PricedRow from './PricedRow.astro';
 interface Unit { name: string; rate: string; text: string; }
 interface Props {
   variant?: 'units' | 'amenities';
@@ -17,11 +18,7 @@ const { variant = 'units', heading, units = [], amenities = [], anchor } = Astro
     {variant === 'units' ? (
       <ul class="kit-plain kit-rows">
         {units.map((unit) => (
-          <li>
-            <h3>{unit.name}</h3>
-            <p>from {unit.rate}</p>
-            <p>{unit.text}</p>
-          </li>
+          <PricedRow name={unit.name} detail={`from ${unit.rate}`} text={unit.text} />
         ))}
       </ul>
     ) : (

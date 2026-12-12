@@ -17,5 +17,6 @@ const { variant = 'bar', name, links } = Astro.props;
         {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
+    <p class="kit-lang"><a href="?lang=en" aria-current="true">EN</a><a href="?lang=th">TH</a></p>
   </div>
 </header>

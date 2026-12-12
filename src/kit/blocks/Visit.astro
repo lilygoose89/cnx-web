@@ -10,8 +10,10 @@ interface Props {
   nearby?: string[];
   anchor?: string;
   mapSrc?: string;
+  thai?: string;
+  parking?: string;
 }
-const { variant = 'place', heading, hours, address, nearby = [], anchor, mapSrc } = Astro.props;
+const { variant = 'place', heading, hours, address, nearby = [], anchor, mapSrc, thai, parking } = Astro.props;
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 ---
 
@@ -24,6 +26,8 @@ const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
         <ul class="kit-plain">{hours.map((line) => <li>{line}</li>)}</ul>
         <h3>Address</h3>
         <p>{address}</p>
+        {thai && <p>{thai}</p>}
+        {parking && <p>{parking}</p>}
       </div>
       {
         variant === 'place' ? (

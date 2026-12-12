@@ -1,0 +1,19 @@
+---
+/** job: Practical info */
+interface Props {
+  variant?: 'facts' | 'payment' | 'policies' | 'area';
+  heading: string;
+  items: string[];
+  anchor?: string;
+}
+const { variant = 'facts', heading, items, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor} data-variant={variant}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <ul class:list={['kit-plain', variant !== 'area' && 'kit-rows']}>
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>

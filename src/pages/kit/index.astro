@@ -21,11 +21,12 @@ import Story from '../../kit/blocks/Story.astro';
 import Fit from '../../kit/blocks/Fit.astro';
 import Credentials from '../../kit/blocks/Credentials.astro';
 import Cta from '../../kit/blocks/Cta.astro';
-import ContactActions from '../../kit/blocks/ContactActions.astro';
+import Chat from '../../kit/blocks/Chat.astro';
+import Book from '../../kit/blocks/Book.astro';
+import PracticalInfo from '../../kit/blocks/PracticalInfo.astro';
 import Visit from '../../kit/blocks/Visit.astro';
 import Faq from '../../kit/blocks/Faq.astro';
 import Notice from '../../kit/blocks/Notice.astro';
-import Language from '../../kit/blocks/Language.astro';
 import Form from '../../kit/blocks/Form.astro';
 import Breaks from '../../kit/blocks/Breaks.astro';
 import Specimen from '../../kit/blocks/Specimen.astro';
@@ -87,11 +88,12 @@ const photo = '/kit/kit-cafe-room.webp';
         <li><a href="#fit">Fit</a></li>
         <li><a href="#credentials">Credentials</a></li>
         <li><a href="#cta">CTA</a></li>
-        <li><a href="#contact">Contact actions</a></li>
+        <li><a href="#chat">Chat</a></li>
+        <li><a href="#book">Book or order</a></li>
         <li><a href="#visit">Visit</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#notice">Notice</a></li>
-        <li><a href="#language">Language</a></li>
+        <li><a href="#practical">Practical info</a></li>
         <li><a href="#form">Contact form</a></li>
         <li><a href="#breaks">Breaks</a></li>
         <li><a href="#footer">Footer</a></li>
@@ -276,13 +278,31 @@ const photo = '/kit/kit-cafe-room.webp';
 
     </Specimen>
 
-    <Specimen job="Contact actions" id="contact" variant="Channels">
-    <ContactActions heading="Reach the shop" actions={[{ label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }, { label: 'Messenger', href: exampleLinks.messenger }, { label: '053 000 221', href: exampleLinks.phone }]} />
+    <Specimen job="Practical info" id="practical" variant="Facts">
+    <PracticalInfo heading="Key facts" items={['2 hours', '8 people', 'Meet at the gate']} />
+    </Specimen>
+    <Specimen variant="Payment">
+    <PracticalInfo variant="payment" heading="How to pay" items={['Cash', 'PromptPay']} />
+    </Specimen>
+    <Specimen variant="Policies">
+    <PracticalInfo variant="policies" heading="House rules" items={['Quiet after 22:00']} />
+    </Specimen>
+    <Specimen variant="Area">
+    <PracticalInfo variant="area" heading="Where this works" items={['Chiang Mai city']} />
     </Specimen>
 
-    <Specimen variant="Platforms">
-    <ContactActions variant="platforms" heading="Order or book" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }, { label: 'Fresha', href: exampleLinks.fresha }]} />
+    <Specimen job="Chat" id="chat" variant="Split">
+    <Chat heading="Reach the shop" />
+    </Specimen>
+    <Specimen variant="Row">
+    <Chat variant="row" heading="Reach the shop" />
+    </Specimen>
 
+    <Specimen job="Book or order" id="book" variant="Row">
+    <Book heading="Order or book" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }, { label: 'Fresha', href: exampleLinks.fresha }]} />
+    </Specimen>
+    <Specimen variant="Stack">
+    <Book variant="stack" heading="Order or book" actions={[{ label: 'Klook', href: exampleLinks.klook }, { label: 'Viator', href: exampleLinks.viator }]} />
     </Specimen>
 
     <Specimen job="Visit" id="visit" variant="Hours and map">
@@ -309,15 +329,6 @@ const photo = '/kit/kit-cafe-room.webp';
 
     <Specimen variant="Inline">
     <Notice variant="inline" text="The Tuesday special is chicken khao soi, ฿80 (~$2)." />
-
-    </Specimen>
-
-    <Specimen job="Language" id="language" variant="Buttons">
-    <Language />
-    </Specimen>
-
-    <Specimen variant="Text">
-    <Language variant="text" />
 
     </Specimen>
 

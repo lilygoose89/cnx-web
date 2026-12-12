@@ -7,7 +7,8 @@ import Hero from '../../../kit/blocks/Hero.astro';
 import Rooms from '../../../kit/blocks/Rooms.astro';
 import Showcase from '../../../kit/blocks/Showcase.astro';
 import Visit from '../../../kit/blocks/Visit.astro';
-import ContactActions from '../../../kit/blocks/ContactActions.astro';
+import Book from '../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../kit/blocks/PracticalInfo.astro';
 import Cta from '../../../kit/blocks/Cta.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 ---
@@ -21,8 +22,9 @@ import Footer from '../../../kit/blocks/Footer.astro';
     ]} />
     <Rooms variant="amenities" heading="In the house" amenities={['Fan in every room', 'Wifi', 'Cold shower', 'No breakfast', 'Shoes off upstairs', 'Drinking water in the kitchen']} />
     <Showcase variant="feature" heading="The courtyard" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard with a wooden table' }]} />
-    <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
-    <ContactActions anchor="ask" variant="platforms" heading="Book on a platform" actions={[{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }]} />
+    <PracticalInfo variant="policies" heading="House rules" items={['Check-in 14:00–18:00', 'Quiet after 22:00', 'Cancel by 15:00 the day before', 'No deposit on a direct note']} />
+    <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" thai="9 ซอยวัดโลกโมฬี เชียงใหม่" parking="One scooter spot in the lane. Cars use the paid lot by Chang Phuak Gate." nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
+    <Book anchor="ask" heading="Book on a platform" actions={[{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }]} />
     <Cta variant="inline" heading="Or ask the house" text="A direct note on LINE is for dates the platforms do not show. There is no booking engine on this page." label="Write on LINE" href={exampleLinks.line} />
     <Footer name="Canal House Rooms" line="Three rooms by the north moat." columns={[
       { title: 'Stay', links: [{ label: 'Rooms', href: '#rooms' }, { label: 'Check-in', href: '#nearby' }] },

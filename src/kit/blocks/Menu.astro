@@ -1,6 +1,7 @@
 ---
 /** job: Menu */
 import Photo from './Photo.astro';
+import PricedRow from './PricedRow.astro';
 
 interface Item { name: string; price: string; note?: string; tags?: string[]; }
 interface Group { name: string; items: Item[]; }
@@ -25,11 +26,10 @@ const { variant = 'list', heading, groups, photo, photoAlt = '', anchor } = Astr
           <h3>{group.name}</h3>
           <ul class="kit-plain kit-rows">
             {group.items.map((item) => (
-              <li>
-                <strong>{item.name}</strong> · {item.price}
-                {item.note ? ` — ${item.note}` : ''}
-                {item.tags?.length ? ` (${item.tags.join(', ')})` : ''}
-              </li>
+              <PricedRow
+                name={item.name}
+                detail={[item.price, item.note, item.tags?.length ? item.tags.join(', ') : ''].filter(Boolean).join(' — ')}
+              />
             ))}
           </ul>
         </div>
