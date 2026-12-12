@@ -5,10 +5,12 @@ import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
 import { u } from '../../../../lib/url';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('wellness');
 ---
 
 <KitPage skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — Privacy and terms — Palm Lane Massage — CNXweb" description="How Palm Lane Massage keeps the details you send.">
-  <Header name="Palm Lane Massage" links={[{ label: 'Home', href: u('/kit/templates/wellness/') }]} />
+  <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
   <section class="kit-block">
     <div class="kit-wrap">
       <h1>Privacy and terms</h1>
@@ -19,5 +21,5 @@ import { u } from '../../../../lib/url';
       <p><a href={u('/kit/templates/wellness/')}>Back to Palm Lane Massage</a></p>
     </div>
   </section>
-  <Footer variant="line" name="Palm Lane Massage" line="Privacy and terms." privacyHref="/kit/templates/wellness/privacy/" />
+  <Footer variant="line" name="Palm Lane Massage" line="Privacy and terms." privacyHref={decisions.wellness.privacy} credit={decisions.wellness.credit} google={decisions.wellness.google} />
 </KitPage>

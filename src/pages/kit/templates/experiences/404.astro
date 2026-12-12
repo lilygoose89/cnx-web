@@ -5,10 +5,12 @@ import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
 import { u } from '../../../../lib/url';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('experiences');
 ---
 
 <KitPage skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Page not found — Old Wall Walks — CNXweb" description="That page is not on Old Wall Walks.">
-  <Header name="Old Wall Walks" links={[{ label: 'Home', href: u('/kit/templates/experiences/') }]} />
+  <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
   <section class="kit-block">
     <div class="kit-wrap">
       <h1>That page is not on this site.</h1>
@@ -16,5 +18,5 @@ import { u } from '../../../../lib/url';
       <p><a href={u('/kit/templates/experiences/')}>Back to Old Wall Walks</a></p>
     </div>
   </section>
-  <Footer variant="line" name="Old Wall Walks" line="Page not found." privacyHref="/kit/templates/experiences/privacy/" />
+  <Footer variant="line" name="Old Wall Walks" line="Page not found." privacyHref={decisions.experiences.privacy} credit={decisions.experiences.credit} google={decisions.experiences.google} />
 </KitPage>

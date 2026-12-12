@@ -1,0 +1,22 @@
+---
+import '../../../../kit/fonts/cnxweb.css';
+import { experiences as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Schedule from '../../../../kit/blocks/Schedule.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+const bar = placed('experiences');
+---
+
+<KitPage skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — About — Old Wall Walks — CNXweb" description="What the Saturday walk includes.">
+  <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
+  <PracticalInfo variant="facts" heading="Key facts" languages={['English', 'Thai']} items={['2 hours', '8 people', 'Meet at Chang Phuak Gate, north side', 'The guide has led this walk since 2016']} />
+  <Schedule variant="dates" heading="Saturday walk" rows={[
+    { when: '08:00', what: 'Meet at Chang Phuak Gate, north side.' },
+    { when: '08:20', what: 'The moat, the corner bastion, and one market lane.' },
+    { when: '10:00', what: 'End at Wat Lok Molee. You leave from there.' },
+  ]} included={['A guide', 'Water', 'A printed map you keep']} bring={['Closed shoes', 'A hat', 'Cash for a drink']} meet="Chang Phuak Gate, north side" size="8 people" />
+  <Footer name="Old Wall Walks" line="Two hours, eight people, north wall." columns={bar.columns} privacyHref={decisions.experiences.privacy} credit={decisions.experiences.credit} google={decisions.experiences.google} />
+</KitPage>

@@ -1,25 +1,22 @@
 ---
 import '../../../../kit/fonts/desk.css';
 import { solo as recipe } from '../../../../kit/recipes';
-import { decisions } from '../../../../kit/decisions';
+import { decisions, placed } from '../../../../kit/decisions';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Story from '../../../../kit/blocks/Story.astro';
 import Credentials from '../../../../kit/blocks/Credentials.astro';
 import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Form from '../../../../kit/blocks/Form.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
-import { u } from '../../../../lib/url';
+const bar = placed('solo');
 ---
 
 <KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — About — Lantern Visa Desk — CNXweb" description="Who checks the form at Lantern Visa Desk.">
-  <Header name="Lantern Visa Desk" links={[{ label: 'Home', href: u('/kit/templates/solo/') }, { label: 'Services', href: u('/kit/templates/solo/#services') }]} />
-  <Story variant="owner" heading="Siri" text="Siri checks the form with you before you file it. This is a form check, not legal advice." people={[{ name: 'Siri', role: 'The person at the desk', text: 'Languages spoken: English and Thai.' }]} />
+  <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} />
+  <Story heading="Siri" text="Siri checks the form with you before you file it. Languages spoken: English and Thai. This is a form check, not legal advice." />
   <Credentials heading="Credentials" items={['Thai national ID and a Chiang Mai business registration', 'No embassy affiliation']} />
   <PracticalInfo variant="area" heading="Where this works" items={['The desk is in the old city.', 'A call if you are already in Thailand.']} />
-  <section class="kit-block">
-    <div class="kit-wrap">
-      <p><a href={u('/kit/templates/solo/#fit')}>Who this is for</a></p>
-    </div>
-  </section>
-  <Footer variant="line" name="Lantern Visa Desk" line="About the desk." privacyHref={decisions.solo.privacy} credit />
+  <Form variant="note" heading="Write to the desk" note="A reply within two working days, on the channel you name." />
+  <Footer variant="line" name="Lantern Visa Desk" line="About the desk." privacyHref={decisions.solo.privacy} credit={decisions.solo.credit} google={decisions.solo.google} />
 </KitPage>

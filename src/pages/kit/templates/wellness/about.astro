@@ -1,0 +1,23 @@
+---
+import '../../../../kit/fonts/grove.css';
+import { wellness as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import Credentials from '../../../../kit/blocks/Credentials.astro';
+import Visit from '../../../../kit/blocks/Visit.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+const bar = placed('wellness');
+---
+
+<KitPage skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — About — Palm Lane Massage — CNXweb" description="Who works at Palm Lane Massage.">
+  <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
+  <Story variant="team" heading="Who is here" text="Two people work the rooms. You book a person, not a rotating chair." people={[
+    { name: 'Pim Srisuk', role: 'Thai massage · 12 years', text: 'Languages: Thai and English.' },
+    { name: 'Dao Srisuk', role: 'Foot massage · 8 years', text: 'Languages: Thai and English.' },
+  ]} />
+  <Credentials heading="Credentials" items={['Chiang Mai shop licence on the wall', 'No hotel affiliation']} />
+  <Visit heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" thai="42 ซอยนิมมานเหมินทร์ 9 เชียงใหม่" parking="The lane is one way. Leave the car on Nimman and walk in." mapSrc="/kit/maps/nimman.webp" />
+  <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." columns={bar.columns} privacyHref={decisions.wellness.privacy} credit={decisions.wellness.credit} google={decisions.wellness.google} />
+</KitPage>

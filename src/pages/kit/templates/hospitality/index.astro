@@ -12,11 +12,12 @@ import Book from '../../../../kit/blocks/Book.astro';
 import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
-import { decisions } from '../../../../kit/decisions';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('hospitality');
 ---
 
 <KitPage skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
-    <Header name="Canal House Rooms" links={decisions.hospitality.nav} action={decisions.hospitality.action} />
+    <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
     <Hero variant="photo" name="Canal House Rooms" line="Three rooms in a family house by the north moat. No front desk. Write before you come." photo="/kit/kit-guest-room.webp" photoAlt="An empty guest bedroom with a made bed" />
     <Rooms anchor="rooms" heading="Rooms" units={[
       { name: 'Canal room', rate: '฿1,200 (~$35) a night', text: 'One double bed, a fan, and a window onto the lane.' },
@@ -28,5 +29,5 @@ import { decisions } from '../../../../kit/decisions';
     <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" thai="9 ซอยวัดโลกโมฬี เชียงใหม่" parking="One scooter spot in the lane. Cars use the paid lot by Chang Phuak Gate." nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
     <Book anchor="ask" heading="Book on a platform" actions={[{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }]} />
     <Cta variant="inline" heading="Or ask the house" text="A direct note on LINE is for dates the platforms do not show. There is no booking engine on this page." label="Write on LINE" href={exampleLinks.line} />
-    <Footer name="Canal House Rooms" line="Three rooms by the north moat." columns={decisions.hospitality.footer} privacyHref={decisions.hospitality.privacy} credit={decisions.hospitality.credit} google={decisions.hospitality.google} />
+    <Footer name="Canal House Rooms" line="Three rooms by the north moat." columns={bar.columns} privacyHref={decisions.hospitality.privacy} credit={decisions.hospitality.credit} google={decisions.hospitality.google} />
 </KitPage>

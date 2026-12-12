@@ -28,6 +28,7 @@ import Visit from '../../kit/blocks/Visit.astro';
 import Faq from '../../kit/blocks/Faq.astro';
 import Notice from '../../kit/blocks/Notice.astro';
 import Form from '../../kit/blocks/Form.astro';
+import { decisions } from '../../kit/decisions';
 import Breaks from '../../kit/blocks/Breaks.astro';
 import Specimen from '../../kit/blocks/Specimen.astro';
 
@@ -94,11 +95,30 @@ const photo = '/kit/kit-cafe-room.webp';
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#notice">Notice</a></li>
         <li><a href="#practical">Practical info</a></li>
+        <li><a href="#decisions">Site decisions</a></li>
         <li><a href="#form">Contact form</a></li>
         <li><a href="#breaks">Breaks</a></li>
         <li><a href="#footer">Footer</a></li>
       </ul>
     </nav>
+
+    <section class="kit-block" id="decisions">
+      <div class="kit-wrap stack">
+        <h2>Site decisions</h2>
+        <p>Use the nav for the pages a visitor needs, in the order of the home page, and stop at five. Each item is a real anchor or a real page. Use one filled button for the action. The other actions are text links.</p>
+        <p>A free footer says Made by CNXweb. A Basic or Custom footer does not. If the site shows Google ratings or the Google map, the footer credits Google.</p>
+        <p>The contact form is optional on Basic and Custom, and it is never on a free site. The fields are a name, how to reply, a message, and consent.</p>
+        <p>The about page reuses blocks already in this library. A photo there is of an adult, or there is no photo. These examples use no photo.</p>
+        {Object.entries(decisions).map(([name, site]) => (
+          <div>
+            <h3>{name}</h3>
+            <p>Nav: {site.nav.map((item) => item.label).join(', ')}. Primary action: {site.action.label}.</p>
+            <p>{site.tier === 'free' ? 'Free. The footer credits CNXweb. There is no contact form.' : 'Basic. The footer does not credit CNXweb. The contact form is on the about page.'} {site.google ? 'Google is credited.' : 'Google is not credited.'}</p>
+            <p>About: {site.about.join(', ')}.</p>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <Specimen job="Header" id="header" variant="row" code="header/row">
     <Header name="North Gate Kitchen" links={links} />

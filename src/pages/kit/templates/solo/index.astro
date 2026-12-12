@@ -14,11 +14,12 @@ import Process from '../../../../kit/blocks/Process.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Faq from '../../../../kit/blocks/Faq.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
-import { decisions } from '../../../../kit/decisions';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('solo');
 ---
 
 <KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
-    <Header name="Lantern Visa Desk" links={decisions.solo.nav} action={decisions.solo.action} />
+    <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} />
     <Hero variant="text" name="Lantern Visa Desk" line="Siri checks the form with you before you file it. One person, one desk, Chiang Mai." />
     <Offer anchor="services" heading="What the hour covers" items={[
       { name: 'Document check', price: '฿1,500 (~$44)', lines: ['One visa form, one hour, a written list of what is missing.'] },

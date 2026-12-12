@@ -1,0 +1,21 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Rooms from '../../../../kit/blocks/Rooms.astro';
+import Visit from '../../../../kit/blocks/Visit.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+const bar = placed('hospitality');
+---
+
+<KitPage skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — About — Canal House Rooms — CNXweb" description="The rooms at Canal House, and what is nearby.">
+  <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
+  <Rooms heading="Rooms" units={[
+    { name: 'Canal room', rate: '฿1,200 (~$35) a night', text: 'One double bed, a fan, and a window onto the lane.' },
+    { name: 'Garden room', rate: '฿1,400 (~$41) a night', text: 'One double bed and a small desk. The window faces the courtyard.' },
+  ]} />
+  <Visit variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" thai="9 ซอยวัดโลกโมฬี เชียงใหม่" parking="One scooter spot in the lane. Cars use the paid lot by Chang Phuak Gate." nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
+  <Footer name="Canal House Rooms" line="Three rooms by the north moat." columns={bar.columns} privacyHref={decisions.hospitality.privacy} credit={decisions.hospitality.credit} google={decisions.hospitality.google} />
+</KitPage>

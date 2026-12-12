@@ -12,11 +12,12 @@ import SocialProof from '../../../../kit/blocks/SocialProof.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Visit from '../../../../kit/blocks/Visit.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
-import { decisions } from '../../../../kit/decisions';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('wellness');
 ---
 
 <KitPage skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
-    <Header name="Palm Lane Massage" links={decisions.wellness.nav} action={decisions.wellness.action} />
+    <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
     <Hero variant="split" name="Palm Lane Massage" line="Thai massage in two quiet rooms. Book on LINE, or walk in if a mat is free." photo="/kit/kit-treatment-room.webp" photoAlt="An empty massage room with a floor mat" />
     <Treatments anchor="treatments" heading="Treatments" items={[
       { name: 'Thai massage', duration: '60 min', price: '฿500 (~$15)', text: 'Full body, on a floor mat, with oil-free pressure.' },
@@ -31,5 +32,5 @@ import { decisions } from '../../../../kit/decisions';
     <SocialProof variant="testimonial" quotes={[{ name: 'Elena P.', detail: 'Google, June', text: 'I booked a 60 minute Thai massage at 16:00 and was on the mat at 16:05. The pressure matched what I asked for.' }]} />
     <Cta anchor="book" heading="Book a time" text="LINE is the booking link. Name the treatment and a time between 10:00 and 19:00." label="Message on LINE" href={exampleLinks.line} />
     <Visit anchor="visit" heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" thai="42 ซอยนิมมานเหมินทร์ 9 เชียงใหม่" parking="The lane is one way. Leave the car on Nimman and walk in." mapSrc="/kit/maps/nimman.webp" />
-    <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." columns={decisions.wellness.footer} privacyHref={decisions.wellness.privacy} credit={decisions.wellness.credit} google={decisions.wellness.google} />
+    <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." columns={bar.columns} privacyHref={decisions.wellness.privacy} credit={decisions.wellness.credit} google={decisions.wellness.google} />
 </KitPage>

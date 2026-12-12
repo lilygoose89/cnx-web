@@ -5,10 +5,12 @@ import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Footer from '../../../../kit/blocks/Footer.astro';
 import { u } from '../../../../lib/url';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('hospitality');
 ---
 
 <KitPage skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Privacy and terms — Canal House Rooms — CNXweb" description="How Canal House Rooms keeps the details you send.">
-  <Header name="Canal House Rooms" links={[{ label: 'Home', href: u('/kit/templates/hospitality/') }]} />
+  <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
   <section class="kit-block">
     <div class="kit-wrap">
       <h1>Privacy and terms</h1>
@@ -19,5 +21,5 @@ import { u } from '../../../../lib/url';
       <p><a href={u('/kit/templates/hospitality/')}>Back to Canal House Rooms</a></p>
     </div>
   </section>
-  <Footer variant="line" name="Canal House Rooms" line="Privacy and terms." privacyHref="/kit/templates/hospitality/privacy/" />
+  <Footer variant="line" name="Canal House Rooms" line="Privacy and terms." privacyHref={decisions.hospitality.privacy} credit={decisions.hospitality.credit} google={decisions.hospitality.google} />
 </KitPage>

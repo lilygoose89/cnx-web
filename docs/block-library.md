@@ -92,7 +92,7 @@ Footer: columns come from the decision entry. Free sites say â€œMade by CNXwebâ€
 
 Contact form (`form/fields`, `form/success`, `form/error`): Basic and Custom only, and optional there. Never on a free site. Fields are name, how to reply (email, WhatsApp, Messenger, LINE, or phone), message, and a consent line. No extra fields.
 
-About: reuse story, team or owner, credentials on a solo site, and a visit link. Photos are adults only, or none. Food uses story/single and visit/split-google. Wellness uses story/team, credentials/stack, and visit/map. Experiences uses practical/facts and schedule/dates. Solo uses story/single, credentials/stack, and practical/area. Hospitality uses rooms/stack and visit/nearby.
+About: reuse story, team or owner, credentials on a solo site, and a visit link. Photos are adults only, or none. These examples use none. Food uses story/single and visit/split-google. Wellness uses story/team, credentials/stack, and visit/map. Experiences uses practical/facts and schedule/dates. Solo is the Basic example: story/single, credentials/stack, practical/area, and the contact form, with no CNXweb credit. Hospitality uses rooms/stack and visit/nearby. The other four are free, so they have the credit and no form.
 
 Do not pair an OpenStreetMap image with Google ratings or with hours taken from Google. Google Maps Platform Service Specific Terms 15.2. `visit/split-google` reads `PUBLIC_GOOGLE_MAPS_EMBED_KEY` from the site config. The key is never written into the repo. With no key, the block shows the View on Google Maps link only.
 

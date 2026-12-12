@@ -156,6 +156,7 @@ for (const file of list.filter((item) => item.includes(`${path.sep}skins${path.s
   if (ratio < 4.5) hits.push(`${rel}: button text on fill is ${ratio.toFixed(2)}:1 (need 4.5:1)`);
 }
 
+const { existsSync, readdirSync, readFileSync } = await import('node:fs');
 const decisionsText = await readFile('src/kit/decisions.ts', 'utf8');
 const siteNames = ['food', 'wellness', 'experiences', 'solo', 'hospitality'];
 for (let i = 0; i < siteNames.length; i++) {
@@ -167,7 +168,35 @@ for (let i = 0; i < siteNames.length; i++) {
   const hrefs = [...nav.matchAll(/href: '([^']+)'/g)].map((match) => match[1]);
   if (hrefs.length > 5) hits.push(`${name}: nav has ${hrefs.length} items (max 5)`);
   const page = await readFile(`src/pages/kit/templates/${name}/index.astro`, 'utf8');
-  if (!page.includes(`decisions.${name}.nav`)) hits.push(`${name}: nav is not taken from the site decision`);
+  if (!page.includes(`placed('${name}')`)) hits.push(`${name}: nav is not taken from the site decision`);
+  const tier = block.match(/tier: '([^']+)'/)?.[1];
+  const credit = /credit: true/.test(block);
+  const formOn = /form: true/.test(block);
+  if (tier === 'free' && !credit) hits.push(`${name}: a free template credits CNXweb`);
+  if (tier !== 'free' && credit) hits.push(`${name}: a paid template does not credit CNXweb`);
+  const folder = `src/pages/kit/templates/${name}`;
+  const sources = readdirSync(folder).filter((file) => file.endsWith('.astro'));
+  for (const file of ['index.astro', 'about.astro', 'privacy.astro', '404.astro']) {
+    if (!sources.includes(file)) hits.push(`${name}: missing ${file}`);
+    else if (!readFileSync(`${folder}/${file}`, 'utf8').includes(`placed('${name}')`)) {
+      hits.push(`${name}: ${file} does not use the site nav`);
+    }
+  }
+  const formFiles = sources.filter((file) => readFileSync(`${folder}/${file}`, 'utf8').includes('blocks/Form.astro'));
+  if (formOn && formFiles.length !== 1) hits.push(`${name}: a Basic or Custom site has one contact form`);
+  if (!formOn && formFiles.length) hits.push(`${name}: a free site has no contact form`);
+  const aboutFile = `${folder}/about.astro`;
+  if (existsSync(aboutFile)) {
+    const about = readFileSync(aboutFile, 'utf8');
+    if (/<img\b|photo=/.test(about)) hits.push(`${name}: the about page has a photo. Photos there are adults only, or none`);
+    const recipe = block.match(/about: \[([\s\S]*?)\]/)?.[1] ?? '';
+    const jobs = { story: 'Story', visit: 'Visit', credentials: 'Credentials', practical: 'PracticalInfo', schedule: 'Schedule', rooms: 'Rooms' };
+    for (const id of recipe.match(/'([a-z]+)\//g) ?? []) {
+      const job = id.slice(1, -1);
+      const component = jobs[job];
+      if (component && !about.includes(`<${component}`)) hits.push(`${name}: about page is missing ${id.slice(1, -1)}`);
+    }
+  }
   for (const href of hrefs) {
     if (href.startsWith('#')) {
       const id = href.slice(1);
@@ -177,16 +206,17 @@ for (let i = 0; i < siteNames.length; i++) {
     } else if (href.startsWith('/kit/')) {
       const rel = `src/pages${href.replace(/\/$/, '')}.astro`;
       const index = `src/pages${href}index.astro`;
-      const { existsSync } = await import('node:fs');
       if (!existsSync(rel) && !existsSync(index)) hits.push(`${name}: nav ${href} has no page`);
     }
   }
-  const hasOsm = /mapSrc=/.test(page);
-  const hasGoogle = /source: 'Google'/.test(page) || /variant="google"/.test(page);
-  if (hasOsm && hasGoogle) hits.push(`${name}: OpenStreetMap is paired with Google ratings or a Google visit`);
+  for (const file of sources) {
+    const text = readFileSync(`${folder}/${file}`, 'utf8');
+    if (/mapSrc=/.test(text) && (/source: 'Google'/.test(text) || /variant="google"/.test(text))) {
+      hits.push(`${name}/${file}: OpenStreetMap is paired with Google ratings or a Google visit`);
+    }
+  }
 }
 
-const { existsSync, readdirSync, readFileSync } = await import('node:fs');
 function walkHtml(dir, out = []) {
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir, { withFileTypes: true })) {
@@ -198,7 +228,7 @@ function walkHtml(dir, out = []) {
 }
 for (const file of walkHtml('dist/kit/templates')) {
   const html = readFileSync(file, 'utf8');
-  const chunks = html.split(/<(?:section|header)\b/);
+  const chunks = html.split(/<(?:section|header|footer|script)\b/);
   chunks.forEach((chunk, index) => {
     if (index === 0) return;
     const count = (chunk.match(/kit-btn--fill/g) || []).length;
