@@ -45,3 +45,7 @@ Rules: prices only after owner confirms. Customer-uploaded Maps photos need owne
 - Track outbound taps with a cookie-free counter (e.g. Plausible or Cloudflare Web Analytics), no cookie banner. Pre-filled chat messages ("Hi, I found you on your website...").
 - Monthly message with 2-3 numbers, Free included; never call a tap a booking.
 - Food: directions + delivery-app taps (Grab, LINE MAN, foodpanda). Wellness: chat taps after the treatments block, treatment name pre-filled. Experiences: taps per booking platform. Solo: fit block then enquiry taps. Hospitality: direct date enquiries as the headline number (commission saved), OTA taps reported alongside.
+
+
+## Basic intake
+The questions for a Basic client, and what to build when an answer is missing, are in [intake-basic.md](intake-basic.md). That note stays inside the repo. It is not linked from the public pages.
