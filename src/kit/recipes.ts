@@ -40,7 +40,7 @@ export const experiences = [
 ] as const;
 
 export const solo = [
-  'hero/single',
+  'hero/split',
   'offer/prices',
   'fit/split',
   'practical/area',
@@ -69,6 +69,6 @@ export const defaults = {
   food: 'hero/band',
   wellness: 'hero/split',
   experiences: 'hero/single',
-  solo: 'hero/single',
+  solo: 'hero/split',
   hospitality: 'hero/band',
 } as const;

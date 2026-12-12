@@ -78,7 +78,7 @@ const photo = '/kit/kit-cafe-room.webp';
         <li>R9. No eyebrow above a heading in the kit.</li>
         <li>R10. At most two font families on a page. kit:check.</li>
         <li>R11. No children in photos. About pages on these examples use no photo.</li>
-        <li>R12. A free site is one page: credit on, no form, no quote/request, and About is an on-page story. kit:check.</li>
+        <li>R12. Free is one page: credit on, no form, no quote/request, and About is an on-page story. Paid is more pages, a form, quote/request, no credit, and the owner directs the choices and the edits. The blocks are the same. kit:check.</li>
       </ol>
       <p class="kit-actions">
         {skins.map((item) => (
@@ -168,6 +168,20 @@ const photo = '/kit/kit-cafe-room.webp';
                 <td>{site.tier === 'free' ? 'story/single on the home page' : 'story/owner, credentials/stack'}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+        <h3>Tier limits</h3>
+        <p>Free and paid use the same blocks. Paid work is more pages, a form, quote/request, no “Made by CNXweb” line, and the owner directs the choices and the edits. A mark renders when the client has one. A photo hero renders when a good photo exists. Same blocks on every tier.</p>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Limit</th><th>Free</th><th>Paid</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pages</td><td>1</td><td>Basic is about 5. Custom is scoped with the owner.</td></tr>
+            <tr><td>Form</td><td>No</td><td>Basic and up</td></tr>
+            <tr><td>quote/request</td><td>No</td><td>Basic and up</td></tr>
+            <tr><td>Made by CNXweb</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Direction</td><td>We assemble the page from public data</td><td>The owner directs the choices, and edits</td></tr>
           </tbody>
         </table>
       </div>

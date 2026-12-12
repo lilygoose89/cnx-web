@@ -1,7 +1,11 @@
 import { exampleLinks } from './example-links';
 import { u } from '../lib/url';
 
-/** Site-level choices. A template imports its own entry. Do not invent a second list in the page. */
+/**
+ * Site-level choices. A template imports its own entry. Do not invent a second list in the page.
+ * Free and paid use the same blocks. Paid is more pages (Free is one, Basic is about five), a form, quote/request, no CNXweb credit, and the owner directs the choices and the edits.
+ * A mark renders when the client has one. A photo hero renders when a good photo exists. Neither depends on the tier.
+ */
 export const decisions = {
   food: {
     tier: 'free',
@@ -110,7 +114,7 @@ export const decisions = {
     replyChannels: ['Email', 'WhatsApp', 'Messenger', 'LINE', 'Phone'],
     replyTime: 'within two working days',
     contact: '/kit/templates/solo/about/#contact',
-    mark: '/kit/marks/solo.svg',
+    mark: '/kit/marks/solo.svg', // this client has a logo. A free site with a logo uses the same field.
     nav: [
       { label: 'Services', href: '#services' },
       { label: 'Fit', href: '#fit' },

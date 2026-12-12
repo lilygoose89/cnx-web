@@ -20,7 +20,7 @@ Rules: prices only after owner confirms. Customer-uploaded Maps photos need owne
 ## Tier map (split by scope and who keeps it current, not by looks)
 - Free: one English page at full quality. Hero, short about, one or more photos, live ratings, 3-6 highlight items, chat + book/order links, visit, short practical info (payment, key policies), small CNXweb credit.
   Never in Free: content that goes stale without upkeep (schedules, specials, dated promos), contact form (inbox/spam work, PDPA), unconfirmed prices, stand-in photos, copied reviews, second language, custom domain, upsell banners.
-- Basic: own domain, Thai + English, about 5 pages with full menu/treatments/rooms, team, FAQ and full practical info, schedule, gallery, contact form, skin and logo choice, basic SEO.
+- Basic: own domain, Thai + English, about 5 pages with full menu/treatments/rooms, team, FAQ and full practical info, schedule, gallery, contact form, and edits the owner directs. Logo and hero follow the same rules as Free: a mark when the client has one, a photo hero when a good photo exists.
 - Custom: anything outside the kit (booking engines, ordering, integrations). Managed hosting about ฿3,400 (~$100)/month bar.
 
 ## Open fixes found on the studio preview

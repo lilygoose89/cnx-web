@@ -1,12 +1,12 @@
 /** One line each, shown on the library card. */
 export const variantNotes: Record<string, { use: string; config: string }> = {
-  'header/row': { use: 'there are 2 to 5 links and the row is at least 768px wide.', config: 'nav, actions' },
-  'header/compact': { use: 'the row is under 720px. The name and the action stay on one line. Menu opens the links.', config: 'nav, actions' },
-  'header/stack': { use: 'the name sits above the links.', config: 'nav, actions' },
+  'header/row': { use: 'there are 2 to 5 links and the row is at least 768px wide. A mark renders when the client has one, on every tier.', config: 'nav, actions, mark' },
+  'header/compact': { use: 'the row is under 720px. The name and the action stay on one line. Menu opens the links. A mark renders when the client has one, on every tier.', config: 'nav, actions, mark' },
+  'header/stack': { use: 'the name sits above the links. A mark renders when the client has one, on every tier.', config: 'nav, actions, mark' },
   'nav/inline': { use: 'the links fit on one line. The header action is not repeated here.', config: 'nav, actions' },
-  'hero/band': { use: 'a wide photo should lead the page.', config: 'name, line, photo, photoAlt' },
-  'hero/split': { use: 'the sentence and the photo should sit side by side.', config: 'name, line, photo, photoAlt' },
-  'hero/single': { use: 'there is no photo, or the words should stand alone.', config: 'name, line' },
+  'hero/band': { use: 'a good wide photo should lead the page. The same rule on every tier.', config: 'name, line, photo, photoAlt' },
+  'hero/split': { use: 'a good photo should sit beside the sentence. The same rule on every tier.', config: 'name, line, photo, photoAlt' },
+  'hero/single': { use: 'there is no good photo, or the words should stand alone. The same rule on every tier.', config: 'name, line' },
   'social-proof/testimonial': { use: 'one guest said something specific.', config: 'quotes' },
   'social-proof/quote': { use: 'a short line of praise is enough.', config: 'quotes' },
   'social-proof/ratings': { use: 'you can name the real source of each score.', config: 'ratings.source, ratings.score, ratings.count' },

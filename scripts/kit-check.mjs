@@ -158,6 +158,14 @@ for (const file of list.filter((item) => item.includes(`${path.sep}skins${path.s
 
 const { existsSync, readdirSync, readFileSync } = await import('node:fs');
 const decisionsText = await readFile('src/kit/decisions.ts', 'utf8');
+const kitIndex = await readFile('src/pages/kit/index.astro', 'utf8');
+const libraryDoc = await readFile('docs/block-library.md', 'utf8');
+const tierCopy = `${kitIndex}\n${decisionsText}\n${libraryDoc}`;
+if (/richer|visually upgraded/i.test(tierCopy)) hits.push('kit docs describe a paid tier as visually upgraded');
+if (!kitIndex.includes('Same blocks on every tier')) hits.push('kit: tier limits must say the blocks are the same on every tier');
+if (/tier === 'basic'[\s\S]{0,120}mark|tier !== 'free'[\s\S]{0,120}hero\/split/.test(tierCopy)) {
+  hits.push('kit: a mark or a photo hero must not be required because the tier is Basic');
+}
 const siteNames = ['food', 'wellness', 'experiences', 'solo', 'hospitality'];
 for (let i = 0; i < siteNames.length; i++) {
   const name = siteNames[i];
