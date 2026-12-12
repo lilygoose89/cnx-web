@@ -11,13 +11,13 @@ interface Props {
 const { variant = 'band', heading, text, label, href = '#visit', anchor } = Astro.props;
 ---
 
-<section id={anchor} class:list={['kit-block', variant === 'band' && 'kit-tint', variant === 'sticky' && 'kit-sticky']}>
+<section id={anchor} class:list={['kit-block', variant === 'band' && 'kit-cta', variant === 'sticky' && 'kit-sticky']}>
   <div class="kit-wrap">
     {variant !== 'inline' && <h2>{heading}</h2>}
     <p>
       {variant === 'inline' && <strong>{heading}. </strong>}
-      {text}{' '}
-      <a class="kit-btn kit-btn--quiet" href={href}>{label}</a>
+      {text}
     </p>
+    {variant === 'band' ? <p><a class="kit-btn kit-btn--fill" href={href}>{label}</a></p> : <p><a class="kit-btn" href={href}>{label}</a></p>}
   </div>
 </section>

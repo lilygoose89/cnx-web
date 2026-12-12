@@ -11,6 +11,7 @@ import Credentials from '../../../../kit/blocks/Credentials.astro';
 import SocialProof from '../../../../kit/blocks/SocialProof.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Visit from '../../../../kit/blocks/Visit.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('wellness');
@@ -18,19 +19,19 @@ const bar = placed('wellness');
 
 <KitPage site="wellness" skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
     <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
-    <Hero variant="split" name="Palm Lane Massage" line="Thai massage in two quiet rooms. Book on LINE, or walk in if a mat is free." photo="/kit/kit-treatment-room.webp" photoAlt="An empty massage room with a floor mat" />
+    <Hero variant="split" name="Palm Lane Massage" line={`Thai massage in two quiet rooms. Book on ${decisions.wellness.replyChannels.join(' or ')}, or walk in if a mat is free.`} photo="/kit/kit-treatment-room.webp" photoAlt="An empty massage room with a floor mat" />
     <Treatments anchor="treatments" heading="Treatments" items={[
-      { name: 'Thai massage', duration: '60 min', price: '฿500 (~$15)', text: 'Full body, on a floor mat, with oil-free pressure.' },
-      { name: 'Thai massage', duration: '90 min', price: '฿700 (~$20)', text: 'The same work, with extra time on the shoulders and feet.' },
-      { name: 'Foot massage', duration: '45 min', price: '฿350 (~$10)', text: 'In the chair by the window. Shoes off at the door.' },
+      { name: 'Thai massage', text: 'Full body, on a floor mat, with oil-free pressure. The longer session adds time on the shoulders and feet.', options: [{ duration: '60 min', price: '฿500 (~$15)' }, { duration: '90 min', price: '฿700 (~$20)' }] },
+      { name: 'Foot massage', text: 'In the chair by the window. Shoes off at the door.', options: [{ duration: '45 min', price: '฿350 (~$10)' }] },
     ]} />
-    <Story variant="team" heading="Who works here" text="Two practitioners. Both are in the shop every day except Wednesday." people={[
-      { name: 'Pim Srisuk', role: 'Thai massage · 12 years', text: 'Languages: Thai and English.' },
-      { name: 'Dao Srisuk', role: 'Foot massage · 8 years', text: 'Languages: Thai and English.' },
+    <Story anchor="story" variant="team" heading="Who works here" text="Two practitioners. Both are in the shop every day except Wednesday." people={[
+      { name: 'Pim Srisuk', role: 'Thai massage', text: '', specialties: 'Thai massage', experience: '12 years in Thai massage', languages: 'Thai and English' },
+      { name: 'Dao Srisuk', role: 'Foot massage', text: '', specialties: 'Foot massage', experience: '8 years in foot massage', languages: 'Thai and English' },
     ]} />
-    <Credentials heading="On the wall" items={['Ministry of Public Health massage certificate, both practitioners', 'Shop license, Suthep district', 'You can stop a treatment at any time']} />
+    <Credentials heading="On the wall" items={[{ text: 'Massage certificate, both practitioners', issuer: 'Ministry of Public Health' }, { text: 'Shop license', issuer: 'Suthep district' }]} />
+    <PracticalInfo variant="policies" heading="During a treatment" items={['You can stop a treatment at any time.']} />
     <SocialProof variant="testimonial" quotes={[{ name: 'Elena P.', detail: 'A guest, June', text: 'I booked a 60 minute Thai massage at 16:00 and was on the mat at 16:05. The pressure matched what I asked for.' }]} />
-    <Cta anchor="book" heading="Book a time" text="LINE is the booking link. Name the treatment and a time between 10:00 and 19:00." label="Message on LINE" href={exampleLinks.line} />
-    <Visit anchor="visit" heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" thai="42 ซอยนิมมานเหมินทร์ 9 เชียงใหม่" parking="The lane is one way. Leave the car on Nimman and walk in." mapSrc="/kit/maps/nimman.webp" />
+    <Cta anchor="book" heading="Book a time" text={`Book on ${decisions.wellness.replyChannels.join(' or ')}. Name the treatment and a time between 10:00 and 19:00.`} label="Book" href={exampleLinks.line} />
+    <Visit anchor="visit" heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" thai="42 ซอยนิมมานเหมินทร์ 9 เชียงใหม่" parking="The lane is one way. Leave the car on Nimman and walk in." mapSrc="/kit/maps/nimman.webp" lat={18.796} lng={98.967} />
     <SiteFooter site="wellness" />
 </KitPage>

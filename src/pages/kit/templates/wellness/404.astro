@@ -4,19 +4,13 @@ import { wellness as recipe } from '../../../../kit/recipes';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
-import { u } from '../../../../lib/url';
+import MissingNote from '../../../../kit/blocks/MissingNote.astro';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('wellness');
 ---
 
 <KitPage site="wellness" skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — Page not found — Palm Lane Massage — CNXweb" description="That page is not on Palm Lane Massage.">
   <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
-  <section class="kit-block">
-    <div class="kit-wrap">
-      <h1>That page is not on this site.</h1>
-      <p>The address does not match a page here. The home page is the place to start.</p>
-      <p><a href={u('/kit/templates/wellness/')}>Back to Palm Lane Massage</a></p>
-    </div>
-  </section>
+  <MissingNote site="wellness" />
   <SiteFooter site="wellness" />
 </KitPage>

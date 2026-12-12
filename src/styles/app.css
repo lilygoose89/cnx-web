@@ -718,7 +718,7 @@ main:focus {
 }
 
 .form-help {
-  color: var(--color-ink-light);
+  color: var(--color-ink-mid);
   font-size: 0.82rem;
   margin: 0;
 }

@@ -6,14 +6,15 @@ interface Props {
   alt: string;
   width?: number;
   height?: number;
+  narrow?: boolean;
 }
 
-const { src, alt, width = 1400, height = 788 } = Astro.props;
+const { src, alt, width = 1400, height = 788, narrow = false } = Astro.props;
 ---
 
 {
   src ? (
-    <img class="kit-photo" src={u(src)} alt={alt} width={width} height={height} />
+    <img class:list={['kit-photo', narrow && 'kit-media--narrow']} src={u(src)} alt={alt} width={width} height={height} />
   ) : (
     <div class="kit-photo kit-photo--empty" role="img" aria-label={alt} />
   )

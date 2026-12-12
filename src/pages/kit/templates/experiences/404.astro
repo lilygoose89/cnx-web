@@ -4,19 +4,13 @@ import { experiences as recipe } from '../../../../kit/recipes';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
-import { u } from '../../../../lib/url';
+import MissingNote from '../../../../kit/blocks/MissingNote.astro';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('experiences');
 ---
 
 <KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Page not found — Old Wall Walks — CNXweb" description="That page is not on Old Wall Walks.">
   <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
-  <section class="kit-block">
-    <div class="kit-wrap">
-      <h1>That page is not on this site.</h1>
-      <p>The address does not match a page here. The home page is the place to start.</p>
-      <p><a href={u('/kit/templates/experiences/')}>Back to Old Wall Walks</a></p>
-    </div>
-  </section>
+  <MissingNote site="experiences" />
   <SiteFooter site="experiences" />
 </KitPage>

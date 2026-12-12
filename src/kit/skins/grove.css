@@ -2,7 +2,6 @@
 [data-skin='grove'] {
   --font-heading: "Source Serif 4", serif;
   --font-body: "Outfit", sans-serif;
-  --heading-case: none;
   --heading-tracking: 0;
   --btn-fill: #1e2a26;
   --on-primary: #f7faf8;

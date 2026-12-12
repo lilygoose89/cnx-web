@@ -12,14 +12,16 @@ interface Props {
   privacyHref?: string;
   credit?: boolean;
   google?: boolean;
+  sources?: string[];
 }
-const { variant = 'recipe', name, line, channel, privacyHref, credit = false, google = false } = Astro.props;
+const { variant = 'recipe', name, line, channel, privacyHref, credit = false, google = false, sources = [] } = Astro.props;
+const credits = sources.length ? sources : google ? ['Google'] : [];
 const columns = Astro.props.columns ?? [];
 const recipe = variant === 'recipe' || variant === 'line';
 ---
 
 <footer class="kit-block kit-footer">
-  <div class="kit-wrap">
+  <div class="kit-wrap kit-footer-row">
     {variant === 'columns' && columns.length > 0 && (
       <div class="kit-cols kit-cols--4">
         <div>
@@ -40,14 +42,16 @@ const recipe = variant === 'recipe' || variant === 'line';
       </div>
     )}
     {recipe && (
-      <div class="kit-footer-recipe">
+      <div class="kit-footer-id">
         <p class="kit-brand">{name}</p>
         <p>{line}</p>
         {channel && <p><a href={channel.href}>{channel.label}</a></p>}
       </div>
     )}
-    {privacyHref && <p><a href={privacyHref.startsWith('http') ? privacyHref : u(privacyHref)}>Privacy and terms</a></p>}
-    {google && <p>Ratings from Google.</p>}
-    {credit && <p>Made by CNXweb</p>}
+    <div class="kit-footer-links">
+      {privacyHref && <p><a href={privacyHref.startsWith('http') ? privacyHref : u(privacyHref)}>Privacy and terms</a></p>}
+      {credits.map((source) => <p class="kit-credit">Ratings from {source}.</p>)}
+      {credit && <p class="kit-credit">Made by CNXweb</p>}
+    </div>
   </div>
 </footer>

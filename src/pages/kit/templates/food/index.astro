@@ -39,14 +39,14 @@ const groups = [
 <KitPage site="food" skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
     <Header name="North Gate Kitchen" links={bar.links} action={bar.action} />
     <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi from 11:00 to 14:30. Closed Tuesday." photo="/kit/kit-cafe-room.webp" photoAlt="Empty wooden tables in a small cafe" />
-    <Story heading="A six-seat shop" text="Mai cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and the board on the wall is the whole menu." languages={decisions.food.languagesSpoken} />
+    <Story anchor="story" heading="A six-seat shop" text="Mae Chaichana cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and Mae has cooked the lunch since then. The board on the wall is the whole menu." languages={decisions.food.languagesSpoken} />
     <Menu anchor="menu" heading="On the board" groups={groups} />
     <Benefits heading="Today" items={[{ title: 'Tuesday is closed', text: 'The pot is washed and the next lunch is Wednesday at 11:00.' }, { title: 'Last order 14:15', text: 'The kitchen stops when the broth is gone, and never later than 14:15.' }]} />
     <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.8', count: '126 reviews' }, { source: 'Facebook', score: '4.7', count: '54 reviews' }]} />
-    <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-khao-soi.webp', alt: 'Chicken khao soi with egg noodles and coconut curry' }]} />
+    <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-khao-soi.webp', alt: 'Chicken khao soi with egg noodles and coconut curry', width: 1152, height: 864 }]} />
     <PracticalInfo variant="payment" heading="How to pay" items={['Cash', 'PromptPay', 'No card', 'Pay when the food arrives']} />
     <Chat heading="Message the shop" actions={[{ label: 'Instagram', href: exampleLinks.instagram }, { label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }]} />
     <Book anchor="order" heading="Delivery" actions={[{ label: 'Grab', href: exampleLinks.grab, tone: 'secondary' }, { label: 'LINE MAN', href: exampleLinks.lineMan, tone: 'text' }, { label: 'foodpanda', href: exampleLinks.foodpanda, tone: 'text' }]} />
-    <Visit variant="embed" anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." />
-    <SiteFooter site="food" />
+    <Visit variant="embed" anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." lat={18.808} lng={98.984} />
+    <SiteFooter site="food" sources={['Google', 'Facebook']} />
 </KitPage>

@@ -15,6 +15,8 @@ interface Props {
   parking?: string;
   placeId?: string;
   mapsKey?: string;
+  lat?: number;
+  lng?: number;
 }
 const {
   variant = 'place',
@@ -28,7 +30,14 @@ const {
   parking,
   placeId = '',
   mapsKey = mapsEmbedKey,
+  lat,
+  lng,
 } = Astro.props;
+const directions = placeId && /^[A-Za-z0-9_-]{8,}$/.test(placeId)
+  ? `https://www.google.com/maps/dir/?api=1&destination_place_id=${encodeURIComponent(placeId)}`
+  : typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+    : '';
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 const isEmbed = variant === 'google' || variant === 'embed';
 const embed = isEmbed && mapsKey && placeId
@@ -47,6 +56,7 @@ const embed = isEmbed && mapsKey && placeId
         <p>{address}</p>
         {thai && <p>{thai}</p>}
         {parking && <p>{parking}</p>}
+        {directions && <p><a class="kit-link--block" href={directions}>Directions</a></p>}
       </div>
       {
         variant === 'nearby' ? (
@@ -57,9 +67,6 @@ const embed = isEmbed && mapsKey && placeId
         ) : isEmbed ? (
           <figure class="kit-map">
             {embed && <iframe class="kit-map-frame" title={`Map of ${address}`} src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
-            <figcaption>
-              <a href={maps}>View on Google Maps</a>
-            </figcaption>
           </figure>
         ) : (
           <figure class="kit-map">

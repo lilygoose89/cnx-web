@@ -104,6 +104,18 @@ for (const field of fields) {
 
   <div class="stack">
     <button class="btn btn--primary" type="submit">{submit}</button>
-    <p class="form-help">Please tick the box so we can reply.</p>
+    <p class="form-help form-help--consent" hidden>Please tick the box so we can reply.</p>
   </div>
 </form>
+<script>
+  document.querySelectorAll('form.form-paper').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      const box = form.querySelector('input[name="consent"]');
+      const help = form.querySelector('.form-help--consent');
+      if (box && !box.checked) {
+        event.preventDefault();
+        if (help) help.hidden = false;
+      }
+    });
+  });
+</script>

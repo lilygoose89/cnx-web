@@ -4,22 +4,13 @@ import { experiences as recipe } from '../../../../kit/recipes';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
-import { u } from '../../../../lib/url';
+import PrivacyNote from '../../../../kit/blocks/PrivacyNote.astro';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('experiences');
 ---
 
 <KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Privacy and terms — Old Wall Walks — CNXweb" description="How Old Wall Walks keeps the details you send.">
   <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
-  <section class="kit-block">
-    <div class="kit-wrap">
-      <h1>Privacy and terms</h1>
-      <p>Old Wall Walks keeps the questions about a walk you send, and the contact detail you give, so we can reply. We do not sell those details.</p>
-      <p>We keep a message until the matter is finished, then we delete it. You can ask to see what you sent, or to have it deleted, on the same channel you used to write.</p>
-      <p>Google Maps, and any booking or delivery app linked from this site, keep their own records under their own terms. A rating on the site is shown with a Google credit. We do not copy review text onto the page.</p>
-      <p>This page is the notice for this shop. It is not a substitute for reading a platform’s own notice before you book or order there.</p>
-      <p><a href={u('/kit/templates/experiences/')}>Back to Old Wall Walks</a></p>
-    </div>
-  </section>
+  <PrivacyNote site="experiences" />
   <SiteFooter site="experiences" />
 </KitPage>

@@ -2,7 +2,6 @@
 [data-skin='frame'] {
   --font-heading: "IBM Plex Sans", sans-serif;
   --font-body: "IBM Plex Sans", sans-serif;
-  --heading-case: none;
   --heading-tracking: 0;
   --btn-fill: #222;
   --on-primary: #fff;

@@ -12,24 +12,37 @@ interface Props {
   anchor?: string;
 }
 const { variant = 'dates', heading, rows = [], included = [], bring = [], meet, size, anchor } = Astro.props;
+const timed = (variant === 'itinerary' || variant === 'dates') && meet
+  ? rows.map((row, index) => (index === 0 ? { ...row, what: meet } : row))
+  : rows;
+const clock = (value = '') => value.replace(/\.$/, '');
 ---
 
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
     {variant === 'timetable' ? (
-      <ul class="kit-plain kit-rows">
+      <ul class="kit-plain kit-time">
         {rows.map((row) => (
           <li>
-            <strong>{row.day} {row.time}.</strong> {row.title}. {row.level}. {row.teacher}. {row.spaces}.
-            {row.href && <a href={row.href}>Book</a>}
+            <time>{clock(row.time)}</time>
+            <span>{row.day} {row.title}. {row.level}. {row.teacher}. {row.spaces}.{row.href && <> <a href={row.href}>Book</a></>}</span>
+          </li>
+        ))}
+      </ul>
+    ) : variant === 'itinerary' || variant === 'dates' ? (
+      <ul class="kit-plain kit-time">
+        {timed.map((row) => (
+          <li>
+            <time>{clock(row.when)}</time>
+            <span>{row.what}</span>
           </li>
         ))}
       </ul>
     ) : (
     <ul class="kit-plain kit-rows">
       {rows.map((row) => (
-        <li><strong>{row.when}.</strong> {row.what}</li>
+        <li><strong>{clock(row.when)}</strong> {row.what}</li>
       ))}
     </ul>
     )}

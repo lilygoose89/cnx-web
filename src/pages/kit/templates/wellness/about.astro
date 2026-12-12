@@ -6,6 +6,7 @@ import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Story from '../../../../kit/blocks/Story.astro';
 import Credentials from '../../../../kit/blocks/Credentials.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
 import Visit from '../../../../kit/blocks/Visit.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
 const bar = placed('wellness');
@@ -13,11 +14,13 @@ const bar = placed('wellness');
 
 <KitPage site="wellness" skin="grove" recipe={recipe} ogImage="/kit/kit-treatment-room.webp" favicon="/kit/marks/wellness.svg" title="Example — About — Palm Lane Massage — CNXweb" description="Who works at Palm Lane Massage.">
   <Header name="Palm Lane Massage" links={bar.links} action={bar.action} />
+  <p class="kit-wrap">Basic and up example. A free site is one page.</p>
   <Story level={1} variant="team" heading="Pim and Dao, who work the rooms" text="Two people work the rooms. You book a person, not a rotating chair." people={[
     { name: 'Pim Srisuk', role: 'Thai massage · 12 years', text: 'Languages: Thai and English.' },
     { name: 'Dao Srisuk', role: 'Foot massage · 8 years', text: 'Languages: Thai and English.' },
   ]} />
-  <Credentials heading="Credentials" items={['Chiang Mai shop licence on the wall', 'No hotel affiliation']} />
+  <Credentials heading="Credentials" items={[{ text: 'Shop license', issuer: 'Chiang Mai municipality' }]} />
+  <PracticalInfo variant="policies" heading="The shop" items={['No hotel affiliation.']} />
   <Visit heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" thai="42 ซอยนิมมานเหมินทร์ 9 เชียงใหม่" parking="The lane is one way. Leave the car on Nimman and walk in." mapSrc="/kit/maps/nimman.webp" />
   <SiteFooter site="wellness" />
 </KitPage>

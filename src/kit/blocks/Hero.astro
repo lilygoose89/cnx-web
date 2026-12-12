@@ -12,12 +12,12 @@ interface Props {
 const { variant = 'text', name, line, photo, photoAlt = '' } = Astro.props;
 ---
 
-<section class="kit-block">
-  <div class:list={['kit-wrap', variant === 'split' && 'kit-split', variant === 'photo' && 'kit-hero-photo']}>
-    {variant !== 'text' && <Photo src={photo} alt={photoAlt} />}
-    <div>
+<section class="kit-block kit-hero">
+  <div class:list={['kit-wrap', 'kit-hero-layout', variant === 'split' && 'kit-split', variant === 'photo' && 'kit-hero-photo']}>
+    <div class="kit-hero-copy">
       <h1>{name}</h1>
       <p>{line}</p>
     </div>
+    {variant !== 'text' && <div class="kit-hero-media"><Photo src={photo} alt={photoAlt} /></div>}
   </div>
 </section>

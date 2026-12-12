@@ -16,22 +16,43 @@ interface Props {
   prepare?: Prep[];
   guarantee?: Guarantee;
   urgent?: Urgent;
+  facts?: { label: string; value: string }[];
+  placeId?: string;
+  lat?: number;
+  lng?: number;
 }
-const { variant = 'facts', heading, items = [], languages = [], anchor, level = 2, areas = [], exclusions = [], travel, prepare = [], guarantee, urgent } = Astro.props;
+const { variant = 'facts', heading, items = [], languages = [], anchor, level = 2, areas = [], exclusions = [], travel, prepare = [], guarantee, urgent, facts = [], placeId = '', lat, lng } = Astro.props;
+const factLabels = ['Duration', 'Group', 'Meet', 'Included', 'Bring'];
+const factRows = facts.length ? facts : items.map((value, index) => ({ label: factLabels[index] || 'Note', value }));
+const spoken = variant === 'payment' || variant === 'facts' ? [] : languages;
+const directions = placeId && /^[A-Za-z0-9_-]{8,}$/.test(placeId)
+  ? `https://www.google.com/maps/dir/?api=1&destination_place_id=${encodeURIComponent(placeId)}`
+  : typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+    : '';
 const Title = level === 1 ? 'h1' : 'h2';
-const spoken = variant === 'payment' ? [] : languages;
 const show = variant !== 'guarantee' && variant !== 'urgent' || (variant === 'guarantee' && guarantee) || (variant === 'urgent' && urgent);
 ---
 
 {show && <section class="kit-block" id={anchor} data-variant={variant}>
   <div class="kit-wrap">
     <Title>{heading}</Title>
-    {items.length > 0 && (
+    {variant === 'facts' ? (
+      <dl class="kit-facts">
+        {factRows.map((row) => (
+          <div>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : items.length > 0 && (
       <ul class:list={['kit-plain', variant !== 'area' && 'kit-rows']}>
         {items.map((item) => <li>{item}</li>)}
       </ul>
     )}
     {spoken.length > 0 && <p>Languages spoken: {spoken.join(', ')}.</p>}
+    {directions && <p><a class="kit-link--block" href={directions}>Directions</a></p>}
     {variant === 'area' && areas.length > 0 && (
       <>
         <h3>Areas served</h3>

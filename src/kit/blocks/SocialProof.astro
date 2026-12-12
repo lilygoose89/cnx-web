@@ -11,9 +11,10 @@ interface Props {
   results?: Result[];
 }
 const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] } = Astro.props;
+const shownResults = results.filter((item) => !/^(people|person|languages)$/i.test(item.label));
 ---
 
-<section class="kit-block">
+<section class="kit-block kit-block--join">
   <div class="kit-wrap">
     {variant === 'testimonial' && quotes[0] && (
       <blockquote>
@@ -45,7 +46,6 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
           );
         })}
       </ul>
-      {[...new Set(ratings.map((item) => item.source))].map((source) => <p>Ratings from {source}.</p>)}
       </>
     )}
     {variant === 'press' && (
@@ -55,7 +55,7 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
     )}
     {variant === 'results' && (
       <ul class="kit-cols kit-cols--3 kit-plain">
-        {results.map((item) => (
+        {shownResults.map((item) => (
           <li><strong>{item.value}</strong><br />{item.label}</li>
         ))}
       </ul>

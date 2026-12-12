@@ -4,19 +4,14 @@ import { experiences as recipe } from '../../../../kit/recipes';
 import { decisions, placed } from '../../../../kit/decisions';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
-import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
-import Schedule from '../../../../kit/blocks/Schedule.astro';
+import Story from '../../../../kit/blocks/Story.astro';
 import SiteFooter from '../../../../kit/SiteFooter.astro';
 const bar = placed('experiences');
 ---
 
-<KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — About — Old Wall Walks — CNXweb" description="What the Saturday walk includes.">
+<KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — About — Old Wall Walks — CNXweb" description="Who leads the Saturday walk.">
   <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
-  <PracticalInfo level={1} variant="facts" heading="The Saturday walk" languages={decisions.experiences.languagesSpoken} items={['2 hours', '8 people', 'Meet at Chang Phuak Gate, north side', 'The guide has led this walk since 2016']} />
-  <Schedule variant="dates" heading="Saturday walk" rows={[
-    { when: '08:00', what: 'Meet at Chang Phuak Gate, north side.' },
-    { when: '08:20', what: 'The moat, the corner bastion, and one market lane.' },
-    { when: '10:00', what: 'End at Wat Lok Molee. You leave from there.' },
-  ]} included={['A guide', 'Water', 'A printed map you keep']} bring={['Closed shoes', 'A hat', 'Cash for a drink']} meet="Chang Phuak Gate, north side" size="8 people" />
+  <p class="kit-wrap">Basic and up example. A free site is one page.</p>
+  <Story level={1} variant="owner" heading="Siriwat Pong, who leads the walk" text="Siriwat has led this walk since 2016. He grew up inside the old city and still starts at the north gate, because that corner shows the wall, the moat, and a market lane in one hour. He keeps the group to eight people so everyone can hear him without a speaker." languages={decisions.experiences.languagesSpoken} />
   <SiteFooter site="experiences" />
 </KitPage>

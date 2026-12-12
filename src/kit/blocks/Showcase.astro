@@ -2,20 +2,23 @@
 /** job: Showcase */
 import Photo from './Photo.astro';
 
-interface Shot { src?: string; alt: string; }
+interface Shot { src?: string; alt: string; width?: number; height?: number; }
 interface Props {
   variant?: 'grid' | 'feature' | 'compare';
   heading: string;
   shots: Shot[];
 }
 const { variant = 'grid', heading, shots } = Astro.props;
+const feature = shots[0];
+const ratio = feature?.width && feature?.height ? feature.width / feature.height : 16 / 9;
+const narrow = ratio < 1.5;
 ---
 
 <section class="kit-block">
   <div class="kit-wrap">
     <h2>{heading}</h2>
     {variant === 'feature' ? (
-      <Photo src={shots[0]?.src} alt={shots[0]?.alt || heading} />
+      <Photo src={feature?.src} alt={feature?.alt || heading} width={feature?.width} height={feature?.height} narrow={narrow} />
     ) : (
       <div class="kit-split">
         {shots.map((shot) => (

@@ -3,8 +3,8 @@
 import Footer from './blocks/Footer.astro';
 import { decisions, type SiteName } from './decisions';
 
-interface Props { site: SiteName }
-const { site } = Astro.props;
+interface Props { site: SiteName; sources?: string[] }
+const { site, sources = [] } = Astro.props;
 const entry = decisions[site];
 ---
 
@@ -14,5 +14,5 @@ const entry = decisions[site];
   channel={entry.channel}
   privacyHref={entry.privacy}
   credit={entry.credit}
-  google={entry.google}
+  sources={sources}
 />

@@ -15,8 +15,8 @@ const { name, category, hours, address, photo } = Astro.props;
 <article class="maps-card frame">
   <img src={u(photo)} alt="" width="640" height="400" />
   <div class="maps-card-body">
-    <p class="maps-kicker">Google Maps</p>
     <h3>{name}</h3>
+    <p>Listing on Google Maps</p>
     <p>{category}</p>
     <p>{hours}</p>
     <p>{address}</p>

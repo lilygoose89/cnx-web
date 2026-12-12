@@ -191,16 +191,15 @@ for (let i = 0; i < siteNames.length; i++) {
   if (formOn && formFiles.length !== 1) hits.push(`${name}: a Basic or Custom site has one contact form`);
   if (!formOn && formFiles.length) hits.push(`${name}: a free site has no contact form`);
   const aboutFile = `${folder}/about.astro`;
+  if (tier === 'free') {
+    if (hrefs.some((href) => href.includes('/about'))) hits.push(`${name}: a free site is one page and has no About page in the nav`);
+    if (!page.includes('anchor="story"') && !page.includes('id="story"')) hits.push(`${name}: About in the nav needs an on-page story`);
+  }
   if (existsSync(aboutFile)) {
     const about = readFileSync(aboutFile, 'utf8');
     if (/<img\b|photo=/.test(about)) hits.push(`${name}: the about page has a photo. Photos there are adults only, or none`);
-    const recipe = block.match(/about: \[([\s\S]*?)\]/)?.[1] ?? '';
-    const jobs = { story: 'Story', visit: 'Visit', credentials: 'Credentials', practical: 'PracticalInfo', schedule: 'Schedule', rooms: 'Rooms' };
-    for (const id of recipe.match(/'([a-z]+)\//g) ?? []) {
-      const job = id.slice(1, -1);
-      const component = jobs[job];
-      if (component && !about.includes(`<${component}`)) hits.push(`${name}: about page is missing ${id.slice(1, -1)}`);
-    }
+    if (tier === 'free' && !about.includes('Basic and up')) hits.push(`${name}: the separate about page must be labeled Basic and up`);
+    if (tier !== 'free' && !about.includes('<Story')) hits.push(`${name}: a Basic about page starts with story`);
   }
   for (const href of hrefs) {
     if (href.startsWith('#')) {
@@ -289,6 +288,13 @@ const headerSrc = await readFile('src/kit/blocks/Header.astro', 'utf8');
 if (!headerSrc.includes('aria-expanded')) hits.push('header toggle is missing aria-expanded');
 const kitCss = await readFile('src/kit/kit.css', 'utf8');
 if (!kitCss.includes(':focus-visible')) hits.push('kit is missing a visible focus style');
+for (const file of await files('src/kit')) {
+  if (!file.endsWith('.css')) continue;
+  const text = await readFile(file, 'utf8');
+  if (/--heading-case:\s*uppercase/.test(text) || /h[1-6][^{]*\{[^}]*text-transform:\s*uppercase/.test(text)) {
+    hits.push(`${file}: headings must stay sentence case`);
+  }
+}
 
 const manifest = JSON.parse(await readFile('src/kit/image-manifest.json', 'utf8'));
 const exampleSrc = await readFile('src/kit/example-links.ts', 'utf8');
@@ -400,6 +406,107 @@ for (const [slug, name] of Object.entries(businesses)) {
     if (freeTiers.has(slug) && !credit) hits.push(`${slug}: a free site must credit CNXweb`);
     if (slug === 'solo' && credit) hits.push(`${slug}: a Basic site must not credit CNXweb`);
   }
+}
+
+for (const file of walkHtml('dist')) {
+  const html = readFileSync(file, 'utf8');
+  const kitPage = file.includes(`${path.sep}kit${path.sep}`);
+  if (html.includes('data-demo="kit"') && !kitPage) hits.push(`${file}: kit demo flag is outside /kit/`);
+  const exampleForm = /<form\b[^>]*\baction="(?:|https:\/\/example\.com[^"]*)"/i.test(html);
+  if (exampleForm && (!kitPage || !html.includes('data-demo="kit"'))) {
+    hits.push(`${file}: form endpoint is empty or on example.com`);
+  }
+  const templatePage = file.includes(`${path.sep}kit${path.sep}templates${path.sep}`);
+  if (templatePage && /national ID/i.test(html)) hits.push(`${file}: a credential names an ID document`);
+  if (templatePage && (html.match(/Languages spoken/g) || []).length > 1) hits.push(`${file}: languages spoken more than once`);
+  if (templatePage) {
+    let seenH2 = false;
+    for (const level of [...html.matchAll(/<h([123])\b/g)].map((item) => item[1])) {
+      if (level === '2') seenH2 = true;
+      if (level === '3' && !seenH2) hits.push(`${file}: an h3 has no h2 before it`);
+    }
+    if (file.endsWith(`${path.sep}privacy${path.sep}index.html`)) {
+      const features = new Set((html.match(/data-features="([^"]*)"/)?.[1] ?? '').split(/\s+/).filter(Boolean));
+      if (!html.includes('is responsible') || !html.includes('Last updated')) hits.push(`${file}: privacy notice is missing the baseline`);
+      if (html.includes('sends messages to') !== features.has('form')) hits.push(`${file}: privacy form section does not match the feature list`);
+      if (html.includes('visit counter') !== features.has('analytics')) hits.push(`${file}: privacy analytics section does not match the feature list`);
+      if (html.includes('embedded from Google') !== features.has('embed')) hits.push(`${file}: privacy map section does not match the feature list`);
+      if (html.includes('leave this site') !== features.has('platforms')) hits.push(`${file}: privacy platform section does not match the feature list`);
+    }
+  }
+}
+
+const spelling = [
+  [/\benquiry\b/i, 'inquiry'],
+  [/\blicence\b/i, 'license'],
+  [/\bColour\b/, 'Color'],
+];
+for (const file of await files('src')) {
+  if (!/\.(astro|ts|css|mjs)$/.test(file)) continue;
+  const text = await readFile(file, 'utf8');
+  if (text.includes('example.com')) hits.push(`${file}: example.com is not allowed`);
+  for (const [pattern, instead] of spelling) {
+    if (pattern.test(text.replace(/api\/enquiry/g, ''))) hits.push(`${file}: use ${instead}`);
+  }
+}
+
+const definedIds = new Set([... (await readFile('src/kit/variant-notes.ts', 'utf8')).matchAll(/'([a-z0-9-]+\/[a-z0-9-]+)':/g)].map((item) => item[1]));
+const referenced = await readFile('src/pages/kit/index.astro', 'utf8');
+for (const id of referenced.matchAll(/code="([^"]+)"/g)) {
+  if (!definedIds.has(id[1])) hits.push(`library id ${id[1]} is not defined`);
+}
+
+if (!hits.length) {
+  const { createServer } = await import('node:http');
+  const { extname } = await import('node:path');
+  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
+  const server = createServer((req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    let pathname = decodeURIComponent(url.pathname);
+    if (pathname.endsWith('/')) pathname += 'index.html';
+    const file = `dist${pathname}`;
+    if (!existsSync(file)) {
+      res.writeHead(404);
+      res.end('missing');
+      return;
+    }
+    res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' });
+    res.end(readFileSync(file));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+  try {
+    const { chromium } = await import('playwright');
+    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const names = ['food', 'wellness', 'experiences', 'solo', 'hospitality'];
+    for (const name of names) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+      await page.goto(`http://127.0.0.1:${port}/kit/templates/${name}/`, { waitUntil: 'networkidle' });
+      const menu = page.getByRole('button', { name: 'Menu' });
+      await menu.click();
+      const expanded = await menu.getAttribute('aria-expanded');
+      if (expanded !== 'true') hits.push(`${name}: Menu did not set aria-expanded`);
+      const links = page.getByRole('navigation', { name: 'Primary' }).getByRole('link');
+      const count = await links.count();
+      if (!count) hits.push(`${name}: Menu opened with no nav items`);
+      for (let i = 0; i < count; i += 1) {
+        const link = links.nth(i);
+        const box = await link.boundingBox();
+        if (!box || box.width < 8 || box.height < 8) hits.push(`${name}: nav item ${i + 1} is not tappable`);
+      }
+      await page.keyboard.press('Escape');
+      if ((await menu.getAttribute('aria-expanded')) !== 'false') hits.push(`${name}: Escape did not close the menu`);
+      await menu.click();
+      if ((await menu.getAttribute('aria-expanded')) !== 'true') hits.push(`${name}: Menu did not reopen`);
+      await menu.click();
+      if ((await menu.getAttribute('aria-expanded')) !== 'false') hits.push(`${name}: a second tap did not close the menu`);
+      await page.close();
+    }
+    await browser.close();
+  } catch (error) {
+    hits.push(`menu browser test failed: ${error.message}`);
+  }
+  server.close();
 }
 
 if (hits.length) {

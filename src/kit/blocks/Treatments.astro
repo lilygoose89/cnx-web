@@ -1,7 +1,7 @@
 ---
-/** job: Treatments */
-import PricedRow from './PricedRow.astro';
-interface Item { name: string; duration: string; price: string; text: string; }
+/** job: Treatments. One service, then its duration and price options. */
+interface Option { duration: string; price: string }
+interface Item { name: string; text?: string; duration?: string; price?: string; options?: Option[] }
 interface Props {
   variant?: 'list' | 'rows';
   heading: string;
@@ -9,14 +9,30 @@ interface Props {
   anchor?: string;
 }
 const { variant = 'list', heading, items, anchor } = Astro.props;
+const services = items.map((item) => ({
+  name: item.name,
+  text: item.text,
+  options: item.options?.length ? item.options : [{ duration: item.duration ?? '', price: item.price ?? '' }],
+}));
 ---
 
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
-    <ul class:list={['kit-plain', 'kit-rows', variant === 'rows' && 'kit-cols kit-cols--2']}>
-      {items.map((item) => (
-        <PricedRow name={item.name} detail={`${item.duration} · ${item.price}`} text={item.text} />
+    <ul class:list={['kit-plain', variant === 'rows' && 'kit-cols kit-cols--2']}>
+      {services.map((item) => (
+        <li>
+          <h3>{item.name}</h3>
+          {item.text && <p>{item.text}</p>}
+          <dl class="kit-options">
+            {item.options.map((option) => (
+              <>
+                <dt>{option.duration}</dt>
+                <dd>{option.price}</dd>
+              </>
+            ))}
+          </dl>
+        </li>
       ))}
     </ul>
   </div>

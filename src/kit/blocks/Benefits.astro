@@ -29,7 +29,6 @@ const { variant = 'list', heading, items } = Astro.props;
             <div class:list={[variant === 'rows' && 'kit-split']}>
               {variant === 'rows' && <Photo src={item.photo} alt={item.photoAlt || item.title} />}
               <div>
-                {variant === 'icons' && <span class="kit-mark" aria-hidden="true">{item.title.slice(0, 1)}</span>}
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </div>

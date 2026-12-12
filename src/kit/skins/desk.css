@@ -2,7 +2,6 @@
 [data-skin='desk'] {
   --font-heading: "Fraunces", serif;
   --font-body: "IBM Plex Sans", sans-serif;
-  --heading-case: none;
   --heading-tracking: 0;
   --btn-fill: #161616;
   --on-primary: #f4f3f1;
