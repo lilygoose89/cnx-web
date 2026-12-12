@@ -1,0 +1,27 @@
+---
+/** job: Contact form */
+interface Props {
+  variant?: 'short' | 'note';
+  heading: string;
+  note?: string;
+  id?: string;
+}
+const { variant = 'short', heading, note, id = 'kit' } = Astro.props;
+---
+
+<section class="kit-block">
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    {variant === 'note' && note && <p>{note}</p>}
+    <form class="kit-form" method="post" action="#contact">
+      <label class="form-label" for={`${id}-name`}>Name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      <label class="form-label" for={`${id}-reply`}>LINE or phone</label>
+      <input id={`${id}-reply`} name="reply" type="text" required />
+      <label class="form-label" for={`${id}-message`}>Message</label>
+      <textarea id={`${id}-message`} name="message" rows="4" required></textarea>
+      <label class="form-label"><input type="checkbox" name="consent" required /> I agree you may use this message to reply.</label>
+      <button class="kit-btn kit-btn--fill" type="submit">Send</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+/** job: Hero */
+import Photo from './Photo.astro';
+
+interface Props {
+  variant?: 'photo' | 'split' | 'text';
+  name: string;
+  line: string;
+  photo?: string;
+  photoAlt?: string;
+}
+const { variant = 'text', name, line, photo, photoAlt = '' } = Astro.props;
+---
+
+<section class="kit-block">
+  <div class:list={['kit-wrap', variant === 'split' && 'kit-split']}>
+    {variant !== 'text' && <Photo src={photo} alt={photoAlt} />}
+    <div>
+      <h1>{name}</h1>
+      <p>{line}</p>
+    </div>
+  </div>
+</section>

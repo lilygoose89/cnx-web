@@ -1,0 +1,40 @@
+---
+/** job: Schedule */
+interface Row { when: string; what: string; }
+interface Props {
+  variant?: 'dates' | 'week' | 'itinerary';
+  heading: string;
+  rows: Row[];
+  included?: string[];
+  bring?: string[];
+  meet?: string;
+  size?: string;
+  anchor?: string;
+}
+const { variant = 'dates', heading, rows, included = [], bring = [], meet, size, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <ul class="kit-plain">
+      {rows.map((row) => (
+        <li><strong>{row.when}.</strong> {row.what}</li>
+      ))}
+    </ul>
+    {variant === 'itinerary' && (
+      <div class="kit-split">
+        <div>
+          <h3>Included</h3>
+          <ul class="kit-list">{included.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>What to bring</h3>
+          <ul class="kit-list">{bring.map((item) => <li>{item}</li>)}</ul>
+          {meet && <p>Meeting point: {meet}</p>}
+          {size && <p>Group size: {size}</p>}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

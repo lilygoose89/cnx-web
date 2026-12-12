@@ -1,0 +1,33 @@
+---
+/** job: Rooms */
+interface Unit { name: string; rate: string; text: string; }
+interface Props {
+  variant?: 'units' | 'amenities';
+  heading: string;
+  units?: Unit[];
+  amenities?: string[];
+  anchor?: string;
+}
+const { variant = 'units', heading, units = [], amenities = [], anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    {variant === 'units' ? (
+      <ul class="kit-plain">
+        {units.map((unit) => (
+          <li>
+            <h3>{unit.name}</h3>
+            <p>from {unit.rate}</p>
+            <p>{unit.text}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="kit-cols kit-cols--3 kit-plain">
+        {amenities.map((item) => <li>{item}</li>)}
+      </ul>
+    )}
+  </div>
+</section>

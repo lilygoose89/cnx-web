@@ -1,0 +1,44 @@
+---
+/** job: Footer */
+interface Props {
+  variant?: 'columns' | 'line';
+  name: string;
+  line: string;
+}
+const { variant = 'columns', name, line } = Astro.props;
+const columns = [
+  ['Visit', ['Hours', 'Map', 'Nearby']],
+  ['Write', ['LINE', 'Phone', 'Form']],
+  ['Info', ['FAQ', 'Policies']],
+];
+---
+
+<footer class:list={['kit-block', 'kit-footer', variant === 'line' && 'kit-footer--stack']}>
+  <div class="kit-wrap">
+    {
+      variant === 'columns' ? (
+        <div class="kit-cols kit-cols--4">
+          <div>
+            <p class="kit-brand">{name}</p>
+            <p>{line}</p>
+          </div>
+          {columns.map(([title, links]) => (
+            <div>
+              <p class="kit-meta">{title}</p>
+              <ul class="kit-plain">
+                {links.map((link) => (
+                  <li><a href="#visit">{link}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="kit-footer-inner">
+          <p class="kit-brand">{name}</p>
+          <p>{line}</p>
+        </div>
+      )
+    }
+  </div>
+</footer>

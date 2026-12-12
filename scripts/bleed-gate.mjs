@@ -25,7 +25,7 @@ function walk(dir, out = []) {
 
 function isMarketing(file) {
   const rel = path.relative(dist, file).split(path.sep).join('/');
-  if (rel.startsWith('sample/') || rel.startsWith('sites/') || rel.startsWith('work/')) return false;
+  if (rel.startsWith('sample/') || rel.startsWith('sites/') || rel.startsWith('work/') || rel.startsWith('kit/')) return false;
   if (rel.startsWith('og-card')) return false;
   return true;
 }

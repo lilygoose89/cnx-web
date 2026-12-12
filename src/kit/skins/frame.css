@@ -1,0 +1,22 @@
+/* Frame skin. A style-less wireframe. One generic family, square corners, solid hairlines. */
+[data-skin='frame'] {
+  --font-heading: sans-serif;
+  --font-body: sans-serif;
+  --color-dark: #222;
+  --color-bg: #fff;
+  --color-highlight: #fff;
+  --color-ink-mid: #444;
+  --color-ink-light: #666;
+  --color-white: #fff;
+  --paper-2: #f3f3f3;
+  --color-border: #222;
+  --hair: 1px solid #222;
+  --edge: 1px solid #222;
+  --heavy: 1px solid #222;
+  --radius-tactile: 0;
+  --color-primary: #222;
+  --color-primary-dark: #111;
+  --color-primary-light: #555;
+  --color-accent: #222;
+  --color-accent-dark: #111;
+}

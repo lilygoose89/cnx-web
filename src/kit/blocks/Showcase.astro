@@ -1,0 +1,30 @@
+---
+/** job: Showcase */
+import Photo from './Photo.astro';
+
+interface Shot { src?: string; alt: string; }
+interface Props {
+  variant?: 'grid' | 'feature' | 'compare';
+  heading: string;
+  shots: Shot[];
+}
+const { variant = 'grid', heading, shots } = Astro.props;
+---
+
+<section class="kit-block">
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    {variant === 'feature' ? (
+      <Photo src={shots[0]?.src} alt={shots[0]?.alt || heading} />
+    ) : (
+      <div class="kit-split">
+        {shots.map((shot) => (
+          <figure>
+            <Photo src={shot.src} alt={shot.alt} />
+            {variant === 'compare' && <figcaption>{shot.alt}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

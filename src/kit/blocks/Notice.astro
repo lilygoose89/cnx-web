@@ -1,0 +1,12 @@
+---
+/** job: Notice bar */
+interface Props {
+  variant?: 'bar' | 'inline';
+  text: string;
+}
+const { variant = 'bar', text } = Astro.props;
+---
+
+<div class:list={['kit-block', variant === 'bar' ? 'kit-notice' : 'kit-tint']}>
+  <div class="kit-wrap"><p>{text}</p></div>
+</div>

@@ -1,0 +1,49 @@
+---
+/** job: Social proof */
+interface Quote { name: string; text: string; detail?: string; }
+interface Rating { source: string; score: string; count: string; }
+interface Result { value: string; label: string; }
+interface Props {
+  variant?: 'testimonial' | 'quote' | 'ratings' | 'press' | 'results';
+  quotes?: Quote[];
+  ratings?: Rating[];
+  names?: string[];
+  results?: Result[];
+}
+const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] } = Astro.props;
+---
+
+<section class="kit-block">
+  <div class="kit-wrap">
+    {variant === 'testimonial' && quotes[0] && (
+      <blockquote>
+        <p>{quotes[0].text}</p>
+        <p><strong>{quotes[0].name}</strong>{quotes[0].detail ? ` · ${quotes[0].detail}` : ''}</p>
+      </blockquote>
+    )}
+    {variant === 'quote' && quotes[0] && (
+      <blockquote>
+        <p>{quotes[0].text}</p>
+      </blockquote>
+    )}
+    {variant === 'ratings' && (
+      <ul class="kit-plain">
+        {ratings.map((item) => (
+          <li><span class="kit-stars" aria-hidden="true">★★★★★</span> {item.source} {item.score} · {item.count}</li>
+        ))}
+      </ul>
+    )}
+    {variant === 'press' && (
+      <ul class="kit-nav">
+        {names.map((name) => <li>{name}</li>)}
+      </ul>
+    )}
+    {variant === 'results' && (
+      <ul class="kit-cols kit-cols--3 kit-plain">
+        {results.map((item) => (
+          <li><strong>{item.value}</strong><br />{item.label}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

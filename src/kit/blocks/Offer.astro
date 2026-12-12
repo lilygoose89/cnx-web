@@ -1,0 +1,29 @@
+---
+/** job: Offer */
+interface Tier { name: string; price: string; lines: string[]; }
+interface Props {
+  variant?: 'tiers' | 'prices' | 'from';
+  heading: string;
+  items: Tier[];
+  anchor?: string;
+}
+const { variant = 'prices', heading, items, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <ul class="kit-plain">
+      {items.map((item) => (
+        <li>
+          <strong>{item.name}</strong> · {variant === 'from' ? `from ${item.price}` : item.price}
+          {variant !== 'from' && (
+            <ul class="kit-list">
+              {item.lines.map((line) => <li>{line}</li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

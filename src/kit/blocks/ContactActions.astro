@@ -1,0 +1,30 @@
+---
+/** job: Contact actions */
+interface Action { label: string; href: string; }
+interface Props {
+  variant?: 'channels' | 'platforms';
+  heading: string;
+  actions: Action[];
+  anchor?: string;
+}
+const { variant = 'channels', heading, actions, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    {variant === 'channels' && (
+      <div class="kit-split">
+        <div class="kit-qr"><span>QR</span></div>
+        <div class="kit-actions">
+          {actions.map((action) => <a class="kit-btn" href={action.href}>{action.label}</a>)}
+        </div>
+      </div>
+    )}
+    {variant === 'platforms' && (
+      <div class="kit-actions">
+        {actions.map((action) => <a class="kit-btn" href={action.href}>{action.label}</a>)}
+      </div>
+    )}
+  </div>
+</section>

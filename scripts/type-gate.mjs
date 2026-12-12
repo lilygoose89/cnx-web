@@ -18,6 +18,8 @@ const bad = [];
 function skip(rel) {
   return (
     rel === path.join('styles', 'pole.css') ||
+    rel.startsWith(`kit${path.sep}`) ||
+    rel.startsWith(`pages${path.sep}kit${path.sep}`) ||
     rel.startsWith(`pages${path.sep}sites${path.sep}`) ||
     rel === path.join('pages', 'build-tracker.astro')
   );

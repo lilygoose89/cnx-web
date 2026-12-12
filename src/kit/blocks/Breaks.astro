@@ -1,0 +1,29 @@
+---
+/** job: Breaks */
+import Photo from './Photo.astro';
+
+interface Props {
+  variant?: 'rule' | 'tint' | 'photo' | 'beside';
+  heading?: string;
+  text?: string;
+  photo?: string;
+  photoAlt?: string;
+}
+const { variant = 'rule', heading, text, photo, photoAlt = '' } = Astro.props;
+---
+
+{
+  variant === 'rule' ? (
+    <hr class="kit-rule" />
+  ) : (
+    <section class:list={['kit-block', variant === 'tint' && 'kit-tint']}>
+      <div class:list={['kit-wrap', variant === 'beside' && 'kit-split']}>
+        {variant !== 'tint' && <Photo src={photo} alt={photoAlt} />}
+        <div>
+          {heading && <h2>{heading}</h2>}
+          {text && <p>{text}</p>}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,39 @@
+---
+/** job: Menu */
+import Photo from './Photo.astro';
+
+interface Item { name: string; price: string; note?: string; tags?: string[]; }
+interface Group { name: string; items: Item[]; }
+interface Props {
+  variant?: 'list' | 'photo';
+  heading: string;
+  groups: Group[];
+  photo?: string;
+  photoAlt?: string;
+  anchor?: string;
+}
+const { variant = 'list', heading, groups, photo, photoAlt = '', anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class:list={['kit-wrap', variant === 'photo' && 'kit-split']}>
+    {variant === 'photo' && <Photo src={photo} alt={photoAlt} />}
+    <div>
+      <h2>{heading}</h2>
+      {groups.map((group) => (
+        <div>
+          <h3>{group.name}</h3>
+          <ul class="kit-plain">
+            {group.items.map((item) => (
+              <li>
+                <strong>{item.name}</strong> · {item.price}
+                {item.note ? ` — ${item.note}` : ''}
+                {item.tags?.length ? ` (${item.tags.join(', ')})` : ''}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

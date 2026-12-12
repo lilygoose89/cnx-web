@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KitShell from '../../kit/KitShell.astro';
+import { u } from '../../lib/url';
+import Header from '../../kit/blocks/Header.astro';
+import Footer from '../../kit/blocks/Footer.astro';
+import Hero from '../../kit/blocks/Hero.astro';
+import SocialProof from '../../kit/blocks/SocialProof.astro';
+import Benefits from '../../kit/blocks/Benefits.astro';
+import Offer from '../../kit/blocks/Offer.astro';
+import Menu from '../../kit/blocks/Menu.astro';
+import Treatments from '../../kit/blocks/Treatments.astro';
+import Schedule from '../../kit/blocks/Schedule.astro';
+import Rooms from '../../kit/blocks/Rooms.astro';
+import Process from '../../kit/blocks/Process.astro';
+import Showcase from '../../kit/blocks/Showcase.astro';
+import Story from '../../kit/blocks/Story.astro';
+import Fit from '../../kit/blocks/Fit.astro';
+import Credentials from '../../kit/blocks/Credentials.astro';
+import Cta from '../../kit/blocks/Cta.astro';
+import ContactActions from '../../kit/blocks/ContactActions.astro';
+import Visit from '../../kit/blocks/Visit.astro';
+import Faq from '../../kit/blocks/Faq.astro';
+import Notice from '../../kit/blocks/Notice.astro';
+import Language from '../../kit/blocks/Language.astro';
+import Form from '../../kit/blocks/Form.astro';
+import Breaks from '../../kit/blocks/Breaks.astro';
+
+const skins = ['frame', 'cnxweb', 'cafe'] as const;
+const asked = Astro.url.searchParams.get('skin');
+const skin = skins.find((item) => item === asked) ?? 'frame';
+const links = [
+  { label: 'Menu', href: '#visit' },
+  { label: 'Visit', href: '#visit' },
+  { label: 'Contact', href: '#contact' },
+];
+const quote = { name: 'Nok S.', text: 'The khao soi arrived hot, and the bill matched the board.', detail: 'Lunch, March' };
+const ratings = [
+  { source: 'Google', score: '4.8', count: '126 reviews' },
+  { source: 'TripAdvisor', score: '4.5', count: '40 reviews' },
+];
+const benefits = [
+  { title: 'One pot', text: 'The broth simmers from 06:00 and is finished by 14:30.' },
+  { title: 'Short walk', text: 'Four minutes from Chang Phuak Gate, on the north side.' },
+];
+const prices = [
+  { name: 'Bowl', price: '฿80 (~$2)', lines: ['Noodles, broth, and herbs'] },
+  { name: 'Set', price: '฿140 (~$4)', lines: ['Bowl plus iced tea'] },
+];
+const menu = [{ name: 'Bowls', items: [{ name: 'Khao soi', price: '฿80 (~$2)', note: 'Chicken', tags: ['contains gluten'] }] }];
+const treatments = [{ name: 'Thai massage', duration: '60 min', price: '฿500 (~$15)', text: 'Full body, on a floor mat, with light pressure.' }];
+const photo = '/kit/kit-cafe-room.webp';
+---
+
+<BaseLayout title={`Block library — ${skin} — CNXweb`} description="Unbranded blocks for assembling a client site. Example content.">
+  <KitShell skin={skin}>
+  <div class="kit-page">
+    <div class="kit-wrap kit-block">
+      <h1>Block library</h1>
+      <p>Each block is named for its job. Switch the skin to see the same structure in the wireframe, in CNXweb, or in the cafe demo.</p>
+      <p class="kit-actions">
+        {skins.map((item) => (
+          <a class:list={['kit-btn', item === skin && 'kit-btn--fill']} href={`${u('/kit/')}?skin=${item}`}>{item}</a>
+        ))}
+        <a class="kit-btn" href={u('/kit/templates/')}>Templates</a>
+      </p>
+    </div>
+
+    <h2 class="kit-wrap">Header — bar</h2>
+    <Header name="North Gate Kitchen" links={links} />
+    <h2 class="kit-wrap">Header — stack</h2>
+    <Header variant="stack" name="North Gate Kitchen" links={links} />
+
+    <h2 class="kit-wrap">Hero — big photo</h2>
+    <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    <h2 class="kit-wrap">Hero — photo and text</h2>
+    <Hero variant="split" name="North Gate Kitchen" line="A six-seat shop north of the old city wall." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    <h2 class="kit-wrap">Hero — text only</h2>
+    <Hero name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." />
+
+    <h2 class="kit-wrap">Social proof — testimonial</h2>
+    <SocialProof variant="testimonial" quotes={[quote]} />
+    <h2 class="kit-wrap">Social proof — pull quote</h2>
+    <SocialProof quotes={[quote]} />
+    <h2 class="kit-wrap">Social proof — ratings</h2>
+    <SocialProof variant="ratings" ratings={ratings} />
+    <h2 class="kit-wrap">Social proof — press</h2>
+    <SocialProof variant="press" names={['City News', 'Morning Table']} />
+    <h2 class="kit-wrap">Social proof — results</h2>
+    <SocialProof variant="results" results={[{ value: '126', label: 'Google reviews' }, { value: '4.8', label: 'Average score' }]} />
+
+    <h2 class="kit-wrap">Benefits — icon rows</h2>
+    <Benefits variant="icons" heading="Why people stop in" items={benefits} />
+    <h2 class="kit-wrap">Benefits — photo rows</h2>
+    <Benefits variant="rows" heading="Why people stop in" items={benefits.map((item) => ({ ...item, photo, photoAlt: 'Empty cafe tables' }))} />
+    <h2 class="kit-wrap">Benefits — compact list</h2>
+    <Benefits heading="Why people stop in" items={benefits} />
+
+    <h2 class="kit-wrap">Offer — tiers</h2>
+    <Offer variant="tiers" heading="Lunch" items={prices} />
+    <h2 class="kit-wrap">Offer — price list</h2>
+    <Offer heading="Lunch" items={prices} />
+    <h2 class="kit-wrap">Offer — from rates</h2>
+    <Offer variant="from" heading="Rooms" items={[{ name: 'Canal room', price: '฿1,200 (~$35)', lines: [] }]} />
+
+    <h2 class="kit-wrap">Menu — list</h2>
+    <Menu heading="Today" groups={menu} />
+    <h2 class="kit-wrap">Menu — with photo</h2>
+    <Menu variant="photo" heading="Today" groups={menu} photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
+
+    <h2 class="kit-wrap">Treatments — list</h2>
+    <Treatments heading="Treatments" items={treatments} />
+    <h2 class="kit-wrap">Treatments — rows</h2>
+    <Treatments variant="rows" heading="Treatments" items={treatments} />
+
+    <h2 class="kit-wrap">Schedule — dates</h2>
+    <Schedule heading="This week" rows={[{ when: 'Sat 14 Dec', what: 'Wheel class, 10:00–12:00' }]} />
+    <h2 class="kit-wrap">Schedule — week</h2>
+    <Schedule variant="week" heading="Weekly" rows={[{ when: 'Mon–Fri', what: 'Walks at 08:00' }]} />
+    <h2 class="kit-wrap">Schedule — itinerary</h2>
+    <Schedule variant="itinerary" heading="The walk" rows={[{ when: '08:00', what: 'Meet at Tha Phae Gate' }]} included={['Guide', 'Water']} bring={['Hat', 'Closed shoes']} meet="Tha Phae Gate, north side" size="8 people" />
+
+    <h2 class="kit-wrap">Rooms — units</h2>
+    <Rooms heading="Rooms" units={[{ name: 'Canal room', rate: '฿1,200 (~$35)', text: 'One double bed, fan, and a desk.' }]} />
+    <h2 class="kit-wrap">Rooms — amenities</h2>
+    <Rooms variant="amenities" heading="In the house" amenities={['Fan', 'Wifi', 'Cold shower']} />
+
+    <h2 class="kit-wrap">Process — stacked</h2>
+    <Process heading="How a visit works" steps={['Write on LINE.', 'We confirm a time.', 'You come at that time.']} />
+    <h2 class="kit-wrap">Process — inline</h2>
+    <Process variant="inline" heading="How a visit works" steps={['Write on LINE.', 'We confirm a time.', 'You come at that time.']} />
+
+    <h2 class="kit-wrap">Showcase — gallery</h2>
+    <Showcase heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }, { src: '/kit/kit-noodle-bowl.webp', alt: 'Noodle soup' }]} />
+    <h2 class="kit-wrap">Showcase — one photo</h2>
+    <Showcase variant="feature" heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }]} />
+    <h2 class="kit-wrap">Showcase — before and after</h2>
+    <Showcase variant="compare" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Before the herbs' }, { src: photo, alt: 'After the lunch rush, tables clear' }]} />
+
+    <h2 class="kit-wrap">Story — about</h2>
+    <Story heading="The shop" text="Mai opened the shop in 2019. She cooks. Her brother takes the orders." />
+    <h2 class="kit-wrap">Story — owner</h2>
+    <Story variant="owner" heading="Mai" text="She learned the broth from her aunt in Lamphun." people={[{ name: 'Mai Thong', role: 'Owner and cook', text: 'English and Thai. In the shop Tue–Sun.' }]} />
+    <h2 class="kit-wrap">Story — team</h2>
+    <Story variant="team" heading="Who is here" text="Two people run the room." people={[{ name: 'Mai Thong', role: 'Cook', text: 'Thai and English.' }, { name: 'Anan Thong', role: 'Front', text: 'Thai and English.' }]} />
+
+    <h2 class="kit-wrap">Fit — split</h2>
+    <Fit heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
+    <h2 class="kit-wrap">Fit — stacked</h2>
+    <Fit variant="stack" heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
+
+    <h2 class="kit-wrap">Credentials — list</h2>
+    <Credentials heading="On the wall" items={['Chiang Mai municipality shop license', 'Food safety check, March 2026']} />
+    <h2 class="kit-wrap">Credentials — row</h2>
+    <Credentials variant="row" heading="On the wall" items={['Shop license', 'Food safety check', 'Cash and transfer']} />
+
+    <h2 class="kit-wrap">CTA — band</h2>
+    <Cta heading="Come for lunch" text="Last order is 14:15." label="See hours" />
+    <h2 class="kit-wrap">CTA — inline</h2>
+    <Cta variant="inline" heading="Come for lunch" text="Last order is 14:15." label="See hours" />
+    <h2 class="kit-wrap">CTA — sticky</h2>
+    <Cta variant="sticky" heading="Message us" text="LINE is the fastest reply." label="LINE" />
+
+    <h2 class="kit-wrap">Contact actions — channels</h2>
+    <ContactActions heading="Reach the shop" actions={[{ label: 'LINE', href: '#contact' }, { label: 'WhatsApp', href: '#contact' }, { label: 'Messenger', href: '#contact' }, { label: '053 000 221', href: 'tel:+6653000221' }]} />
+    <h2 class="kit-wrap">Contact actions — platforms</h2>
+    <ContactActions variant="platforms" heading="Order or book" actions={[{ label: 'Grab', href: '#contact' }, { label: 'LINE MAN', href: '#contact' }, { label: 'foodpanda', href: '#contact' }, { label: 'Fresha', href: '#contact' }]} />
+
+    <h2 class="kit-wrap">Visit — hours and map</h2>
+    <Visit heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
+    <h2 class="kit-wrap">Visit — nearby</h2>
+    <Visit variant="nearby" heading="Around the shop" hours={['Tue–Sun 11:00–14:30']} address="18 Chang Phuak, Chiang Mai" nearby={['Chang Phuak Gate, 4 minutes on foot', 'Wat Lok Molee, 8 minutes on foot']} />
+
+    <h2 class="kit-wrap">FAQ — stacked</h2>
+    <Faq heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Do you take a late table?', a: 'Last order is 14:15.' }] }]} />
+    <h2 class="kit-wrap">FAQ — columns</h2>
+    <Faq variant="columns" heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Are you open Monday?', a: 'No. Tuesday is the next lunch.' }] }, { name: 'Payment', items: [{ q: 'Do you take a card?', a: 'Cash and Thai bank transfer.' }] }]} />
+
+    <h2 class="kit-wrap">Notice — bar</h2>
+    <Notice text="Closed 13–15 April for Songkran. We reopen 16 April at 11:00." />
+    <h2 class="kit-wrap">Notice — inline</h2>
+    <Notice variant="inline" text="The Tuesday special is chicken khao soi, ฿80 (~$2)." />
+
+    <h2 class="kit-wrap">Language — buttons</h2>
+    <Language />
+    <h2 class="kit-wrap">Language — text</h2>
+    <Language variant="text" />
+
+    <h2 class="kit-wrap">Contact form — short</h2>
+    <Form heading="Write to the shop" />
+    <h2 class="kit-wrap">Contact form — with a note</h2>
+    <Form id="note" variant="note" heading="Write to the shop" note="We reply on LINE the same day, between 11:00 and 14:30." />
+
+    <h2 class="kit-wrap">Break — rule</h2>
+    <Breaks />
+    <h2 class="kit-wrap">Break — tint</h2>
+    <Breaks variant="tint" heading="A pause" text="The next section is a different kind of information." />
+    <h2 class="kit-wrap">Break — photo</h2>
+    <Breaks variant="photo" heading="The room at 11:00" text="Landscape only. A portrait never gets cropped into this band." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    <h2 class="kit-wrap">Break — photo beside text</h2>
+    <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
+
+    <h2 class="kit-wrap">Footer — columns</h2>
+    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+    <h2 class="kit-wrap">Footer — line</h2>
+    <Footer variant="line" name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+  </div>
+  </KitShell>
+</BaseLayout>

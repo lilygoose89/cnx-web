@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import KitShell from '../../../kit/KitShell.astro';
+import Header from '../../../kit/blocks/Header.astro';
+import Hero from '../../../kit/blocks/Hero.astro';
+import Schedule from '../../../kit/blocks/Schedule.astro';
+import SocialProof from '../../../kit/blocks/SocialProof.astro';
+import Showcase from '../../../kit/blocks/Showcase.astro';
+import ContactActions from '../../../kit/blocks/ContactActions.astro';
+import Faq from '../../../kit/blocks/Faq.astro';
+import Footer from '../../../kit/blocks/Footer.astro';
+---
+
+<BaseLayout title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
+  <KitShell>
+    <Header name="Old Wall Walks" links={[{ label: 'Schedule', href: '#schedule' }, { label: 'Book', href: '#book' }, { label: 'FAQ', href: '#faq' }]} />
+    <Hero variant="text" name="Old Wall Walks" line="A two-hour walk along the north wall. Eight people, one guide, no temple tickets." />
+    <Schedule anchor="schedule" variant="itinerary" heading="Saturday walk" rows={[
+      { when: '08:00', what: 'Meet at Chang Phuak Gate, north side.' },
+      { when: '08:20', what: 'The moat, the corner bastion, and one market lane.' },
+      { when: '10:00', what: 'End at Wat Lok Molee. You leave from there.' },
+    ]} included={['A guide', 'Water', 'A printed map you keep']} bring={['Closed shoes', 'A hat', 'Cash for a drink']} meet="Chang Phuak Gate, north side" size="8 people" />
+    <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.9', count: '38 reviews' }, { source: 'GetYourGuide', score: '4.8', count: '22 reviews' }]} />
+    <Showcase variant="feature" heading="The courtyard stop" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty shaded courtyard with a wooden table' }]} />
+    <ContactActions anchor="book" variant="platforms" heading="Book the walk" actions={[{ label: 'Klook', href: '#book' }, { label: 'GetYourGuide', href: '#book' }, { label: 'Viator', href: '#book' }]} />
+    <Faq anchor="faq" heading="Before you book" groups={[
+      { name: 'The walk', items: [{ q: 'Is it step-free?', a: 'No. There are two short flights of steps at the bastion.' }, { q: 'What if it rains?', a: 'We walk in light rain. A storm moves the walk to the next morning at 08:00.' }] },
+      { name: 'Payment', items: [{ q: 'Can I pay the guide?', a: 'Pay on the platform when you book. The guide does not take cash for the walk.' }] },
+    ]} />
+    <Footer name="Old Wall Walks" line="Two hours, eight people, north wall." />
+  </KitShell>
+</BaseLayout>

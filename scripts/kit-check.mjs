@@ -1,0 +1,90 @@
+// Fails when a kit block breaks the assembly rules.
+// Scope is src/kit and src/pages/kit. The studio site is out of scope.
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const roots = ['src/kit', 'src/pages/kit'];
+const hits = [];
+const jobs = new Map();
+const generics = new Set(['sans-serif', 'serif', 'monospace', 'system-ui', 'inherit', 'initial']);
+
+async function files(dir, out = []) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await files(full, out);
+    else if (/\.(astro|css|md)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function namedFamilies(css) {
+  const found = new Set();
+  const re = /font-family:\s*([^;]+)/g;
+  let match;
+  while ((match = re.exec(css))) {
+    for (const part of match[1].split(',')) {
+      const name = part.trim().replace(/^['"]|['"]$/g, '');
+      if (!name || name.startsWith('var(') || generics.has(name)) continue;
+      found.add(name.replace(/ Thai$/, ''));
+    }
+  }
+  return found;
+}
+
+const list = [];
+for (const root of roots) list.push(...(await files(root)));
+
+for (const file of list) {
+  const rel = file.split(path.sep).join('/');
+  const text = await readFile(file, 'utf8');
+  const inSkin = rel.includes('/skins/');
+
+  if (/\sstyle=/.test(text)) hits.push(`${rel}: inline style attribute`);
+  if (/box-shadow\s*:/.test(text)) hits.push(`${rel}: box-shadow`);
+
+  const styleBlocks = [...text.matchAll(/<style[\s\S]*?<\/style>/g)].map((m) => m[0]);
+  const css = file.endsWith('.css') ? text : styleBlocks.join('\n');
+  if (!inSkin && /#[0-9a-fA-F]{3,8}\b|\brgb\(|\bhsl\(/.test(css)) {
+    hits.push(`${rel}: color literal outside a skin file`);
+  }
+
+  if (file.endsWith('.css') && /100vw|\.break-photo\b/.test(text)) {
+    hits.push(`${rel}: full-bleed photo`);
+  }
+
+  const job = text.match(/\/\*\*\s*job:\s*(.+?)\s*\*\//);
+  if (job) {
+    const name = job[1];
+    if (jobs.has(name)) hits.push(`${rel}: job "${name}" is already ${jobs.get(name)}`);
+    else jobs.set(name, rel);
+  }
+
+  if (inSkin && file.endsWith('.css')) {
+    const families = namedFamilies(text);
+    if (families.size > 2) hits.push(`${rel}: ${families.size} font families (${[...families].join(', ')})`);
+  }
+
+  const kicker = /class="([^"]*\b(?:label|kicker|eyebrow)\b[^"]*)"/;
+  if (kicker.test(text) && /<(?:h1|h2|h3)\b/.test(text)) {
+    const className = text.match(kicker)?.[1] ?? '';
+    const whole = className.split(/\s+/).some((name) => /^(?:label|kicker|eyebrow)$/.test(name));
+    if (whole) hits.push(`${rel}: eyebrow or kicker class`);
+  }
+}
+
+for (const file of list.filter((item) => item.endsWith('.astro'))) {
+  const text = await readFile(file, 'utf8');
+  if (!text.includes('<img')) continue;
+  if (!text.includes('kit-wrap') && !text.includes('KitShell') && !file.endsWith('Photo.astro')) {
+    hits.push(`${file}: photo is not in the kit column`);
+  }
+}
+
+if (hits.length) {
+  console.error('kit-check: failed');
+  console.error(hits.join('\n'));
+  process.exit(1);
+}
+
+console.log(`kit-check: clean (${jobs.size} jobs)`);

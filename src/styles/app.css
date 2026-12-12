@@ -1,3 +1,4 @@
+@import '../kit/skins/cnxweb.css';
 /*
  * CNX Web — design draft
  * Tokens copied from the live CNXlocal stylesheet (22 Nov 2026):
@@ -5,84 +6,6 @@
  * Values are unchanged. What changed is which tokens the pages actually paint with.
  * See /build-tracker/ for the kept / changed / stripped notes.
  */
-
-:root {
-  --font-heading: "League Gothic", "IBM Plex Sans Thai", sans-serif;
-  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
-
-  --text-body: 18px;
-  --text-h1: clamp(2.25rem, 4.5vw, 4.5rem);
-  --text-h2: clamp(1.75rem, 2.6vw, 2.5rem);
-  --text-h3: 1.5rem;
-  --text-h4: 1.25rem;
-  --text-h5: 1.125rem;
-  --text-h6: 1rem;
-  --tracking-display: 0;
-  --tracking-label: 0.06em;
-
-  --color-primary: #057080;
-  --color-primary-dark: #044d57;
-  --color-primary-light: #3ab0bf;
-  --color-accent: #e8aa14;
-  --color-accent-dark: #d09a0f;
-  --color-highlight: #afe3c0;
-  --color-dark: #00272b;
-  --color-bg: #f5f0e8;
-  --color-white: #fff;
-  --color-ink-mid: #3a5a5e;
-  --color-ink-light: #557073;
-  --color-border: #00272b1a;
-  --color-error: #d64933;
-  --color-focus: var(--color-primary-light);
-  --color-season-cool: var(--color-primary);
-  --color-season-hot: var(--color-accent);
-  --color-season-wet: #95daac;
-  --highlighter: color-mix(in srgb, var(--color-accent) 60%, transparent);
-
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-
-  --container-400: 400px;
-  --container-420: 420px;
-  --container-540: 540px;
-  --container-640: 640px;
-  --container-760: 760px;
-  --container-800: 800px;
-  --container-900: 900px;
-  --container-960: 960px;
-  --container-1000: 1000px;
-  --container-1100: 1100px;
-  --container-1200: 1200px;
-  --container-1440: 1440px;
-
-  --spacing-sticky-offset: 6.25rem;
-  --radius-card: 2px 12px 2px 14px / 14px 2px 12px 2px;
-  --radius-organic: 30px 2px 30% 3px / 4px 10px 3px 30px;
-  --shadow-lift: 0 8px 28px #00272b21;
-  --shadow-raised: 3px 3px 8px color-mix(in srgb, #00272b 30%, transparent);
-  --btn-shadow: 2px 2px 0 #00272b;
-  --btn-shadow-hover: 1px 1px 0 #00272b;
-  --btn-shadow-press: none;
-  --radius-tactile: 10px;
-  --motion-fast: 0.15s;
-  --motion-base: 0.2s;
-  --motion-slow: 0.3s;
-  --hero-pad: 4rem;
-}
-
-@media (min-width: 48rem) {
-  :root {
-    --hero-pad: 5rem;
-  }
-}
 
 *,
 *::before,
@@ -1821,15 +1744,6 @@ legend {
  * Recipes. Section names match /build-tracker/.
  * --heavy: unused this pass.
  */
-:root {
-  --hair: 1px solid #00272b1a;
-  --edge: 1px solid #00272b;
-  --paper-2: #ebe4d8;
-  --label-size: 0.75rem;
-  --space: 1.25rem;
-  --heavy: 2px solid #00272b;
-}
-
 /* S3 Content */
 .label {
   font-family: var(--font-heading);

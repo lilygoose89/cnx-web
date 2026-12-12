@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import KitShell from '../../../kit/KitShell.astro';
+import Header from '../../../kit/blocks/Header.astro';
+import Hero from '../../../kit/blocks/Hero.astro';
+import Rooms from '../../../kit/blocks/Rooms.astro';
+import Showcase from '../../../kit/blocks/Showcase.astro';
+import Visit from '../../../kit/blocks/Visit.astro';
+import ContactActions from '../../../kit/blocks/ContactActions.astro';
+import Cta from '../../../kit/blocks/Cta.astro';
+import Footer from '../../../kit/blocks/Footer.astro';
+---
+
+<BaseLayout title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
+  <KitShell>
+    <Header name="Canal House Rooms" links={[{ label: 'Rooms', href: '#rooms' }, { label: 'Nearby', href: '#nearby' }, { label: 'Ask', href: '#ask' }]} />
+    <Hero variant="photo" name="Canal House Rooms" line="Three rooms in a family house by the north moat. No front desk. Write before you come." photo="/kit/kit-guest-room.webp" photoAlt="An empty guest bedroom with a made bed" />
+    <Rooms anchor="rooms" heading="Rooms" units={[
+      { name: 'Canal room', rate: '฿1,200 (~$35) a night', text: 'One double bed, a fan, and a window onto the lane.' },
+      { name: 'Garden room', rate: '฿1,400 (~$41) a night', text: 'One double bed and a small desk. The window faces the courtyard.' },
+    ]} />
+    <Rooms variant="amenities" heading="In the house" amenities={['Fan in every room', 'Wifi', 'Cold shower', 'No breakfast', 'Shoes off upstairs']} />
+    <Showcase variant="feature" heading="The courtyard" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard with a wooden table' }]} />
+    <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
+    <ContactActions anchor="ask" variant="platforms" heading="Book on a platform" actions={[{ label: 'Airbnb', href: '#ask' }, { label: 'Booking.com', href: '#ask' }, { label: 'Agoda', href: '#ask' }]} />
+    <Cta variant="inline" heading="Or ask the house" text="A direct note on LINE is for dates the platforms do not show. There is no booking engine on this page." label="Write on LINE" href="#ask" />
+    <Footer name="Canal House Rooms" line="Three rooms by the north moat." />
+  </KitShell>
+</BaseLayout>

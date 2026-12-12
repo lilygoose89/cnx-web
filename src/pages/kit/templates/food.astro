@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import KitShell from '../../../kit/KitShell.astro';
+import Header from '../../../kit/blocks/Header.astro';
+import Hero from '../../../kit/blocks/Hero.astro';
+import Story from '../../../kit/blocks/Story.astro';
+import Menu from '../../../kit/blocks/Menu.astro';
+import Benefits from '../../../kit/blocks/Benefits.astro';
+import SocialProof from '../../../kit/blocks/SocialProof.astro';
+import Showcase from '../../../kit/blocks/Showcase.astro';
+import ContactActions from '../../../kit/blocks/ContactActions.astro';
+import Visit from '../../../kit/blocks/Visit.astro';
+import Footer from '../../../kit/blocks/Footer.astro';
+
+const groups = [
+  {
+    name: 'Bowls',
+    items: [
+      { name: 'Chicken khao soi', price: '฿80 (~$2)', note: 'Egg noodles, coconut curry, pickled mustard', tags: ['contains gluten'] },
+      { name: 'Tofu khao soi', price: '฿80 (~$2)', note: 'Same broth, fried tofu', tags: ['vegetarian'] },
+    ],
+  },
+  {
+    name: 'Sides',
+    items: [
+      { name: 'Iced tea', price: '฿30 (~$1)' },
+      { name: 'Sticky rice', price: '฿20 (~$1)' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
+  <KitShell>
+    <Header name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'Order', href: '#order' }]} />
+    <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi from 11:00 to 14:30. Closed Tuesday." photo="/kit/kit-cafe-room.webp" photoAlt="Empty wooden tables in a small cafe" />
+    <Story heading="A six-seat shop" text="Mai cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and the board on the wall is the whole menu." />
+    <Menu anchor="menu" heading="On the board" groups={groups} />
+    <Benefits heading="Today" items={[{ title: 'Tuesday is closed', text: 'The pot is washed and the next lunch is Wednesday at 11:00.' }, { title: 'Last order 14:15', text: 'The kitchen stops when the broth is gone, and never later than 14:15.' }]} />
+    <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.8', count: '126 reviews' }, { source: 'Facebook', score: '4.7', count: '54 reviews' }]} />
+    <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Chicken noodle soup in a bowl' }]} />
+    <ContactActions anchor="order" variant="platforms" heading="Delivery" actions={[{ label: 'Grab', href: '#visit' }, { label: 'LINE MAN', href: '#visit' }, { label: 'foodpanda', href: '#visit' }]} />
+    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" />
+    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+  </KitShell>
+</BaseLayout>

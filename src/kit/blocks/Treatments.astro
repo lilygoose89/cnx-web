@@ -1,0 +1,26 @@
+---
+/** job: Treatments */
+interface Item { name: string; duration: string; price: string; text: string; }
+interface Props {
+  variant?: 'list' | 'rows';
+  heading: string;
+  items: Item[];
+  anchor?: string;
+}
+const { variant = 'list', heading, items, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <ul class:list={['kit-plain', variant === 'rows' && 'kit-cols kit-cols--2']}>
+      {items.map((item) => (
+        <li>
+          <h3>{item.name}</h3>
+          <p>{item.duration} · {item.price}</p>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

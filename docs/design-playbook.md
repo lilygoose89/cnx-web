@@ -54,6 +54,8 @@ Never use the same break twice in a row. Every break recipe owns its own vertica
 
 Home is an editorial menu. It is not the offer page. The free website is the offer. Portfolio shows the work. Packages is the price page, downstream of the offer. Tiers are hairline rows, with what is included and what is not. A short numbered launch sits under them. The FAQ is grouped by topic. How we build is the checks. Contact is LINE, then hi@cnxlocal.com.
 
+The block library at `/kit/` is a separate, unbranded kit for assembling client sites. Its names are in `docs/block-library.md`. It is preview only. Studio pages do not use those blocks.
+
 ## Typography
 
 Two families only. Headings are League Gothic. Body is IBM Plex Sans, with IBM Plex Sans Thai as the script fallback. A hosted client site may keep its own type. CNXweb pages may not.
