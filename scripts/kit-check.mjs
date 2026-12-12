@@ -167,6 +167,11 @@ for (let i = 0; i < siteNames.length; i++) {
   const nav = block.match(/nav: \[([\s\S]*?)\],/)?.[1] ?? '';
   const hrefs = [...nav.matchAll(/href: '([^']+)'/g)].map((match) => match[1]);
   if (hrefs.length > 5) hits.push(`${name}: nav has ${hrefs.length} items (max 5)`);
+  const actionLabel = block.match(/action:\s*\{[\s\S]*?label:\s*'([^']+)'/)?.[1];
+  const navLabels = [...nav.matchAll(/label:\s*'([^']+)'/g)].map((match) => match[1]);
+  if (actionLabel && navLabels.some((label) => label.toLowerCase() === actionLabel.toLowerCase())) {
+    hits.push(`${name}: nav repeats the header action ${actionLabel}`);
+  }
   const page = await readFile(`src/pages/kit/templates/${name}/index.astro`, 'utf8');
   if (!page.includes(`placed('${name}')`)) hits.push(`${name}: nav is not taken from the site decision`);
   const tier = block.match(/tier: '([^']+)'/)?.[1];

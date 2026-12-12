@@ -1,0 +1,24 @@
+---
+/** job: Listings */
+interface Home { title: string; area: string; type: string; price: string; size: string; lease: string; status: string; available: string; beds?: string; baths?: string; furnished?: string; desks?: string; rooms?: string; }
+interface Props { heading: string; items: Home[]; }
+const { heading, items } = Astro.props;
+---
+
+<section class="kit-block">
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <ul class="kit-plain kit-rows">
+      {items.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.area} · {item.type} · {item.status}</p>
+          <p>{item.price} · {item.size} · lease {item.lease}</p>
+          <p>Available from {item.available}</p>
+          {item.beds && <p>{item.beds} beds · {item.baths} baths · {item.furnished}</p>}
+          {item.desks && <p>{item.desks} desks · {item.rooms} meeting rooms</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

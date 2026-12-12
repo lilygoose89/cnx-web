@@ -6,13 +6,13 @@ import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
 import Story from '../../../../kit/blocks/Story.astro';
 import Visit from '../../../../kit/blocks/Visit.astro';
-import Footer from '../../../../kit/blocks/Footer.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
 const bar = placed('food');
 ---
 
-<KitPage skin="cafe" recipe={recipe} ogImage="/kit/kit-khao-soi.webp" favicon="/kit/marks/food.svg" title="Example — About — North Gate Kitchen — CNXweb" description="Who cooks lunch at North Gate Kitchen.">
+<KitPage site="food" skin="cafe" recipe={recipe} ogImage="/kit/kit-khao-soi.webp" favicon="/kit/marks/food.svg" title="Example — About — North Gate Kitchen — CNXweb" description="Who cooks lunch at North Gate Kitchen.">
   <Header name="North Gate Kitchen" links={bar.links} action={bar.action} />
-  <Story heading="The lunch service" text="Mae has cooked the lunch service here since 2009. The board is the menu. There is one sitting, and it ends when the pots are empty." />
+  <Story level={1} heading="Mae Chaichana, who cooks the lunch" text="Mae has cooked the lunch service here since 2009. The board is the menu. There is one sitting, and it ends when the pots are empty." languages={decisions.food.languagesSpoken} />
   <Visit variant="google" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" thai="18 ซอยช้างเผือก 2 เชียงใหม่" parking="Scooters stop in front of the shop. There is no car park." />
-  <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={bar.columns} privacyHref={decisions.food.privacy} credit={decisions.food.credit} google={decisions.food.google} />
+  <SiteFooter site="food" />
 </KitPage>

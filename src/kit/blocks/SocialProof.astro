@@ -45,7 +45,7 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
           );
         })}
       </ul>
-      {ratings.some((item) => item.source === 'Google') && <p class="kit-attr">Ratings from Google.</p>}
+      {[...new Set(ratings.map((item) => item.source))].map((source) => <p>Ratings from {source}.</p>)}
       </>
     )}
     {variant === 'press' && (

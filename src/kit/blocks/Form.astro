@@ -1,46 +1,80 @@
 ---
-/** job: Contact form */
+/** job: Contact form. Renders only when endpoint is set. */
+interface Channel { label: string; href: string }
 interface Props {
   variant?: 'fields' | 'success' | 'error' | 'short' | 'note';
   heading: string;
   note?: string;
   id?: string;
+  endpoint?: string;
+  channels?: Channel[];
+  replyChannels?: readonly string[];
+  jobTypes?: string[];
 }
-const { variant = 'fields', heading, note, id = 'kit' } = Astro.props;
-const showForm = variant === 'fields' || variant === 'short' || variant === 'error' || variant === 'note';
+const { variant = 'fields', heading, note, id = 'kit', endpoint = '', channels = [], replyChannels = ['Email', 'WhatsApp', 'Messenger', 'LINE', 'Phone'], jobTypes = [] } = Astro.props;
+const showQuote = Boolean(endpoint) && variant === 'quote';
+const showForm = Boolean(endpoint) && (variant === 'fields' || variant === 'short' || variant === 'error' || variant === 'note');
 ---
 
 <section class="kit-block">
   <div class="kit-wrap">
-    <h2>{heading}</h2>
-    {variant === 'note' && note && <p>{note}</p>}
-    {variant === 'success' && <p>We have your message. We will reply on the channel you chose.</p>}
-    {variant === 'error' && <p>That did not send. Check your name, how to reach you, and the consent box, then try again.</p>}
-    {showForm && variant !== 'error' && (
-      <form class="kit-form" method="post" action="#contact">
-        <label class="form-label" for={`${id}-name`}>Name</label>
-        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
-        <label class="form-label" for={`${id}-reply`}>How should we reply</label>
-        <input id={`${id}-reply`} name="reply" type="text" required />
-        <p class="kit-attr">Email, WhatsApp, Messenger, LINE, or phone.</p>
-        <label class="form-label" for={`${id}-message`}>Message</label>
-        <textarea id={`${id}-message`} name="message" rows="4" required></textarea>
-        <label class="form-label"><input type="checkbox" name="consent" required /> I agree you may use this message to reply, and I can ask you to delete it.</label>
-        <button class="kit-btn kit-btn--fill" type="submit">Send the message</button>
-      </form>
-    )}
-    {variant === 'error' && (
-      <form class="kit-form" method="post" action="#contact">
-        <label class="form-label" for={`${id}-name`}>Name</label>
-        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
-        <label class="form-label" for={`${id}-reply`}>How should we reply</label>
-        <input id={`${id}-reply`} name="reply" type="text" required />
-        <p class="kit-attr">Email, WhatsApp, Messenger, LINE, or phone.</p>
-        <label class="form-label" for={`${id}-message`}>Message</label>
-        <textarea id={`${id}-message`} name="message" rows="4" required></textarea>
-        <label class="form-label"><input type="checkbox" name="consent" required /> I agree you may use this message to reply, and I can ask you to delete it.</label>
-        <button class="kit-btn kit-btn--fill" type="submit">Send the message</button>
-      </form>
-    )}
+    <div class="kit-form-col">
+      <h2>{heading}</h2>
+      {variant === 'note' && note && <p>{note}</p>}
+      {variant === 'success' && <p>We have your message. We will reply on the channel you chose.</p>}
+      {variant === 'error' && <p>That did not send. Check your name, how to reach you, and the consent box, then try again.</p>}
+      {showQuote ? (
+        <form class="kit-form" method="post" action={endpoint}>
+          <label class="kit-label" for={`${id}-job`}>Job type</label>
+          <select id={`${id}-job`} name="job" required>
+            <option value="">Choose a job</option>
+            {jobTypes.map((job) => <option value={job}>{job}</option>)}
+          </select>
+          <label class="kit-label" for={`${id}-area`}>Area or district</label>
+          <input id={`${id}-area`} name="area" type="text" />
+          <label class="kit-label" for={`${id}-date`}>Preferred date</label>
+          <input id={`${id}-date`} name="date" type="date" />
+          <label class="kit-label" for={`${id}-size`}>Size</label>
+          <input id={`${id}-size`} name="size" type="text" />
+          <label class="kit-label" for={`${id}-photos`}>Link to photos</label>
+          <input id={`${id}-photos`} name="photos" type="url" />
+          <label class="kit-label" for={`${id}-reply`}>How should we reply</label>
+          <input id={`${id}-reply`} name="reply" type="text" required />
+          <p>{replyChannels.join(', ')}.</p>
+          <label class="kit-label" for={`${id}-message`}>Message</label>
+          <textarea id={`${id}-message`} name="message" rows="4"></textarea>
+          <p class="kit-hp"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off" /></label></p>
+          <label class="kit-consent">
+            <input type="checkbox" name="consent" required />
+            <span>I agree you may use this message to reply, and I can ask you to delete it.</span>
+          </label>
+          <button class="kit-btn kit-btn--fill" type="submit">Send the request</button>
+        </form>
+      ) : showForm ? (
+        <form class="kit-form" method="post" action={endpoint}>
+          <label class="kit-label" for={`${id}-name`}>Name</label>
+          <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+          <label class="kit-label" for={`${id}-reply`}>How should we reply</label>
+          <input id={`${id}-reply`} name="reply" type="text" required />
+          <p>{replyChannels.join(', ')}.</p>
+          <label class="kit-label" for={`${id}-message`}>Message</label>
+          <textarea id={`${id}-message`} name="message" rows="4" required></textarea>
+          <p class="kit-hp">
+            <label>Company <input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <label class="kit-consent">
+            <input type="checkbox" name="consent" required />
+            <span>I agree you may use this message to reply, and I can ask you to delete it.</span>
+          </label>
+          <button class="kit-btn kit-btn--fill" type="submit">Send the message</button>
+        </form>
+      ) : (
+        channels.length > 0 && (
+          <div class="kit-actions">
+            {channels.map((channel) => <a class="kit-btn" href={channel.href}>{channel.label}</a>)}
+          </div>
+        )
+      )}
+    </div>
   </div>
 </section>

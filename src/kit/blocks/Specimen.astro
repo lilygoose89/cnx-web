@@ -4,8 +4,10 @@ interface Props {
   variant: string;
   id?: string;
   code?: string;
+  use?: string;
+  config?: string;
 }
-const { job, variant, id, code } = Astro.props;
+const { job, variant, id, code, use, config } = Astro.props;
 ---
 
 <div class:list={['kit-specimen', job && 'kit-job']}>
@@ -13,6 +15,8 @@ const { job, variant, id, code } = Astro.props;
     {job && <h2 id={id}>{job}</h2>}
     <p class="kit-variant">{variant}</p>
     {code && <p class="kit-id">{code}</p>}
+    {use && <p>Use when {use}</p>}
+    {config && <p>Config: {config}</p>}
   </div>
   <slot />
 </div>

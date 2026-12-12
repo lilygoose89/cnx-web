@@ -3,13 +3,13 @@ import '../../../../kit/fonts/desk.css';
 import { solo as recipe } from '../../../../kit/recipes';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
-import Footer from '../../../../kit/blocks/Footer.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
 import { u } from '../../../../lib/url';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('solo');
 ---
 
-<KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Page not found — Lantern Visa Desk — CNXweb" description="That page is not on Lantern Visa Desk.">
+<KitPage site="solo" skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Page not found — Lantern Visa Desk — CNXweb" description="That page is not on Lantern Visa Desk.">
   <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} />
   <section class="kit-block">
     <div class="kit-wrap">
@@ -18,5 +18,5 @@ const bar = placed('solo');
       <p><a href={u('/kit/templates/solo/')}>Back to Lantern Visa Desk</a></p>
     </div>
   </section>
-  <Footer variant="line" name="Lantern Visa Desk" line="Page not found." privacyHref={decisions.solo.privacy} credit={decisions.solo.credit} google={decisions.solo.google} />
+  <SiteFooter site="solo" />
 </KitPage>

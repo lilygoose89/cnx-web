@@ -8,13 +8,15 @@ interface Props {
   units?: Unit[];
   amenities?: string[];
   anchor?: string;
+  level?: 1 | 2;
 }
-const { variant = 'units', heading, units = [], amenities = [], anchor } = Astro.props;
+const { variant = 'units', heading, units = [], amenities = [], anchor, level = 2 } = Astro.props;
+const Title = level === 1 ? 'h1' : 'h2';
 ---
 
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
-    <h2>{heading}</h2>
+    <Title>{heading}</Title>
     {variant === 'units' ? (
       <ul class="kit-plain kit-rows">
         {units.map((unit) => (

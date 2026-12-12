@@ -28,6 +28,7 @@ import Visit from '../../kit/blocks/Visit.astro';
 import Faq from '../../kit/blocks/Faq.astro';
 import Notice from '../../kit/blocks/Notice.astro';
 import Form from '../../kit/blocks/Form.astro';
+import Listings from '../../kit/blocks/Listings.astro';
 import { decisions } from '../../kit/decisions';
 import Breaks from '../../kit/blocks/Breaks.astro';
 import Specimen from '../../kit/blocks/Specimen.astro';
@@ -98,6 +99,7 @@ const photo = '/kit/kit-cafe-room.webp';
         <li><a href="#decisions">Site decisions</a></li>
         <li><a href="#form">Contact form</a></li>
         <li><a href="#breaks">Breaks</a></li>
+        <li><a href="#service-blocks">Service blocks</a></li>
         <li><a href="#footer">Footer</a></li>
       </ul>
     </nav>
@@ -111,7 +113,7 @@ const photo = '/kit/kit-cafe-room.webp';
         <p>The about page reuses blocks already in this library. A photo there is of an adult, or there is no photo. These examples use no photo.</p>
         {Object.entries(decisions).map(([name, site]) => (
           <div>
-            <h3>{name}</h3>
+            <h3>{site.name}</h3>
             <p>Nav: {site.nav.map((item) => item.label).join(', ')}. Primary action: {site.action.label}.</p>
             <p>{site.tier === 'free' ? 'Free. The footer credits CNXweb. There is no contact form.' : 'Basic. The footer does not credit CNXweb. The contact form is on the about page.'} {site.google ? 'Google is credited.' : 'Google is not credited.'}</p>
             <p>About: {site.about.join(', ')}.</p>
@@ -179,17 +181,12 @@ const photo = '/kit/kit-cafe-room.webp';
 
     </Specimen>
 
-    <Specimen job="Offer" id="offer" variant="stack, tiers" code="offer/tiers">
-    <Offer variant="tiers" heading="Lunch" items={prices} />
+    <Specimen job="Offer" id="offer" variant="plans" code="offer/plans" use="the customer pays on a repeating period, such as a membership, a school term, or a standing visit." config="plan, price, period, included, limits, trial, minimum, cancel">
+    <Offer variant="plans" heading="Studio membership" plans={[{ name: 'Drop-in', price: '฿400 (~$12)', period: 'per class', included: ['One mat', 'A towel'], limits: 'One class', cancel: 'No charge if you cancel before 18:00 the day before.' }, { name: 'Month', price: '฿2,800 (~$80)', period: 'per month', included: ['8 classes', 'A locker on class day'], limits: '8 classes in the month', trial: 'First class is ฿0', minimum: 'One month', cancel: 'Write before the next billing date. The current month is not refunded.' }]} />
     </Specimen>
 
     <Specimen variant="stack, prices" code="offer/prices">
     <Offer heading="Lunch" items={prices} />
-    </Specimen>
-
-    <Specimen variant="row, from" code="offer/from">
-    <Offer variant="from" heading="Rooms" items={[{ name: 'Canal room', price: '฿1,200 (~$35)', lines: [] }]} />
-
     </Specimen>
 
     <Specimen job="Menu" id="menu" variant="stack" code="menu/stack">
@@ -293,9 +290,8 @@ const photo = '/kit/kit-cafe-room.webp';
     <Cta variant="inline" heading="Come for lunch" text="Last order is 14:15." label="See hours" />
     </Specimen>
 
-    <Specimen variant="band, sticky" code="cta/sticky">
-    <Cta variant="sticky" heading="Message us" text="LINE is the fastest reply." label="LINE" />
-
+    <Specimen variant="sticky" code="chat/sticky">
+    <Chat variant="sticky" heading="Message the shop" actions={[{ label: 'LINE', href: exampleLinks.line }]} />
     </Specimen>
 
     <Specimen job="Practical info" id="practical" variant="stack, facts" code="practical/facts">
@@ -325,12 +321,12 @@ const photo = '/kit/kit-cafe-room.webp';
     <Book variant="stack" heading="Order or book" actions={[{ label: 'Klook', href: exampleLinks.klook }, { label: 'Viator', href: exampleLinks.viator }]} />
     </Specimen>
 
-    <Specimen job="Visit" id="visit" variant="split, map" code="visit/map">
-    <Visit heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
+    <Specimen job="Visit" id="visit" variant="split, owner" code="visit/owner">
+    <Visit variant="owner" heading="Visit" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
     </Specimen>
 
-    <Specimen variant="split, Google" code="visit/split-google">
-    <Visit variant="google" heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
+    <Specimen variant="split, embed" code="visit/embed">
+    <Visit variant="embed" heading="Visit" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
     </Specimen>
 
     <Specimen variant="split, nearby" code="visit/nearby">
@@ -357,17 +353,17 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen job="Contact form" id="form" variant="stack" code="form/stack">
-    <Form heading="Write to the shop" />
+    <Form heading="Write to the shop" endpoint="https://example.com/form-handler" />
     </Specimen>
 
     <Specimen variant="success" code="form/success">
     <Form variant="success" heading="Message sent" />
     </Specimen>
     <Specimen variant="error" code="form/error">
-    <Form id="err" variant="error" heading="Try again" />
+    <Form id="err" variant="error" heading="Try again" endpoint="https://example.com/form-handler" />
     </Specimen>
     <Specimen variant="stack, note" code="form/note">
-    <Form id="note" variant="note" heading="Write to the shop" note="We reply on the channel you chose, the same day, between 11:00 and 14:30." />
+    <Form id="note" variant="note" heading="Write to the shop" note="We reply on the channel you chose, the same day, between 11:00 and 14:30." endpoint="https://example.com/form-handler" />
 
     </Specimen>
 
@@ -387,6 +383,75 @@ const photo = '/kit/kit-cafe-room.webp';
     <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." />
 
     </Specimen>
+
+    <div id="service-blocks">
+    <Specimen job="Service blocks" id="quote" variant="request" code="quote/request" use="the price, or a yes or no, depends on the details of the job. Basic and Custom only. Never on a free site." config="form.endpoint, form.replyChannels, quote.jobTypes, honeypot">
+    <Form id="quote" variant="quote" heading="Ask for a move" endpoint="https://example.com/form-handler" jobTypes={['Apartment move', 'Office move', 'A single heavy item']} replyChannels={['Email', 'WhatsApp', 'Messenger', 'LINE', 'Phone']} />
+    </Specimen>
+
+    <Specimen variant="range" code="offer/range" use="there is no single fixed price." config="job, from, to, unit, included, raises, callout">
+    <Offer variant="range" heading="Moving" ranges={[{ job: 'Apartment move inside Chiang Mai', from: '฿8,000 (~$230)', to: '฿18,000 (~$520)', unit: 'per home', included: 'A truck, two movers, and stairs up to the third floor.', raises: 'A piano, or a building with no lift above the third floor.', callout: '฿500 (~$15) past the outer ring road.' }]} />
+    </Specimen>
+
+    <Specimen variant="prepare" code="practical/prepare" use="the visit fails if the customer does not bring it." config="item, need, note">
+    <PracticalInfo variant="prepare" heading="Bring to the visa check" prepare={[{ item: 'Passport', need: 'required', note: 'The original. A photo of the page is not enough.' }, { item: 'Photos', need: 'required', note: 'Two prints, 4 cm by 6 cm, taken in the last 6 months.' }, { item: 'Bank statement', need: 'optional', note: 'The last 3 months, if the form asks for funds.' }]} />
+    </Specimen>
+
+    <Specimen variant="team" code="story/team" use="more than one person does the work. A photo is of an adult, or there is no photo." config="name, role, qualifications, specialties, languages, bookingHref">
+    <Story variant="team" heading="The dentists" text="Two dentists share the clinic. You book a person, not the next open chair." people={[{ name: 'Dr. Anong Srisuk', role: 'Dentist', text: 'She has practiced in Chiang Mai since 2014.', qualifications: 'Chulalongkorn University, DDS, 2012', specialties: 'Fillings and crowns', languages: 'Thai and English', bookingHref: 'https://line.me/R/', bookingLabel: 'Book Anong on LINE' }, { name: 'Dr. Niran Wongsawat', role: 'Dentist', text: 'He sees new patients on weekday mornings.', qualifications: 'Chiang Mai University, DDS, 2016', specialties: 'Cleaning and gum care', languages: 'Thai and English', bookingHref: 'https://line.me/R/', bookingLabel: 'Book Niran on LINE' }]} />
+    </Specimen>
+
+    <Specimen variant="plans" code="offer/plans" use="the customer pays again on a period: a membership, a school term, or a standing visit." config="plan, price, period, included, limits, trial, minimum, cancel">
+    <Offer variant="plans" heading="Lane Yoga" plans={[{ name: 'Drop-in', price: '฿400 (~$12)', period: 'per class', included: ['A mat', 'A towel'], limits: 'One class', cancel: 'Cancel before 18:00 the day before, or the class is charged.' }, { name: 'Eight classes', price: '฿2,800 (~$80)', period: 'per month', included: ['8 classes in the month', 'A locker on class day'], limits: 'Unused classes do not roll over', trial: 'The first class is ฿0', minimum: 'One month', cancel: 'Write before the next billing date. The current month stays paid.' }]} />
+    </Specimen>
+
+    <Specimen variant="guarantee" code="practical/guarantee" use="the owner has a written guarantee or an insurance policy. If they do not, leave this block off the page." config="covered, duration, conditions, policy, claim">
+    <PracticalInfo variant="guarantee" heading="Goods in transit" guarantee={{ covered: 'Household goods while they are on our truck.', duration: 'From the pickup at your door until the last box is inside the new place.', conditions: 'The item is on the written inventory you sign before we load.', policy: 'Thai Sri Insurance, policy CM-2041.', claim: 'Write to us within 7 days, with photos of the damage and the inventory page.' }} />
+    </Specimen>
+
+    <Specimen variant="timetable" code="schedule/timetable" use="the same sessions repeat each week. Use schedule/week for a single line of opening hours." config="day, time, title, level, teacher, spaces, href">
+    <Schedule variant="timetable" heading="This week at Lane Yoga" rows={[{ day: 'Monday', time: '07:00–08:00', title: 'Vinyasa', level: 'All levels', teacher: 'Kwan', spaces: '12 spaces', href: 'https://line.me/R/' }, { day: 'Wednesday', time: '18:00–19:00', title: 'Slow flow', level: 'Beginner', teacher: 'Malee', spaces: '10 spaces', href: 'https://line.me/R/' }]} />
+    </Specimen>
+
+    <Specimen variant="urgent" code="practical/urgent" use="the business really answers after hours. If it does not, leave this block off the page." config="channel, hours, counts, surcharge">
+    <PracticalInfo variant="urgent" heading="After hours" urgent={{ channel: 'LINE, the same number as the daytime desk.', hours: '18:00–08:00, every day.', counts: 'A burst pipe, or no power to a fridge full of stock. A dripping tap waits until 09:00.', surcharge: '฿800 (~$23) on top of the daytime call-out.' }} />
+    </Specimen>
+
+    <Specimen variant="property" code="listings/property" use="the page lists homes for rent, or desks and rooms in a shared office." config="title, area, type, price, size, lease, status, available, beds, baths, furnished, desks, rooms">
+    <Listings heading="Places to rent" items={[{ title: 'Two bedrooms off Nimman Soi 9', area: 'Nimman', type: 'Apartment', price: '฿18,000 (~$520) a month', size: '68 m²', lease: '6 months', status: 'Available', available: '1 February 2027', beds: '2', baths: '1', furnished: 'Furnished' }, { title: 'A desk on the second floor', area: 'Old city, near Chang Phuak', type: 'Coworking', price: '฿3,500 (~$100) a month', size: 'One desk', lease: '1 month', status: 'Available', available: '15 December 2026', desks: '24', rooms: '2' }]} />
+    </Specimen>
+
+    <Specimen variant="steps" code="service/process" use="the customer needs to know what happens between the enquiry and the finished job." config="steps">
+    <Process heading="A house move" steps={['You send the rooms, the date, and a link to photos.', 'We reply with a range the same day.', 'On the day, two movers load the truck and you sign the inventory.', 'We unload at the new place and you check the list before we leave.']} />
+    </Specimen>
+
+    <Specimen variant="area" code="practical/area" use="the work is limited to some districts, or travel past a line costs more." config="areas, exclusions, travel">
+    <PracticalInfo variant="area" heading="Where the truck goes" items={['Chiang Mai city, from the old city out to the ring road.']} areas={['Nimman', 'The old city', 'Hang Dong']} exclusions={['No same-day trip to Bangkok.', 'No border runs.']} travel="Past the outer ring road, add ฿15 (~$0.40) per kilometer." />
+    </Specimen>
+
+    <section class="kit-block">
+      <div class="kit-wrap">
+        <h2>Category starter sets</h2>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Category</th><th>Start with</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Movers</td><td>quote/request, offer/range, service/process, practical/area, practical/guarantee</td></tr>
+            <tr><td>Home repair</td><td>quote/request, offer/range, practical/urgent, service/process, practical/area</td></tr>
+            <tr><td>Cleaners</td><td>quote/request, offer/range, practical/prepare, practical/area</td></tr>
+            <tr><td>Tutors and schools</td><td>schedule/timetable, offer/plans, story/team, practical/prepare</td></tr>
+            <tr><td>Clinics and dentists</td><td>story/team, schedule/timetable, practical/prepare, practical/guarantee, service/process</td></tr>
+            <tr><td>Real estate and rental agents</td><td>listings/property, practical/area, quote/request</td></tr>
+            <tr><td>Coworking</td><td>listings/property, offer/plans, schedule/timetable</td></tr>
+            <tr><td>Pet care</td><td>quote/request, offer/range, practical/prepare, practical/area</td></tr>
+            <tr><td>Visa and legal</td><td>quote/request, practical/prepare, service/process, offer/range</td></tr>
+            <tr><td>Yoga and fitness</td><td>schedule/timetable, offer/plans, story/team</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
 
     <Specimen job="Footer" id="footer" variant="row" code="footer/row">
     <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />

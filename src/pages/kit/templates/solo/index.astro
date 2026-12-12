@@ -13,27 +13,27 @@ import SocialProof from '../../../../kit/blocks/SocialProof.astro';
 import Process from '../../../../kit/blocks/Process.astro';
 import Cta from '../../../../kit/blocks/Cta.astro';
 import Faq from '../../../../kit/blocks/Faq.astro';
-import Footer from '../../../../kit/blocks/Footer.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('solo');
 ---
 
-<KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
+<KitPage site="solo" skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
     <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} />
-    <Hero variant="text" name="Lantern Visa Desk" line="Siri checks the form with you before you file it. One person, one desk, Chiang Mai." />
+    <Hero variant="text" name="Lantern Visa Desk" line="Mali Chaichana checks the form with you before you file it. One person, one desk, Chiang Mai." />
     <Offer anchor="services" heading="What the hour covers" items={[
       { name: 'Document check', price: '฿1,500 (~$44)', lines: ['One visa form, one hour, a written list of what is missing.'] },
-      { name: 'Filing appointment', price: '฿3,500 (~$100)', lines: ['The check, plus Siri goes with you to the appointment you already have.'] },
+      { name: 'Filing appointment', price: '฿3,500 (~$100)', lines: ['The check, plus Mali goes with you to the appointment you already have.'] },
     ]} />
     <Fit anchor="fit" heading="A good fit" yes={['You already have the appointment and want a second pair of eyes.', 'You want the meeting in English or Thai.']} no={['You need someone to get you an appointment.', 'You want legal advice. This is a form check, not a lawyer.']} />
-    <PracticalInfo variant="area" heading="Where Siri works" languages={['English', 'Thai']} items={['The desk is in the old city, near Chang Phuak Gate.', 'Chiang Mai city, and a call if you are already in Thailand.', 'Not a same-day trip to Bangkok or a border.']} />
+    <PracticalInfo variant="area" heading="Where Mali works" languages={['English', 'Thai']} items={['The desk is in the old city, near Chang Phuak Gate.', 'Chiang Mai city, and a call if you are already in Thailand.', 'Not a same-day trip to Bangkok or a border.']} />
     <Credentials heading="Credentials and languages" items={['Thai national ID and a Chiang Mai business registration', 'English and Thai', 'No embassy affiliation']} />
     <SocialProof variant="results" results={[{ value: '86', label: 'Forms checked in 2025' }, { value: '1', label: 'Person at the desk' }, { value: '2', label: 'Languages' }]} />
-    <Process heading="How a consult works" steps={['Send the form on LINE.', 'Siri replies with a time that week.', 'You meet for one hour at the desk, or on a call.']} />
+    <Process heading="How a consult works" steps={['Send the form on LINE.', 'Mali replies with a time that week.', 'You meet for one hour at the desk, or on a call.']} />
     <Cta anchor="write" heading="Ask for a time" text="Write the visa type and the date of your appointment." label="Write on LINE" href={exampleLinks.line} />
     <Faq anchor="faq" heading="Before you write" groups={[
       { name: 'Scope', items: [{ q: 'Do you file for me?', a: 'Only if you already have the appointment, and only on the filing visit.' }] },
       { name: 'Money', items: [{ q: 'When do I pay?', a: 'At the end of the hour, by transfer or cash. There is no deposit.' }] },
     ]} />
-    <Footer variant="line" name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." privacyHref={decisions.solo.privacy} credit={decisions.solo.credit} google={decisions.solo.google} />
+    <SiteFooter site="solo" />
 </KitPage>

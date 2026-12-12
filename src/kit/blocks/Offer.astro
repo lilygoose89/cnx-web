@@ -1,29 +1,73 @@
 ---
 /** job: Offer */
 interface Tier { name: string; price: string; lines: string[]; }
+interface Range { job: string; from: string; to: string; unit: string; included: string; raises: string; callout: string; }
+interface Plan { name: string; price: string; period: string; included: string[]; limits: string; trial?: string; minimum?: string; cancel: string; }
 interface Props {
-  variant?: 'tiers' | 'prices' | 'from';
+  variant?: 'tiers' | 'prices' | 'from' | 'range' | 'plans';
   heading: string;
-  items: Tier[];
+  items?: Tier[];
+  ranges?: Range[];
+  plans?: Plan[];
   anchor?: string;
 }
-const { variant = 'prices', heading, items, anchor } = Astro.props;
+const { variant = 'prices', heading, items = [], ranges = [], plans = [], anchor } = Astro.props;
 ---
 
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
-    <ul class="kit-plain kit-rows">
-      {items.map((item) => (
-        <li>
-          <strong>{item.name}</strong> · {variant === 'from' ? `from ${item.price}` : item.price}
-          {variant !== 'from' && (
+    {variant === 'range' ? (
+      <ul class="kit-plain kit-rows">
+        {ranges.map((item) => (
+          <li>
+            <h3>{item.job}</h3>
+            <p>{item.from}–{item.to} {item.unit}</p>
+            <p>Included: {item.included}</p>
+            <p>What raises the price: {item.raises}</p>
+            <p>Call-out fee: {item.callout}</p>
+          </li>
+        ))}
+      </ul>
+    ) : variant === 'plans' ? (
+      <ul class="kit-cols kit-cols--3 kit-plain">
+        {plans.map((item) => (
+          <li>
+            <h3>{item.name}</h3>
+            <p>{item.price} {item.period}</p>
+            <p>Included</p>
+            <ul class="kit-list">{item.included.map((line) => <li>{line}</li>)}</ul>
+            <p>Limit: {item.limits}</p>
+            {item.trial && <p>Trial: {item.trial}</p>}
+            {item.minimum && <p>Minimum: {item.minimum}</p>}
+            <p>Cancel: {item.cancel}</p>
+          </li>
+        ))}
+      </ul>
+    ) : variant === 'tiers' ? (
+      <ul class="kit-cols kit-cols--2 kit-plain">
+        {items.map((item) => (
+          <li>
+            <h3>{item.name}</h3>
+            <p>{item.price}</p>
+            <p>Included</p>
             <ul class="kit-list">
               {item.lines.map((line) => <li>{line}</li>)}
             </ul>
-          )}
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="kit-plain kit-rows">
+        {items.map((item) => (
+          <li>
+            <strong>{item.name}</strong> · {item.price}
+            <ul class="kit-list">
+              {item.lines.map((line) => <li>{line}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>

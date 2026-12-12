@@ -3,13 +3,13 @@ import '../../../../kit/fonts/cafe.css';
 import { food as recipe } from '../../../../kit/recipes';
 import KitPage from '../../../../kit/KitPage.astro';
 import Header from '../../../../kit/blocks/Header.astro';
-import Footer from '../../../../kit/blocks/Footer.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
 import { u } from '../../../../lib/url';
 import { decisions, placed } from '../../../../kit/decisions';
 const bar = placed('food');
 ---
 
-<KitPage skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — Privacy and terms — North Gate Kitchen — CNXweb" description="How North Gate Kitchen keeps the details you send.">
+<KitPage site="food" skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — Privacy and terms — North Gate Kitchen — CNXweb" description="How North Gate Kitchen keeps the details you send.">
   <Header name="North Gate Kitchen" links={bar.links} action={bar.action} />
   <section class="kit-block">
     <div class="kit-wrap">
@@ -21,5 +21,5 @@ const bar = placed('food');
       <p><a href={u('/kit/templates/food/')}>Back to North Gate Kitchen</a></p>
     </div>
   </section>
-  <Footer variant="line" name="North Gate Kitchen" line="Privacy and terms." privacyHref={decisions.food.privacy} credit={decisions.food.credit} google={decisions.food.google} />
+  <SiteFooter site="food" />
 </KitPage>

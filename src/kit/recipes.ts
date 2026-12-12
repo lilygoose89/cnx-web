@@ -13,7 +13,7 @@ export const food = [
   'showcase/single',
   'practical/payment',
   'book/row',
-  'visit/split-google',
+  'visit/embed',
   'footer/row',
 ] as const;
 
@@ -24,7 +24,7 @@ export const wellness = [
   'credentials/stack',
   'social-proof/testimonial',
   'cta/band',
-  'visit/map',
+  'visit/owner',
   'footer/row',
 ] as const;
 

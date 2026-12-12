@@ -1,27 +1,38 @@
 ---
 /** job: Schedule */
-interface Row { when: string; what: string; }
+interface Row { when: string; what: string; day?: string; time?: string; title?: string; level?: string; teacher?: string; spaces?: string; href?: string; }
 interface Props {
-  variant?: 'dates' | 'week' | 'itinerary';
+  variant?: 'dates' | 'week' | 'itinerary' | 'timetable';
   heading: string;
-  rows: Row[];
+  rows?: Row[];
   included?: string[];
   bring?: string[];
   meet?: string;
   size?: string;
   anchor?: string;
 }
-const { variant = 'dates', heading, rows, included = [], bring = [], meet, size, anchor } = Astro.props;
+const { variant = 'dates', heading, rows = [], included = [], bring = [], meet, size, anchor } = Astro.props;
 ---
 
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
+    {variant === 'timetable' ? (
+      <ul class="kit-plain kit-rows">
+        {rows.map((row) => (
+          <li>
+            <strong>{row.day} {row.time}.</strong> {row.title}. {row.level}. {row.teacher}. {row.spaces}.
+            {row.href && <a href={row.href}>Book</a>}
+          </li>
+        ))}
+      </ul>
+    ) : (
     <ul class="kit-plain kit-rows">
       {rows.map((row) => (
         <li><strong>{row.when}.</strong> {row.what}</li>
       ))}
     </ul>
+    )}
     {variant === 'itinerary' && (
       <div class="kit-split">
         <div>

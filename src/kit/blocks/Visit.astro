@@ -4,7 +4,7 @@ import { u } from '../../lib/url';
 import { mapsEmbedKey } from '../site-config';
 
 interface Props {
-  variant?: 'place' | 'nearby' | 'google';
+  variant?: 'place' | 'owner' | 'nearby' | 'google' | 'embed';
   heading: string;
   hours: string[];
   address: string;
@@ -30,12 +30,13 @@ const {
   mapsKey = mapsEmbedKey,
 } = Astro.props;
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-const embed = variant === 'google' && mapsKey && placeId
+const isEmbed = variant === 'google' || variant === 'embed';
+const embed = isEmbed && mapsKey && placeId
   ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(mapsKey)}&q=place_id:${encodeURIComponent(placeId)}`
   : '';
 ---
 
-<section class="kit-block" id={anchor} data-map={variant === 'google' ? 'google' : mapSrc ? 'osm' : 'none'}>
+<section class="kit-block" id={anchor} data-map={isEmbed ? 'google' : mapSrc ? 'osm' : 'none'}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
     <div class="kit-split">
@@ -46,7 +47,6 @@ const embed = variant === 'google' && mapsKey && placeId
         <p>{address}</p>
         {thai && <p>{thai}</p>}
         {parking && <p>{parking}</p>}
-        {variant === 'google' && <p class="kit-attr">Hours and address from Google Maps.</p>}
       </div>
       {
         variant === 'nearby' ? (
@@ -54,7 +54,7 @@ const embed = variant === 'google' && mapsKey && placeId
             <h3>Nearby</h3>
             <ul class="kit-list">{nearby.map((item) => <li>{item}</li>)}</ul>
           </div>
-        ) : variant === 'google' ? (
+        ) : isEmbed ? (
           <figure class="kit-map">
             {embed && <iframe class="kit-map-frame" title={`Map of ${address}`} src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
             <figcaption>
@@ -65,7 +65,6 @@ const embed = variant === 'google' && mapsKey && placeId
           <figure class="kit-map">
             {mapSrc && <img src={u(mapSrc)} alt={`Streets around ${address}`} width="720" height="400" />}
             <figcaption>
-              <a href={maps}>Open in Google Maps</a>
               {mapSrc && <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>}
             </figcaption>
           </figure>

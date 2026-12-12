@@ -5,10 +5,16 @@ import { u } from '../lib/url';
 export const decisions = {
   food: {
     tier: 'free',
+    name: 'North Gate Kitchen',
+    line: 'Chicken khao soi, north of the old city.',
+    channel: { label: 'LINE', href: exampleLinks.line },
+    address: '18 Chang Phuak Soi 2, Chiang Mai',
+    languagesSpoken: ['Thai', 'English'],
+    endpoint: '',
+    replyChannels: ['LINE', 'WhatsApp', 'Instagram'],
     nav: [
       { label: 'Menu', href: '#menu' },
       { label: 'Hours', href: '#visit' },
-      { label: 'Order', href: '#order' },
       { label: 'About', href: '/kit/templates/food/about/' },
     ],
     action: { label: 'Order', href: '#order' },
@@ -25,9 +31,15 @@ export const decisions = {
   },
   wellness: {
     tier: 'free',
+    name: 'Palm Lane Massage',
+    line: 'Two rooms, off Nimman.',
+    channel: { label: 'LINE', href: exampleLinks.line },
+    address: '42 Soi 9, Nimmanhaemin, Chiang Mai',
+    languagesSpoken: ['Thai', 'English'],
+    endpoint: '',
+    replyChannels: ['LINE'],
     nav: [
       { label: 'Treatments', href: '#treatments' },
-      { label: 'Book', href: '#book' },
       { label: 'Visit', href: '#visit' },
       { label: 'About', href: '/kit/templates/wellness/about/' },
     ],
@@ -45,9 +57,15 @@ export const decisions = {
   },
   experiences: {
     tier: 'free',
+    name: 'Old Wall Walks',
+    line: 'Two hours, eight people, north wall.',
+    channel: { label: 'Klook', href: exampleLinks.klook },
+    address: 'Chang Phuak Gate, Chiang Mai',
+    languagesSpoken: ['English', 'Thai'],
+    endpoint: '',
+    replyChannels: ['Klook'],
     nav: [
       { label: 'Schedule', href: '#schedule' },
-      { label: 'Book', href: '#book' },
       { label: 'FAQ', href: '#faq' },
       { label: 'About', href: '/kit/templates/experiences/about/' },
     ],
@@ -65,10 +83,16 @@ export const decisions = {
   },
   solo: {
     tier: 'basic',
+    name: 'Lantern Visa Desk',
+    line: 'One desk. Form checks, not legal advice.',
+    channel: { label: 'LINE', href: exampleLinks.line },
+    address: 'Old city, Chiang Mai',
+    languagesSpoken: ['English', 'Thai'],
+    endpoint: 'https://example.com/form-handler',
+    replyChannels: ['Email', 'WhatsApp', 'Messenger', 'LINE', 'Phone'],
     nav: [
       { label: 'Services', href: '#services' },
       { label: 'Fit', href: '#fit' },
-      { label: 'Write', href: '#write' },
       { label: 'About', href: '/kit/templates/solo/about/' },
     ],
     action: { label: 'Write', href: '#write' },
@@ -81,10 +105,16 @@ export const decisions = {
   },
   hospitality: {
     tier: 'free',
+    name: 'Canal House Rooms',
+    line: 'Three rooms by the north moat.',
+    channel: { label: 'LINE', href: exampleLinks.line },
+    address: '9 Soi Wat Lok Molee, Chiang Mai',
+    languagesSpoken: ['Thai', 'English'],
+    endpoint: '',
+    replyChannels: ['LINE'],
     nav: [
       { label: 'Rooms', href: '#rooms' },
       { label: 'Nearby', href: '#nearby' },
-      { label: 'Ask', href: '#ask' },
       { label: 'About', href: '/kit/templates/hospitality/about/' },
     ],
     action: { label: 'Ask', href: '#ask' },
@@ -101,7 +131,7 @@ export const decisions = {
   },
 } as const;
 
-type SiteName = keyof typeof decisions;
+export type SiteName = keyof typeof decisions;
 
 /** Same nav, action, and footer on every page of a template. Hash links point at the home page. */
 export function placed(site: SiteName) {
@@ -115,5 +145,6 @@ export function placed(site: SiteName) {
       title: column.title,
       links: column.links.map((link) => ({ label: link.label, href: href(link.href) })),
     })),
+    channel: entry.channel,
   };
 }

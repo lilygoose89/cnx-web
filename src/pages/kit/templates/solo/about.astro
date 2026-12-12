@@ -8,15 +8,15 @@ import Story from '../../../../kit/blocks/Story.astro';
 import Credentials from '../../../../kit/blocks/Credentials.astro';
 import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
 import Form from '../../../../kit/blocks/Form.astro';
-import Footer from '../../../../kit/blocks/Footer.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
 const bar = placed('solo');
 ---
 
-<KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — About — Lantern Visa Desk — CNXweb" description="Who checks the form at Lantern Visa Desk.">
+<KitPage site="solo" skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — About — Lantern Visa Desk — CNXweb" description="Who checks the form at Lantern Visa Desk.">
   <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} />
-  <Story heading="Siri" text="Siri checks the form with you before you file it. Languages spoken: English and Thai. This is a form check, not legal advice." />
+  <Story level={1} heading="Mali Chaichana, who runs the desk" text="Mali Chaichana checks the form with you before you file it. This is a form check, not legal advice." languages={decisions.solo.languagesSpoken} />
   <Credentials heading="Credentials" items={['Thai national ID and a Chiang Mai business registration', 'No embassy affiliation']} />
   <PracticalInfo variant="area" heading="Where this works" items={['The desk is in the old city.', 'A call if you are already in Thailand.']} />
-  <Form variant="note" heading="Write to the desk" note="A reply within two working days, on the channel you name." />
-  <Footer variant="line" name="Lantern Visa Desk" line="About the desk." privacyHref={decisions.solo.privacy} credit={decisions.solo.credit} google={decisions.solo.google} />
+  <Form variant="note" heading="Write to the desk" note="A reply within two working days, on the channel you name." endpoint={decisions.solo.endpoint} replyChannels={decisions.solo.replyChannels} channels={[{ label: 'LINE', href: 'https://line.me/R/' }]} />
+  <SiteFooter site="solo" />
 </KitPage>
