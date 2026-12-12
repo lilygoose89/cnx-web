@@ -3,11 +3,13 @@ interface Props {
   name: string;
   detail?: string;
   text?: string;
+  tags?: string[];
 }
-const { name, detail, text } = Astro.props;
+const { name, detail, text, tags = [] } = Astro.props;
 ---
 
 <li>
   <p><strong>{name}</strong>{detail ? ` · ${detail}` : ''}</p>
   {text && <p>{text}</p>}
+  {tags.length > 0 && <p>{tags.join(' · ')}</p>}
 </li>

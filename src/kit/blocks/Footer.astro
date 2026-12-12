@@ -1,5 +1,6 @@
 ---
 /** job: Footer */
+import { u } from '../../lib/url';
 interface Link { label: string; href: string }
 interface Col { title: string; links: Link[] }
 interface Props {
@@ -7,8 +8,9 @@ interface Props {
   name: string;
   line: string;
   columns?: Col[];
+  privacyHref?: string;
 }
-const { variant = 'columns', name, line } = Astro.props;
+const { variant = 'columns', name, line, privacyHref } = Astro.props;
 const columns = Astro.props.columns ?? [
   { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
   { title: 'Write', links: [{ label: 'LINE', href: '#contact' }, { label: 'Phone', href: '#contact' }] },
@@ -45,5 +47,6 @@ const columns = Astro.props.columns ?? [
         </div>
       )
     }
+    {privacyHref && <p><a href={privacyHref.startsWith('http') ? privacyHref : u(privacyHref)}>Privacy and terms</a></p>}
   </div>
 </footer>

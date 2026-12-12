@@ -1,0 +1,20 @@
+---
+import '../../../../kit/fonts/cafe.css';
+import { food as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+import { u } from '../../../../lib/url';
+---
+
+<KitPage skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — Page not found — North Gate Kitchen — CNXweb" description="That page is not on North Gate Kitchen.">
+  <Header name="North Gate Kitchen" links={[{ label: 'Home', href: u('/kit/templates/food/') }]} />
+  <section class="kit-block">
+    <div class="kit-wrap">
+      <h1>That page is not on this site.</h1>
+      <p>The address does not match a page here. The home page is the place to start.</p>
+      <p><a href={u('/kit/templates/food/')}>Back to North Gate Kitchen</a></p>
+    </div>
+  </section>
+  <Footer variant="line" name="North Gate Kitchen" line="Page not found." privacyHref="/kit/templates/food/privacy/" />
+</KitPage>

@@ -27,6 +27,7 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
       </blockquote>
     )}
     {variant === 'ratings' && (
+      <>
       <ul class="kit-plain">
         {ratings.map((item) => {
           const score = Number(item.score);
@@ -44,6 +45,8 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
           );
         })}
       </ul>
+      {ratings.some((item) => item.source === 'Google') && <p class="kit-attr">Ratings from Google.</p>}
+      </>
     )}
     {variant === 'press' && (
       <ul class="kit-nav">

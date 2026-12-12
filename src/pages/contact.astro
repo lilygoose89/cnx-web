@@ -6,19 +6,19 @@ import { u } from '../lib/url';
 
 <BaseLayout
   title="Contact — CNXweb"
-  description="Reach CNXweb on LINE, or email hi@cnxlocal.com."
+  description="Reach CNXweb on the channel you prefer: email, WhatsApp, Messenger, LINE, or phone."
 >
   <section class="section section--hero">
     <div class="section-inner stack stack--hero">
       <h1 class="hero-title">Write to us.</h1>
-      <p class="lead">LINE is the fastest way to reach us. You can also email <a href="mailto:hi@cnxlocal.com">hi@cnxlocal.com</a>.</p>
+      <p class="lead">Use the channel you prefer: email, WhatsApp, Messenger, LINE, or phone. Email is <a href="mailto:hi@cnxlocal.com">hi@cnxlocal.com</a>.</p>
       <EnquiryForm
         kind="contact"
         submit="Send"
         consent={`I agree that CNXweb may use this message to reply. <a href="${u('/privacy/')}">Privacy notice</a>.`}
         fields={[
           { id: 'name', name: 'name', label: 'Your name', autocomplete: 'name', required: true },
-          { id: 'reply', name: 'reply', label: 'How should we reply', required: true, help: 'LINE, WhatsApp, or email.' },
+          { id: 'reply', name: 'reply', label: 'How should we reply', required: true, help: 'Email, WhatsApp, Messenger, LINE, or phone.' },
           { id: 'email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', help: 'Optional. Used only as the reply-to address if you leave one.' },
           { id: 'message', name: 'message', label: 'Message', type: 'textarea', required: true },
         ]}

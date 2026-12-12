@@ -1,22 +1,22 @@
 ---
-import '../../../kit/fonts/desk.css';
-import { exampleLinks } from '../../../kit/example-links';
-import { solo as recipe } from '../../../kit/recipes';
-import KitPage from '../../../kit/KitPage.astro';
-import Header from '../../../kit/blocks/Header.astro';
-import Hero from '../../../kit/blocks/Hero.astro';
-import Offer from '../../../kit/blocks/Offer.astro';
-import Fit from '../../../kit/blocks/Fit.astro';
-import PracticalInfo from '../../../kit/blocks/PracticalInfo.astro';
-import Credentials from '../../../kit/blocks/Credentials.astro';
-import SocialProof from '../../../kit/blocks/SocialProof.astro';
-import Process from '../../../kit/blocks/Process.astro';
-import Cta from '../../../kit/blocks/Cta.astro';
-import Faq from '../../../kit/blocks/Faq.astro';
-import Footer from '../../../kit/blocks/Footer.astro';
+import '../../../../kit/fonts/desk.css';
+import { exampleLinks } from '../../../../kit/example-links';
+import { solo as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Hero from '../../../../kit/blocks/Hero.astro';
+import Offer from '../../../../kit/blocks/Offer.astro';
+import Fit from '../../../../kit/blocks/Fit.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Credentials from '../../../../kit/blocks/Credentials.astro';
+import SocialProof from '../../../../kit/blocks/SocialProof.astro';
+import Process from '../../../../kit/blocks/Process.astro';
+import Cta from '../../../../kit/blocks/Cta.astro';
+import Faq from '../../../../kit/blocks/Faq.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="desk" recipe={recipe} title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
+<KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Lantern Visa Desk — CNXweb" description="A one-person visa desk in Chiang Mai. Example site.">
     <Header name="Lantern Visa Desk" links={[{ label: 'Services', href: '#services' }, { label: 'Fit', href: '#fit' }, { label: 'Write', href: '#write' }]} />
     <Hero variant="text" name="Lantern Visa Desk" line="Siri checks the form with you before you file it. One person, one desk, Chiang Mai." />
     <Offer anchor="services" heading="What the hour covers" items={[
@@ -24,7 +24,7 @@ import Footer from '../../../kit/blocks/Footer.astro';
       { name: 'Filing appointment', price: '฿3,500 (~$100)', lines: ['The check, plus Siri goes with you to the appointment you already have.'] },
     ]} />
     <Fit anchor="fit" heading="A good fit" yes={['You already have the appointment and want a second pair of eyes.', 'You want the meeting in English or Thai.']} no={['You need someone to get you an appointment.', 'You want legal advice. This is a form check, not a lawyer.']} />
-    <PracticalInfo variant="area" heading="Where Siri works" items={['The desk is in the old city, near Chang Phuak Gate.', 'Chiang Mai city, and a call if you are already in Thailand.', 'Not a same-day trip to Bangkok or a border.']} />
+    <PracticalInfo variant="area" heading="Where Siri works" languages={['English', 'Thai']} items={['The desk is in the old city, near Chang Phuak Gate.', 'Chiang Mai city, and a call if you are already in Thailand.', 'Not a same-day trip to Bangkok or a border.']} />
     <Credentials heading="Credentials and languages" items={['Thai national ID and a Chiang Mai business registration', 'English and Thai', 'No embassy affiliation']} />
     <SocialProof variant="results" results={[{ value: '86', label: 'Forms checked in 2025' }, { value: '1', label: 'Person at the desk' }, { value: '2', label: 'Languages' }]} />
     <Process heading="How a consult works" steps={['Send the form on LINE.', 'Siri replies with a time that week.', 'You meet for one hour at the desk, or on a call.']} />
@@ -33,5 +33,5 @@ import Footer from '../../../kit/blocks/Footer.astro';
       { name: 'Scope', items: [{ q: 'Do you file for me?', a: 'Only if you already have the appointment, and only on the filing visit.' }] },
       { name: 'Money', items: [{ q: 'When do I pay?', a: 'At the end of the hour, by transfer or cash. There is no deposit.' }] },
     ]} />
-    <Footer variant="line" name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." />
+    <Footer variant="line" name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." privacyHref="/kit/templates/solo/privacy/" />
 </KitPage>

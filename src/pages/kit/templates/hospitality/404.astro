@@ -1,0 +1,20 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+import { u } from '../../../../lib/url';
+---
+
+<KitPage skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Page not found — Canal House Rooms — CNXweb" description="That page is not on Canal House Rooms.">
+  <Header name="Canal House Rooms" links={[{ label: 'Home', href: u('/kit/templates/hospitality/') }]} />
+  <section class="kit-block">
+    <div class="kit-wrap">
+      <h1>That page is not on this site.</h1>
+      <p>The address does not match a page here. The home page is the place to start.</p>
+      <p><a href={u('/kit/templates/hospitality/')}>Back to Canal House Rooms</a></p>
+    </div>
+  </section>
+  <Footer variant="line" name="Canal House Rooms" line="Page not found." privacyHref="/kit/templates/hospitality/privacy/" />
+</KitPage>

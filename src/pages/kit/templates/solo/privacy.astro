@@ -1,0 +1,23 @@
+---
+import '../../../../kit/fonts/desk.css';
+import { solo as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
+import { u } from '../../../../lib/url';
+---
+
+<KitPage skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Privacy and terms — Lantern Visa Desk — CNXweb" description="How Lantern Visa Desk keeps the details you send.">
+  <Header name="Lantern Visa Desk" links={[{ label: 'Home', href: u('/kit/templates/solo/') }]} />
+  <section class="kit-block">
+    <div class="kit-wrap">
+      <h1>Privacy and terms</h1>
+      <p>Lantern Visa Desk keeps the notes about a form check you send, and the contact detail you give, so we can reply. We do not sell those details.</p>
+      <p>We keep a message until the matter is finished, then we delete it. You can ask to see what you sent, or to have it deleted, on the same channel you used to write.</p>
+      <p>Google Maps, and any booking or delivery app linked from this site, keep their own records under their own terms. A rating on the site is shown with a Google credit. We do not copy review text onto the page.</p>
+      <p>This page is the notice for this shop. It is not a substitute for reading a platform’s own notice before you book or order there.</p>
+      <p><a href={u('/kit/templates/solo/')}>Back to Lantern Visa Desk</a></p>
+    </div>
+  </section>
+  <Footer variant="line" name="Lantern Visa Desk" line="Privacy and terms." privacyHref="/kit/templates/solo/privacy/" />
+</KitPage>

@@ -78,12 +78,13 @@ body.kit-site .kit {
   color: var(--color-ink-mid);
   margin: 0;
 }
-.kit-id {
-  margin: 0.1rem 0 0;
+.kit-id,
+.kit-attr {
+  margin: 0.15rem 0 0;
   font-size: 0.875rem;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--color-ink-light);
+  color: var(--color-ink-mid);
 }
 
 .kit h1,
@@ -185,10 +186,11 @@ body.kit-site .kit {
   text-underline-offset: 0.18em;
 }
 
-.kit-btn--fill {
+.kit a.kit-btn--fill,
+.kit button.kit-btn--fill {
   padding: 0.4rem 1rem;
   background: var(--btn-fill, var(--color-dark));
-  color: var(--btn-ink, var(--color-bg));
+  color: var(--on-primary, var(--color-bg));
   text-decoration: none;
 }
 

@@ -1,6 +1,7 @@
 /** Real destinations for example sites. Not client accounts. */
 export const exampleLinks = {
   line: 'https://line.me/R/',
+  instagram: 'https://www.instagram.com/',
   whatsapp: 'https://wa.me/6653000221',
   messenger: 'https://www.messenger.com/',
   phone: 'tel:+6653000221',

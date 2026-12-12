@@ -10,11 +10,13 @@ interface Props {
   description: string;
   skin?: string;
   recipe?: readonly string[];
+  ogImage?: string;
+  favicon?: string;
 }
-const { title, description, skin = 'cnxweb', recipe = [] } = Astro.props;
+const { title, description, skin = 'cnxweb', recipe = [], ogImage, favicon } = Astro.props;
 ---
 
-<Document title={title} description={description} showPreview={false} bodyClass="kit-site">
+<Document title={title} description={description} showPreview={false} bodyClass="kit-site" ogImage={ogImage} favicon={favicon ?? '/favicon.svg'}>
   <main id="main" data-recipe={recipe.join(' ')}>
     <KitShell skin={skin}>
       <div class="kit-wrap">

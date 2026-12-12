@@ -26,10 +26,7 @@ const { variant = 'list', heading, groups, photo, photoAlt = '', anchor } = Astr
           <h3>{group.name}</h3>
           <ul class="kit-plain kit-rows">
             {group.items.map((item) => (
-              <PricedRow
-                name={item.name}
-                detail={[item.price, item.note, item.tags?.length ? item.tags.join(', ') : ''].filter(Boolean).join(' — ')}
-              />
+              <PricedRow name={item.name} detail={[item.price, item.note].filter(Boolean).join(' — ')} tags={item.tags} />
             ))}
           </ul>
         </div>

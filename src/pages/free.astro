@@ -45,7 +45,7 @@ import { u } from '../lib/url';
       <p>
         If it is your business, send the form. If it is someone else’s, nominate them. We check with the owner before we build anything.
       </p>
-      <p>You need a business name, a phone number, a LINE ID or link, and a place we can get photos. A Google Maps link helps. If you do not have one yet, say so on the form.</p>
+      <p>You need a business name, a phone number, the channel you prefer (email, WhatsApp, Messenger, LINE, or phone), and a place we can get photos. A Google Maps link helps. If you do not have one yet, say so on the form.</p>
     </div>
   </section>
 
@@ -64,7 +64,7 @@ import { u } from '../lib/url';
       <ul>
         <li>One page, built from the Google Maps listing you send.</li>
         <li>Your name, hours, place, and the photos you point us to.</li>
-        <li>Your phone, LINE, and the other contact links you give us, in one place.</li>
+        <li>The contact links you prefer: email, WhatsApp, Messenger, LINE, or phone.</li>
         <li>The page lives on the CNXweb domain.</li>
         <li>A person checks it before it goes live.</li>
       </ul>
@@ -121,7 +121,7 @@ import { u } from '../lib/url';
           },
           { id: 'facebook', name: 'facebook', label: 'Facebook page link', type: 'url', required: true },
           { id: 'phone', name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', required: true },
-          { id: 'line', name: 'line', label: 'LINE ID or link', required: true },
+          { id: 'line', name: 'line', label: 'Preferred contact', required: true, help: 'Email, WhatsApp, Messenger, LINE, or phone.' },
           {
             id: 'photos',
             name: 'photos',
@@ -149,7 +149,7 @@ import { u } from '../lib/url';
             id: 'nominator-contact',
             name: 'nominator_contact',
             label: 'Your contact, if you are nominating',
-            help: 'LINE, phone, or email.',
+            help: 'Email, WhatsApp, Messenger, LINE, or phone.',
           },
           {
             id: 'owner-contact',

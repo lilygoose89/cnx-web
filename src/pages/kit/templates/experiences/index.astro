@@ -1,23 +1,23 @@
 ---
-import '../../../kit/fonts/cnxweb.css';
-import { exampleLinks } from '../../../kit/example-links';
-import { experiences as recipe } from '../../../kit/recipes';
-import KitPage from '../../../kit/KitPage.astro';
-import Header from '../../../kit/blocks/Header.astro';
-import Hero from '../../../kit/blocks/Hero.astro';
-import Schedule from '../../../kit/blocks/Schedule.astro';
-import SocialProof from '../../../kit/blocks/SocialProof.astro';
-import Showcase from '../../../kit/blocks/Showcase.astro';
-import Book from '../../../kit/blocks/Book.astro';
-import PracticalInfo from '../../../kit/blocks/PracticalInfo.astro';
-import Faq from '../../../kit/blocks/Faq.astro';
-import Footer from '../../../kit/blocks/Footer.astro';
+import '../../../../kit/fonts/cnxweb.css';
+import { exampleLinks } from '../../../../kit/example-links';
+import { experiences as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Hero from '../../../../kit/blocks/Hero.astro';
+import Schedule from '../../../../kit/blocks/Schedule.astro';
+import SocialProof from '../../../../kit/blocks/SocialProof.astro';
+import Showcase from '../../../../kit/blocks/Showcase.astro';
+import Book from '../../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Faq from '../../../../kit/blocks/Faq.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="cnxweb" recipe={recipe} title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
+<KitPage skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
     <Header name="Old Wall Walks" links={[{ label: 'Schedule', href: '#schedule' }, { label: 'Book', href: '#book' }, { label: 'FAQ', href: '#faq' }]} />
     <Hero variant="text" name="Old Wall Walks" line="A two-hour walk along the north wall. Eight people, one guide, no temple tickets." />
-    <PracticalInfo anchor="facts" variant="facts" heading="Key facts" items={['2 hours', '8 people', 'Meet at Chang Phuak Gate, north side', 'Included: guide, water, a map you keep', 'Bring closed shoes, a hat, and cash for a drink']} />
+    <PracticalInfo anchor="facts" variant="facts" heading="Key facts" languages={['English', 'Thai']} items={['2 hours', '8 people', 'Meet at Chang Phuak Gate, north side', 'Included: guide, water, a map you keep', 'Bring closed shoes, a hat, and cash for a drink']} />
     <Schedule anchor="schedule" variant="dates" heading="Saturday walk" rows={[
       { when: '08:00', what: 'Meet at Chang Phuak Gate, north side.' },
       { when: '08:20', what: 'The moat, the corner bastion, and one market lane.' },
@@ -34,5 +34,5 @@ import Footer from '../../../kit/blocks/Footer.astro';
       { title: 'The walk', links: [{ label: 'Saturday', href: '#schedule' }, { label: 'Meeting point', href: '#schedule' }] },
       { title: 'Book', links: [{ label: 'Klook', href: exampleLinks.klook }, { label: 'GetYourGuide', href: exampleLinks.getYourGuide }, { label: 'Viator', href: exampleLinks.viator }] },
       { title: 'Questions', links: [{ label: 'Before you book', href: '#faq' }] },
-    ]} />
+    ]} privacyHref="/kit/templates/experiences/privacy/" />
 </KitPage>

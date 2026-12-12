@@ -1,20 +1,20 @@
 ---
-import '../../../kit/fonts/canal.css';
-import { exampleLinks } from '../../../kit/example-links';
-import { hospitality as recipe } from '../../../kit/recipes';
-import KitPage from '../../../kit/KitPage.astro';
-import Header from '../../../kit/blocks/Header.astro';
-import Hero from '../../../kit/blocks/Hero.astro';
-import Rooms from '../../../kit/blocks/Rooms.astro';
-import Showcase from '../../../kit/blocks/Showcase.astro';
-import Visit from '../../../kit/blocks/Visit.astro';
-import Book from '../../../kit/blocks/Book.astro';
-import PracticalInfo from '../../../kit/blocks/PracticalInfo.astro';
-import Cta from '../../../kit/blocks/Cta.astro';
-import Footer from '../../../kit/blocks/Footer.astro';
+import '../../../../kit/fonts/canal.css';
+import { exampleLinks } from '../../../../kit/example-links';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Hero from '../../../../kit/blocks/Hero.astro';
+import Rooms from '../../../../kit/blocks/Rooms.astro';
+import Showcase from '../../../../kit/blocks/Showcase.astro';
+import Visit from '../../../../kit/blocks/Visit.astro';
+import Book from '../../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Cta from '../../../../kit/blocks/Cta.astro';
+import Footer from '../../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="canal" recipe={recipe} title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
+<KitPage skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
     <Header name="Canal House Rooms" links={[{ label: 'Rooms', href: '#rooms' }, { label: 'Nearby', href: '#nearby' }, { label: 'Ask', href: '#ask' }]} />
     <Hero variant="photo" name="Canal House Rooms" line="Three rooms in a family house by the north moat. No front desk. Write before you come." photo="/kit/kit-guest-room.webp" photoAlt="An empty guest bedroom with a made bed" />
     <Rooms anchor="rooms" heading="Rooms" units={[
@@ -31,5 +31,5 @@ import Footer from '../../../kit/blocks/Footer.astro';
       { title: 'Stay', links: [{ label: 'Rooms', href: '#rooms' }, { label: 'Check-in', href: '#nearby' }] },
       { title: 'Around', links: [{ label: 'Nearby', href: '#nearby' }, { label: 'Address', href: '#nearby' }] },
       { title: 'Ask', links: [{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }] },
-    ]} />
+    ]} privacyHref="/kit/templates/hospitality/privacy/" />
 </KitPage>

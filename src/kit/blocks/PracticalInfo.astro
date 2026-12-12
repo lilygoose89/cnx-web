@@ -4,9 +4,10 @@ interface Props {
   variant?: 'facts' | 'payment' | 'policies' | 'area';
   heading: string;
   items: string[];
+  languages?: string[];
   anchor?: string;
 }
-const { variant = 'facts', heading, items, anchor } = Astro.props;
+const { variant = 'facts', heading, items, languages = [], anchor } = Astro.props;
 ---
 
 <section class="kit-block" id={anchor} data-variant={variant}>
@@ -15,5 +16,6 @@ const { variant = 'facts', heading, items, anchor } = Astro.props;
     <ul class:list={['kit-plain', variant !== 'area' && 'kit-rows']}>
       {items.map((item) => <li>{item}</li>)}
     </ul>
+    {languages.length > 0 && <p>Languages spoken: {languages.join(', ')}.</p>}
   </div>
 </section>

@@ -1,5 +1,7 @@
 # Block library
 
+The client workflow and tier map is in [client-workflow.md](client-workflow.md).
+
 Say the job, then the shape, then where it sits. Shapes mean one thing each: **stack** (down the page), **row** (across), **split** (two columns), **band** (a full-width strip), **single** (one thing).
 
 Levels: site-wide is the skin, the language, the header, the footer, and a notice. Page is the template recipe. Section is a job, a shape, and a position.
@@ -72,6 +74,8 @@ IDs are `job/shape`. A second word is only there so two shapes do not share one 
 | Break | split | break/split | A landscape beside one sentence |
 
 Language is site-wide, in the header and the footer. It is not a block.
+
+Ratings from Google carry the line “Ratings from Google.” Hours and address carry “Hours and address from Google Maps.” Practical info can add “Languages spoken.” A menu row can name dietary tags in words (vegetarian, vegan, gluten-free). Chat can include Instagram. Each template has a privacy and terms page, a missing page, a share image from its hero, and its own mark. The footer links privacy and terms.
 
 If you name a job and no shape, the template uses its default, the first ID in its recipe.
 

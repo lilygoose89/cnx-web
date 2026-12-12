@@ -122,6 +122,40 @@ for (const file of list.filter((item) => item.endsWith('.astro'))) {
   }
 }
 
+function channel(hex) {
+  const raw = hex.replace('#', '');
+  const h = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw.slice(0, 6);
+  const n = Number.parseInt(h, 16);
+  return [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+}
+
+function contrast(fill, ink) {
+  const L = (hex) => {
+    const [r, g, b] = channel(hex);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = L(fill);
+  const b = L(ink);
+  const [hi, lo] = a > b ? [a, b] : [b, a];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+for (const file of list.filter((item) => item.includes(`${path.sep}skins${path.sep}`) && item.endsWith('.css'))) {
+  const rel = file.split(path.sep).join('/');
+  const text = await readFile(file, 'utf8');
+  const fill = text.match(/--btn-fill:\s*(#[0-9a-fA-F]{3,8})/)?.[1];
+  const ink = text.match(/--on-primary:\s*(#[0-9a-fA-F]{3,8})/)?.[1];
+  if (!fill || !ink) {
+    hits.push(`${rel}: filled buttons need --btn-fill and --on-primary`);
+    continue;
+  }
+  const ratio = contrast(fill, ink);
+  if (ratio < 4.5) hits.push(`${rel}: button text on fill is ${ratio.toFixed(2)}:1 (need 4.5:1)`);
+}
+
 if (hits.length) {
   console.error('kit-check: failed');
   console.error(hits.join('\n'));
