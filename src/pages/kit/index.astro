@@ -105,20 +105,58 @@ const photo = '/kit/kit-cafe-room.webp';
     </nav>
 
     <section class="kit-block" id="decisions">
-      <div class="kit-wrap stack">
+      <div class="kit-wrap">
         <h2>Site decisions</h2>
-        <p>Use the nav for the pages a visitor needs, in the order of the home page, and stop at five. Each item is a real anchor or a real page. Use one filled button for the action. The other actions are text links.</p>
-        <p>A free footer says Made by CNXweb. A Basic or Custom footer does not. If the site shows Google ratings or the Google map, the footer credits Google.</p>
-        <p>The contact form is optional on Basic and Custom, and it is never on a free site. The fields are a name, how to reply, a message, and consent.</p>
-        <p>The about page reuses blocks already in this library. A photo there is of an adult, or there is no photo. These examples use no photo.</p>
-        {Object.entries(decisions).map(([name, site]) => (
-          <div>
-            <h3>{site.name}</h3>
-            <p>Nav: {site.nav.map((item) => item.label).join(', ')}. Primary action: {site.action.label}.</p>
-            <p>{site.tier === 'free' ? 'Free. The footer credits CNXweb. There is no contact form.' : 'Basic. The footer does not credit CNXweb. The contact form is on the about page.'} {site.google ? 'Google is credited.' : 'Google is not credited.'}</p>
-            <p>About: {site.about.join(', ')}.</p>
-          </div>
-        ))}
+        <h3>Nav</h3>
+        <p>Use when the links fit on one line. Config: nav, action. The filled action is not repeated in the list.</p>
+        <Header variant="inline" name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'About', href: '#about' }]} action={{ label: 'Order', href: '#order' }} />
+        <p>Use when the screen is under 720px. Config: nav, action. header/compact keeps the name and the primary button on one row. The links sit behind Menu.</p>
+        <Header variant="compact" name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'About', href: '#about' }]} action={{ label: 'Order', href: '#order' }} />
+        <h3>Buttons</h3>
+        <p>Use when this is the one next step in the section. Config: action. button/primary.</p>
+        <p><a class="kit-btn kit-btn--fill" href="#order">Order</a></p>
+        <p>Use when the link is a third-party platform. Config: actions.tone. button/secondary.</p>
+        <p><a class="kit-btn kit-btn--secondary" href={exampleLinks.grab}>Grab</a></p>
+        <p>Use when the action is not the main one. Config: actions.tone. button/text.</p>
+        <p><a class="kit-btn" href={exampleLinks.lineMan}>LINE MAN</a></p>
+        <h3>Footer</h3>
+        <p>Use when the site is free. Config: credit, line, channel. footer/free-credit.</p>
+        <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/wellness/privacy/" credit />
+        <p>Use when the site is Basic or Custom. Config: credit is false. footer/basic.</p>
+        <Footer name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/solo/privacy/" />
+        <p>Use when the page shows a rating whose source is Google. Config: google. footer/with-google.</p>
+        <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/food/privacy/" credit google />
+        <h3>Contact</h3>
+        <p>Use when the site is Basic or Custom and form.endpoint is set. Config: form.endpoint, form.replyChannels. contact/form.</p>
+        <Form id="decision-form" heading="Write to the desk" endpoint="https://example.com/form-handler" />
+        <p>Use when there is no form endpoint, including every free site. Config: form.endpoint is empty. contact/channels-only.</p>
+        <Chat variant="row" heading="Message the shop" actions={[{ label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }]} />
+        <h3>About</h3>
+        <p>Use when one person runs it. Config: about. about/single. Photos are of adults, or there is no photo.</p>
+        <Story heading="Mali Chaichana, who runs the desk" text="Mali checks the form with you before you file it. This is a form check, not legal advice." languages={['English', 'Thai']} />
+        <p>Use when more than one person does the work. Config: about. about/team.</p>
+        <Story variant="team" heading="Who is here" text="Two people work the rooms." people={[{ name: 'Pim Srisuk', role: 'Thai massage', text: 'Twelve years in the shop.', languages: 'Thai and English' }]} />
+        <p>Use when a licence or a limit should be on the page. Config: about. about/credentials.</p>
+        <Credentials heading="Credentials" items={['Thai national ID and a Chiang Mai business registration', 'No embassy affiliation']} />
+        <h3>Defaults</h3>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Example</th><th>Tier</th><th>Nav</th><th>Action</th><th>Footer</th><th>Contact</th><th>About</th></tr>
+          </thead>
+          <tbody>
+            {Object.values(decisions).map((site) => (
+              <tr>
+                <td>{site.name}</td>
+                <td>{site.tier === 'free' ? 'Free' : 'Basic'}</td>
+                <td>{site.nav.map((item) => item.label).join(', ')}</td>
+                <td>{site.action.label}</td>
+                <td>{site.tier === 'free' ? (site.google ? 'footer/with-google' : 'footer/free-credit') : 'footer/basic'}</td>
+                <td>{site.endpoint ? 'contact/form' : 'contact/channels-only'}</td>
+                <td>{site.about.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
 

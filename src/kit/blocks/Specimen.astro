@@ -1,4 +1,15 @@
 ---
+import { variantNotes } from '../variant-notes';
+import { food, wellness, experiences, solo, hospitality } from '../recipes';
+
+const recipes = {
+  'North Gate Kitchen': food,
+  'Palm Lane Massage': wellness,
+  'Old Wall Walks': experiences,
+  'Lantern Visa Desk': solo,
+  'Canal House Rooms': hospitality,
+} as const;
+
 interface Props {
   job?: string;
   variant: string;
@@ -8,6 +19,12 @@ interface Props {
   config?: string;
 }
 const { job, variant, id, code, use, config } = Astro.props;
+const note = code ? variantNotes[code] : undefined;
+const useText = use || note?.use;
+const configText = config || note?.config;
+const usedBy = code
+  ? Object.entries(recipes).filter(([, list]) => (list as readonly string[]).includes(code)).map(([name]) => name)
+  : [];
 ---
 
 <div class:list={['kit-specimen', job && 'kit-job']}>
@@ -15,8 +32,9 @@ const { job, variant, id, code, use, config } = Astro.props;
     {job && <h2 id={id}>{job}</h2>}
     <p class="kit-variant">{variant}</p>
     {code && <p class="kit-id">{code}</p>}
-    {use && <p>Use when {use}</p>}
-    {config && <p>Config: {config}</p>}
+    {useText && <p>Use when {useText}</p>}
+    {configText && <p>Config: {configText}</p>}
+    {usedBy.length > 0 && <p>Defaults: {usedBy.join(', ')}.</p>}
   </div>
   <slot />
 </div>

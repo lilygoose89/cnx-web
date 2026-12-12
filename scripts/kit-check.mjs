@@ -246,6 +246,50 @@ if (/AIza[0-9A-Za-z_-]{10,}/.test(keyed) || /AIza[0-9A-Za-z_-]{10,}/.test(decisi
   hits.push('a Google Maps key is hard-coded');
 }
 
+const templateHtml = walkHtml('dist/kit/templates');
+const titles = new Map();
+for (const file of templateHtml) {
+  const html = readFileSync(file, 'utf8');
+  if (!html.includes('noindex')) hits.push(`${file}: preview must stay noindex`);
+  if (!html.includes('rel="canonical"')) hits.push(`${file}: missing canonical`);
+  if (!/<header\b/.test(html) || !/<nav\b/.test(html) || !/<main\b/.test(html) || !/<footer\b/.test(html)) {
+    hits.push(`${file}: needs header, nav, main, and footer`);
+  }
+  if (html.includes('lang=th') || html.includes('?lang=')) hits.push(`${file}: language switch with no Thai pages`);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+  const description = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+  const key = `${title}||${description}`;
+  if (titles.has(key)) hits.push(`${file}: title and description match ${titles.get(key)}`);
+  else titles.set(key, file);
+  if (/<img\b(?![^>]*\balt=)/.test(html)) hits.push(`${file}: an image has no alt`);
+  if (/class="kit-qr"(?![^>]*\bsrc=)/.test(html)) hits.push(`${file}: empty media box`);
+  if (file.includes('/about/') && (html.match(/<h1\b/g) || []).length !== 1) {
+    hits.push(`${file}: an about page needs exactly one h1`);
+  }
+  if (!file.endsWith('dist/kit/templates/index.html') && !html.includes('LocalBusiness')) {
+    hits.push(`${file}: missing LocalBusiness`);
+  }
+  for (const match of html.matchAll(/href="([^"]+)"/g)) {
+    const href = match[1];
+    if (href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('?')) continue;
+    const [path, hash] = href.split('#');
+    if (!path && hash && !html.includes(`id="${hash}"`)) hits.push(`${file}: broken #${hash}`);
+    if (path.startsWith('/kit/') && !/\.[a-z0-9]+$/i.test(path)) {
+      const rel = path.replace(/^\//, '').replace(/\/$/, '');
+      const page = `dist/${rel}/index.html`;
+      const filePage = `dist/${rel}.html`;
+      if (!existsSync(page) && !existsSync(filePage)) hits.push(`${file}: broken link ${href}`);
+      if (hash && existsSync(page) && !readFileSync(page, 'utf8').includes(`id="${hash}"`) && !readFileSync(page, 'utf8').includes(`anchor="${hash}"`)) {
+        hits.push(`${file}: ${href} has no anchor`);
+      }
+    }
+  }
+}
+const headerSrc = await readFile('src/kit/blocks/Header.astro', 'utf8');
+if (!headerSrc.includes('aria-expanded')) hits.push('header toggle is missing aria-expanded');
+const kitCss = await readFile('src/kit/kit.css', 'utf8');
+if (!kitCss.includes(':focus-visible')) hits.push('kit is missing a visible focus style');
+
 if (hits.length) {
   console.error('kit-check: failed');
   console.error(hits.join('\n'));
