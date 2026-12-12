@@ -18,7 +18,7 @@ const { variant = 'rule', heading, text, photo, photoAlt = '' } = Astro.props;
   ) : (
     <section class:list={['kit-block', variant === 'tint' && 'kit-tint']}>
       <div class:list={['kit-wrap', variant === 'beside' && 'kit-split']}>
-        {variant !== 'tint' && <Photo src={photo} alt={photoAlt} />}
+        {variant !== 'tint' && photo && <Photo src={photo} alt={photoAlt} />}
         <div>
           {heading && <h2>{heading}</h2>}
           {text && <p>{text}</p>}

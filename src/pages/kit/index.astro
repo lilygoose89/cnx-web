@@ -4,6 +4,7 @@ import '../../kit/fonts/frame.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import KitShell from '../../kit/KitShell.astro';
 import { u } from '../../lib/url';
+import { exampleLinks } from '../../kit/example-links';
 import Header from '../../kit/blocks/Header.astro';
 import Footer from '../../kit/blocks/Footer.astro';
 import Hero from '../../kit/blocks/Hero.astro';
@@ -111,7 +112,7 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen variant="Photo and text">
-    <Hero variant="split" name="North Gate Kitchen" line="A six-seat shop north of the old city wall." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    <Hero variant="split" name="North Gate Kitchen" line="A six-seat shop north of the old city wall." photo="/kit/kit-lane.webp" photoAlt="A quiet lane in daylight" />
     </Specimen>
 
     <Specimen variant="Text only">
@@ -145,7 +146,10 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen variant="Photo rows">
-    <Benefits variant="rows" heading="Why people stop in" items={benefits.map((item) => ({ ...item, photo, photoAlt: 'Empty cafe tables' }))} />
+    <Benefits variant="rows" heading="Why people stop in" items={[
+      { ...benefits[0], photo: '/kit/kit-treatment-room.webp', photoAlt: 'An empty treatment room' },
+      { ...benefits[1], photo: '/kit/kit-guest-room.webp', photoAlt: 'An empty guest bedroom' },
+    ]} />
     </Specimen>
 
     <Specimen variant="Compact list">
@@ -171,7 +175,7 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen variant="With photo">
-    <Menu variant="photo" heading="Today" groups={menu} photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
+    <Menu variant="photo" heading="Today" groups={menu} photo="/kit/kit-khao-soi.webp" photoAlt="Chicken khao soi in a bowl" />
 
     </Specimen>
 
@@ -216,15 +220,15 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen job="Showcase" id="showcase" variant="Gallery">
-    <Showcase heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }, { src: '/kit/kit-noodle-bowl.webp', alt: 'Noodle soup' }]} />
+    <Showcase heading="The room" shots={[{ src: '/kit/kit-desk.webp', alt: 'An empty writing desk' }, { src: '/kit/kit-old-wall.webp', alt: 'The old city wall and moat' }]} />
     </Specimen>
 
     <Specimen variant="One photo">
-    <Showcase variant="feature" heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }]} />
+    <Showcase variant="feature" heading="The room" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard' }]} />
     </Specimen>
 
     <Specimen variant="Before and after">
-    <Showcase variant="compare" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Before the herbs' }, { src: photo, alt: 'After the lunch rush, tables clear' }]} />
+    <Showcase variant="compare" heading="The same table" shots={[{ src: '/kit/kit-table-before.webp', alt: 'The table before the bowl' }, { src: '/kit/kit-table-after.webp', alt: 'The same table with khao soi' }]} />
 
     </Specimen>
 
@@ -273,11 +277,11 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen job="Contact actions" id="contact" variant="Channels">
-    <ContactActions heading="Reach the shop" actions={[{ label: 'LINE', href: '#contact' }, { label: 'WhatsApp', href: '#contact' }, { label: 'Messenger', href: '#contact' }, { label: '053 000 221', href: 'tel:+6653000221' }]} />
+    <ContactActions heading="Reach the shop" actions={[{ label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }, { label: 'Messenger', href: exampleLinks.messenger }, { label: '053 000 221', href: exampleLinks.phone }]} />
     </Specimen>
 
     <Specimen variant="Platforms">
-    <ContactActions variant="platforms" heading="Order or book" actions={[{ label: 'Grab', href: '#contact' }, { label: 'LINE MAN', href: '#contact' }, { label: 'foodpanda', href: '#contact' }, { label: 'Fresha', href: '#contact' }]} />
+    <ContactActions variant="platforms" heading="Order or book" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }, { label: 'Fresha', href: exampleLinks.fresha }]} />
 
     </Specimen>
 
@@ -335,11 +339,11 @@ const photo = '/kit/kit-cafe-room.webp';
     </Specimen>
 
     <Specimen variant="Photo">
-    <Breaks variant="photo" heading="The room at 11:00" text="Landscape only. A portrait never gets cropped into this band." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    <Breaks variant="photo" heading="The room at 11:00" text="Landscape only. A portrait never gets cropped into this band." />
     </Specimen>
 
     <Specimen variant="Photo beside text">
-    <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
+    <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." />
 
     </Specimen>
 

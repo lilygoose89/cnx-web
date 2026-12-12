@@ -1,5 +1,6 @@
 ---
 import '../../../kit/fonts/desk.css';
+import { exampleLinks } from '../../../kit/example-links';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -24,7 +25,7 @@ import Footer from '../../../kit/blocks/Footer.astro';
     <Credentials heading="Credentials and languages" items={['Thai national ID and a Chiang Mai business registration', 'English and Thai', 'No embassy affiliation']} />
     <SocialProof variant="results" results={[{ value: '86', label: 'Forms checked in 2025' }, { value: '1', label: 'Person at the desk' }, { value: '2', label: 'Languages' }]} />
     <Process heading="How a consult works" steps={['Send the form on LINE.', 'Siri replies with a time that week.', 'You meet for one hour at the desk, or on a call.']} />
-    <Cta anchor="write" heading="Ask for a time" text="Write the visa type and the date of your appointment." label="Write on LINE" href="#write" />
+    <Cta anchor="write" heading="Ask for a time" text="Write the visa type and the date of your appointment." label="Write on LINE" href={exampleLinks.line} />
     <Faq anchor="faq" heading="Before you write" groups={[
       { name: 'Scope', items: [{ q: 'Do you file for me?', a: 'Only if you already have the appointment, and only on the filing visit.' }] },
       { name: 'Money', items: [{ q: 'When do I pay?', a: 'At the end of the hour, by transfer or cash. There is no deposit.' }] },

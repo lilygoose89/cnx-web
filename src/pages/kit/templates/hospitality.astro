@@ -1,5 +1,6 @@
 ---
 import '../../../kit/fonts/canal.css';
+import { exampleLinks } from '../../../kit/example-links';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -21,11 +22,11 @@ import Footer from '../../../kit/blocks/Footer.astro';
     <Rooms variant="amenities" heading="In the house" amenities={['Fan in every room', 'Wifi', 'Cold shower', 'No breakfast', 'Shoes off upstairs', 'Drinking water in the kitchen']} />
     <Showcase variant="feature" heading="The courtyard" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard with a wooden table' }]} />
     <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
-    <ContactActions anchor="ask" variant="platforms" heading="Book on a platform" actions={[{ label: 'Airbnb', href: '#ask' }, { label: 'Booking.com', href: '#ask' }, { label: 'Agoda', href: '#ask' }]} />
-    <Cta variant="inline" heading="Or ask the house" text="A direct note on LINE is for dates the platforms do not show. There is no booking engine on this page." label="Write on LINE" href="#ask" />
+    <ContactActions anchor="ask" variant="platforms" heading="Book on a platform" actions={[{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }]} />
+    <Cta variant="inline" heading="Or ask the house" text="A direct note on LINE is for dates the platforms do not show. There is no booking engine on this page." label="Write on LINE" href={exampleLinks.line} />
     <Footer name="Canal House Rooms" line="Three rooms by the north moat." columns={[
       { title: 'Stay', links: [{ label: 'Rooms', href: '#rooms' }, { label: 'Check-in', href: '#nearby' }] },
       { title: 'Around', links: [{ label: 'Nearby', href: '#nearby' }, { label: 'Address', href: '#nearby' }] },
-      { title: 'Ask', links: [{ label: 'Airbnb', href: '#ask' }, { label: 'Booking.com', href: '#ask' }, { label: 'Agoda', href: '#ask' }] },
+      { title: 'Ask', links: [{ label: 'Airbnb', href: exampleLinks.airbnb }, { label: 'Booking.com', href: exampleLinks.booking }, { label: 'Agoda', href: exampleLinks.agoda }] },
     ]} />
 </KitPage>

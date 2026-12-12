@@ -1,5 +1,6 @@
 ---
 import '../../../kit/fonts/cafe.css';
+import { exampleLinks } from '../../../kit/example-links';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -37,12 +38,12 @@ const groups = [
     <Menu anchor="menu" heading="On the board" groups={groups} />
     <Benefits heading="Today" items={[{ title: 'Tuesday is closed', text: 'The pot is washed and the next lunch is Wednesday at 11:00.' }, { title: 'Last order 14:15', text: 'The kitchen stops when the broth is gone, and never later than 14:15.' }]} />
     <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.8', count: '126 reviews' }, { source: 'Facebook', score: '4.7', count: '54 reviews' }]} />
-    <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Chicken noodle soup in a bowl' }]} />
-    <ContactActions anchor="order" variant="platforms" heading="Delivery" actions={[{ label: 'Grab', href: '#visit' }, { label: 'LINE MAN', href: '#visit' }, { label: 'foodpanda', href: '#visit' }]} />
+    <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-khao-soi.webp', alt: 'Chicken khao soi with egg noodles and coconut curry' }]} />
+    <ContactActions anchor="order" variant="platforms" heading="Delivery" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }]} />
     <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
     <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={[
       { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
-      { title: 'Order', links: [{ label: 'Grab', href: '#order' }, { label: 'LINE MAN', href: '#order' }, { label: 'foodpanda', href: '#order' }] },
+      { title: 'Order', links: [{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }] },
       { title: 'Menu', links: [{ label: 'On the board', href: '#menu' }] },
     ]} />
 </KitPage>
