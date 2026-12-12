@@ -1869,6 +1869,76 @@ legend {
   margin: 0;
 }
 
+.offer-list {
+  width: 100%;
+  border-top: var(--hair);
+}
+
+.offer-row {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  padding-block: 2rem;
+  border-bottom: var(--hair);
+}
+
+.offer-row .price {
+  margin: 0;
+}
+
+.offer-split {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+
+.offer-split ul {
+  margin: 0.35rem 0 0;
+}
+
+.launch-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: launch;
+  width: 100%;
+}
+
+.launch-steps li {
+  counter-increment: launch;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-top: var(--hair);
+}
+
+.launch-steps li:last-child {
+  border-bottom: var(--hair);
+}
+
+.launch-steps li::before {
+  content: counter(launch);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+}
+
+.faq-group + .faq-group {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .offer-row {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .offer-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .faq-ledger {
   display: grid;
   column-gap: 2rem;

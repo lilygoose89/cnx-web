@@ -3,88 +3,113 @@ import { u } from '../lib/url';
 
 interface Props {
   only?: string[];
+  grouped?: boolean;
 }
 
-const { only } = Astro.props;
+const { only, grouped = false } = Astro.props;
 
 const items = [
   {
     id: 'catch',
+    group: 'Pricing',
     q: 'What’s the catch with a free website?',
     html: `A free site is <strong>฿0</strong>. One business a month gets a one-page site on the CNXweb domain, built from the Google Maps listing. After we build it, you look after it.`,
   },
   {
     id: 'own',
+    group: 'After launch',
     q: 'Do I own it? Can I leave?',
     html: `You keep the words and photos you send us. A free site lives on the CNXweb domain. If you leave, we hand you the files. Hosting and care are set out in writing before we build.`,
   },
   {
     id: 'maps',
+    group: 'Process',
     q: 'How does this use my Google Maps listing?',
     html: `The site is built from your Google Maps listing: the name, the place, the hours, and the photos you point us to. We do not promise a Google ranking.`,
   },
   {
     id: 'languages',
+    group: 'Pricing',
     q: 'Will it be in Thai and English?',
     html: `A Basic site is multilingual. A free site is a single page built from what you send. <a href="${u('/portfolio/')}">See the portfolio</a>.`,
   },
   {
     id: 'later',
+    group: 'After launch',
     q: 'Can I change things later?',
     html: `Your site is built from your Google Maps listing, so keep your hours, photos and details up to date there. For anything else, message us on LINE. Managed care, when you want it, is from <strong>฿3,400 (~$100)</strong> a month.`,
   },
   {
     id: 'facebook',
+    group: 'The free site',
     q: 'Why a website if I already have Facebook or LINE?',
     html: `Keep Facebook and LINE. The site does not replace them. It is one page for the business, with those links in one place. Someone who is not on Facebook can still open it.`,
   },
   {
     id: 'nominate',
+    group: 'The free site',
     q: 'Can I nominate someone else’s business?',
     html: `Yes. Say so on the form, and add your contact and a way to reach the owner. We check with the owner before we build.`,
   },
   {
     id: 'choose',
+    group: 'The free site',
     q: 'How do you choose the free business?',
     html: `We read every entry and pick one Chiang Mai business that a one-page site would actually help. Lily decides. There is no draw. If nothing fits, we do not pick anyone that month.`,
   },
   {
     id: 'draw',
+    group: 'The free site',
     q: 'Is this a lottery or a prize draw?',
     html: `No. There is no draw and nothing is left to chance. We choose a business for stated reasons, and we tell you what those reasons are. Applying costs nothing, and you don't have to like, follow, or share anything.`,
   },
   {
     id: 'give',
+    group: 'Process',
     q: "What do I give back if I'm chosen?",
     html: `You send what the form asks for, and you look after the page once it is live.`,
   },
   {
     id: 'miss',
+    group: 'The free site',
     q: "What if I'm not chosen?",
     html: `We write to you either way. You can enter again next month, or ask about a paid site.`,
   },
   {
     id: 'again',
+    group: 'The free site',
     q: 'Can I apply every month?',
     html: `Yes. Each month starts fresh. We don't carry applications over, so please apply again.`,
   },
   {
     id: 'real',
+    group: 'The work',
     q: 'Are the sites in Portfolio real clients?',
     html: `Yes. These are real sites built for real businesses. Some have since moved on or been redesigned. <a href="${u('/portfolio/cnxpole/')}">CNX Pole</a> is our own studio.`,
   },
 ];
+
+const visible = items.filter((item) => !only || only.includes(item.id));
+const groupOrder = ['Pricing', 'The free site', 'Process', 'After launch', 'The work'];
+const groups = grouped
+  ? groupOrder
+      .map((name) => ({ name, items: visible.filter((item) => item.group === name) }))
+      .filter((group) => group.items.length > 0)
+  : [{ name: '', items: visible }];
 ---
 
-<div class="ledger faq-ledger">
-  {
-    items
-      .filter((item) => !only || only.includes(item.id))
-      .map((item) => (
-        <div id={item.id}>
-          <h3>{item.q}</h3>
-          <p set:html={item.html} />
-        </div>
-      ))
-  }
-</div>
+{
+  groups.map((group) => (
+    <div class="faq-group">
+      {grouped && <h2>{group.name}</h2>}
+      <div class="ledger faq-ledger">
+        {group.items.map((item) => (
+          <div id={item.id}>
+            <h3>{item.q}</h3>
+            <p set:html={item.html} />
+          </div>
+        ))}
+      </div>
+    </div>
+  ))
+}

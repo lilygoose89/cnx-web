@@ -52,7 +52,7 @@ Never use the same break twice in a row. Every break recipe owns its own vertica
 
 ## Page jobs
 
-Home is an editorial menu. It is not the offer page. The free website is the offer. Portfolio shows the work. Packages is the price page, downstream of the offer. How we build is the checks. Contact is LINE, then hi@cnxlocal.com.
+Home is an editorial menu. It is not the offer page. The free website is the offer. Portfolio shows the work. Packages is the price page, downstream of the offer. Tiers are hairline rows, with what is included and what is not. A short numbered launch sits under them. The FAQ is grouped by topic. How we build is the checks. Contact is LINE, then hi@cnxlocal.com.
 
 ## Typography
 
