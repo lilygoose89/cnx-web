@@ -1,6 +1,7 @@
 ---
 import '../../../kit/fonts/grove.css';
 import { exampleLinks } from '../../../kit/example-links';
+import { wellness as recipe } from '../../../kit/recipes';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -13,7 +14,7 @@ import Visit from '../../../kit/blocks/Visit.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="grove" title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
+<KitPage skin="grove" recipe={recipe} title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
     <Header name="Palm Lane Massage" links={[{ label: 'Treatments', href: '#treatments' }, { label: 'Book', href: '#book' }, { label: 'Visit', href: '#visit' }]} />
     <Hero variant="split" name="Palm Lane Massage" line="Thai massage in two quiet rooms. Book on LINE, or walk in if a mat is free." photo="/kit/kit-treatment-room.webp" photoAlt="An empty massage room with a floor mat" />
     <Treatments anchor="treatments" heading="Treatments" items={[

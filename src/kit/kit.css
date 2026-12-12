@@ -78,6 +78,13 @@ body.kit-site .kit {
   color: var(--color-ink-mid);
   margin: 0;
 }
+.kit-id {
+  margin: 0.1rem 0 0;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-light);
+}
 
 .kit h1,
 .kit h2,
@@ -277,7 +284,7 @@ body.kit-site .kit {
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
+  text-transform: var(--heading-case, none);
   margin: 0;
 }
 

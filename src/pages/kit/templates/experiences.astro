@@ -1,6 +1,7 @@
 ---
 import '../../../kit/fonts/cnxweb.css';
 import { exampleLinks } from '../../../kit/example-links';
+import { experiences as recipe } from '../../../kit/recipes';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -13,7 +14,7 @@ import Faq from '../../../kit/blocks/Faq.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="cnxweb" title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
+<KitPage skin="cnxweb" recipe={recipe} title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
     <Header name="Old Wall Walks" links={[{ label: 'Schedule', href: '#schedule' }, { label: 'Book', href: '#book' }, { label: 'FAQ', href: '#faq' }]} />
     <Hero variant="text" name="Old Wall Walks" line="A two-hour walk along the north wall. Eight people, one guide, no temple tickets." />
     <PracticalInfo anchor="facts" variant="facts" heading="Key facts" items={['2 hours', '8 people', 'Meet at Chang Phuak Gate, north side', 'Included: guide, water, a map you keep', 'Bring closed shoes, a hat, and cash for a drink']} />

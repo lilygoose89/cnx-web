@@ -1,6 +1,7 @@
 ---
 import '../../../kit/fonts/cafe.css';
 import { exampleLinks } from '../../../kit/example-links';
+import { food as recipe } from '../../../kit/recipes';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -32,7 +33,7 @@ const groups = [
 ];
 ---
 
-<KitPage skin="cafe" title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
+<KitPage skin="cafe" recipe={recipe} title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
     <Header name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'Order', href: '#order' }]} />
     <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi from 11:00 to 14:30. Closed Tuesday." photo="/kit/kit-cafe-room.webp" photoAlt="Empty wooden tables in a small cafe" />
     <Story heading="A six-seat shop" text="Mai cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and the board on the wall is the whole menu." />

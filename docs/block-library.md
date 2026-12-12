@@ -1,74 +1,86 @@
 # Block library
 
-Shared names for assembling a client site. Say the job, then the variant. Preview only, at `/kit/`.
+Say the job, then the shape, then where it sits. Shapes mean one thing each: **stack** (down the page), **row** (across), **split** (two columns), **band** (a full-width strip), **single** (one thing).
 
-| Job | Variant | Use it when | Leave it when |
+Levels: site-wide is the skin, the language, the header, the footer, and a notice. Page is the template recipe. Section is a job, a shape, and a position.
+
+IDs are `job/shape`. A second word is only there so two shapes do not share one ID.
+
+| Job | Shape | ID | Use it when |
 | --- | --- | --- | --- |
-| Header | bar | The name and a few links sit on one line | The links need a second line |
-| Header | stack | The name sits above the links | There is room for one line |
-| Footer | columns | There are three groups of links | There is only one line of closing text |
-| Footer | line | The close is a name and one sentence | There are columns of links |
-| Hero | big photo | A landscape photo can carry the name | The photo is a portrait |
-| Hero | photo and text | The photo and the line are equal | You have no photo |
-| Hero | text only | The sentence is the offer | A photo is the reason to stop |
-| Social proof | testimonial | One person, a name, and an optional detail | You only have a score |
-| Social proof | pull quote | The sentence stands without a name | You can name the person |
-| Social proof | ratings | Scores from Google, TripAdvisor, Facebook, Airbnb, or Booking.com, as text and stars | You would need a logo |
-| Social proof | press | A row of publication names | You have a quote instead |
-| Social proof | results | A few numbers you can stand behind | The number is a guess |
-| Benefits | icon rows | Three short reasons, title then sentence | You need a photo to explain it |
-| Benefits | photo rows | Each reason has its own landscape | You would repeat a photo |
-| Benefits | compact list | The reasons are one line each | Each one needs a heading of its own |
-| Offer | tiers | The choice is a few options with what is in each | It is a menu of dishes |
-| Offer | price list | Services with a price and a scope line | The price is only a starting rate |
-| Offer | from rates | The number is a starting rate | The price is fixed |
-| Menu | list | Categories, items, prices, dietary tags | A photo of the dish is the point |
-| Menu | with photo | One photo sits beside the list | You would crop a portrait into the column |
-| Treatments | list | Name, duration, price, one sentence | You are comparing many rooms |
-| Treatments | rows | The same facts, read across | The list is short enough to stack |
-| Schedule | dates | A list of dates | The week repeats |
-| Schedule | week | A weekly timetable | Each date is different |
-| Schedule | itinerary | Times, plus included, what to bring, meeting point, group size | There is no sequence |
-| Rooms | units | A card with a from rate | You are listing the house, not the rooms |
-| Rooms | amenities | A grid of what the house has | Each line is a room |
-| Process | stacked | Numbered steps, one under the next | Three short steps fit in a row |
-| Process | inline | Three short steps in a row | A step is a paragraph |
-| Showcase | gallery | Several landscape photos | You have one photo |
-| Showcase | one photo | A single landscape | You are comparing two states |
-| Showcase | before and after | Two photos of the same thing | The photos are unrelated |
-| Story | about | A short history of the place | You are introducing people |
-| Story | owner | One person, with the work they do | There is a team |
-| Story | team | Practitioners, with credentials and languages | There is one owner |
-| Fit | split | Who it is for, and who it is not, side by side | The lists are one line each |
-| Fit | stacked | The same two lists, one after the other | There is width for two columns |
-| Credentials | list | Licenses, guarantees, policies, stacked | They fit in a row |
-| Credentials | row | The same facts in a row | Each one is a sentence |
-| CTA | band | A full-width close | The ask is one line in a section |
-| CTA | inline | One line and a button | The ask should stop the page |
-| CTA | sticky | A mobile contact bar | You are on a long catalog page |
-| Contact actions | channels | LINE (with a QR slot), WhatsApp, Messenger, phone | The action is a booking platform |
-| Contact actions | platforms | Grab, LINE MAN, foodpanda, a booking link, Klook, GetYourGuide, Viator, Airbnb, Booking.com, Agoda, as text buttons | You are giving a phone number |
-| Visit | hours and map | Hours, an address, and a map slot | The point is what is nearby |
-| Visit | nearby | Hours, an address, and a nearby list | You have a map |
-| FAQ | stacked | Groups of questions, one topic after another | Two short topics fit side by side |
-| FAQ | columns | Two topics side by side | There is one topic |
-| Notice | bar | A closure or a date, such as Songkran | It is a regular offer |
-| Notice | inline | A one-line note in the page color | It must sit on the edge of the page |
-| Language | buttons | EN and TH as buttons | A single word is enough |
-| Language | text | EN and TH as text | The control should look pressable |
-| Contact form | short | Name, how to reply, a message | The reply window needs a sentence |
-| Contact form | with a note | The same form, plus when you reply | The form is enough |
-| Breaks | rule | A hairline between two blocks | You need a change of ground |
-| Breaks | tint | A band of the second paper color | A line is enough |
-| Breaks | photo | A landscape band | The photo is a portrait, or the last break was also a photo |
-| Breaks | photo beside text | A landscape beside one sentence | The last break was the same |
+| Header | row | header/row | The name and the links sit on one line |
+| Header | stack | header/stack | The links need their own line |
+| Footer | row | footer/row | Several groups of links |
+| Footer | single | footer/single | A name and one sentence |
+| Hero | band | hero/band | A landscape photo, then the name |
+| Hero | split | hero/split | Photo and text, side by side |
+| Hero | single | hero/single | The sentence is the offer |
+| Social proof | single | social-proof/testimonial | One person, named |
+| Social proof | single | social-proof/quote | The sentence stands alone |
+| Social proof | row | social-proof/ratings | Scores as stars and a number |
+| Social proof | row | social-proof/press | Publication names |
+| Social proof | row | social-proof/results | A few numbers you can stand behind |
+| Benefits | row | benefits/row | Short reasons across |
+| Benefits | split | benefits/split | Each reason has its own photo |
+| Benefits | stack | benefits/stack | One line each, down the page |
+| Offer | stack | offer/tiers | A few options, with what is in each |
+| Offer | stack | offer/prices | Services with a price and a scope line |
+| Offer | row | offer/from | A starting rate |
+| Menu | stack | menu/stack | Categories, items, prices, dietary tags |
+| Menu | split | menu/split | One photo beside the list |
+| Treatments | stack | treatments/stack | Name, duration, price, one sentence |
+| Treatments | row | treatments/row | The same facts, read across |
+| Schedule | stack | schedule/dates | A list of dates |
+| Schedule | row | schedule/week | A week that repeats |
+| Schedule | split | schedule/itinerary | Times, plus included and what to bring |
+| Rooms | stack | rooms/stack | A unit and a from rate |
+| Rooms | row | rooms/amenities | What the house has |
+| Process | stack | process/stack | Numbered steps |
+| Process | row | process/row | Three short steps across |
+| Showcase | row | showcase/row | Several photos |
+| Showcase | single | showcase/single | One landscape |
+| Showcase | split | showcase/before-after | The same subject, before and after |
+| Story | single | story/single | A short history |
+| Story | single | story/owner | One person |
+| Story | row | story/team | Practitioners, credentials, languages |
+| Fit | split | fit/split | Who it is for, and who it is not |
+| Fit | stack | fit/stack | The same two lists, one after the other |
+| Credentials | stack | credentials/stack | Licenses and policies |
+| Credentials | row | credentials/row | The same facts across |
+| CTA | band | cta/band | A full-width close, no box inside it |
+| CTA | single | cta/single | One line and a text link |
+| CTA | band | cta/sticky | A mobile contact bar |
+| Chat | split | chat/split | LINE, with a QR slot, beside the other chats |
+| Chat | row | chat/row | The same chats in one line |
+| Book or order | row | book/row | Platform buttons, at least 44px |
+| Book or order | stack | book/stack | The same buttons, one under the next |
+| Visit | split | visit/map | Hours, address, Thai line, parking, map |
+| Visit | split | visit/nearby | Hours, address, and what is nearby |
+| FAQ | stack | faq/stack | Topics, one after another |
+| FAQ | split | faq/split | Two topics side by side |
+| Practical info | stack | practical/facts | Duration, group size, meeting point, included |
+| Practical info | stack | practical/payment | Cash, PromptPay, card, deposit |
+| Practical info | stack | practical/policies | Cancellation, late arrival, house rules |
+| Practical info | stack | practical/area | Where a solo provider works |
+| Notice | band | notice/band | A closure, such as Songkran |
+| Notice | single | notice/single | A one-line note |
+| Form | stack | form/stack | Name, how to reply, a message |
+| Form | stack | form/note | The same form, plus when you reply |
+| Break | single | break/rule | A hairline between two different kinds of block |
+| Break | band | break/tint | A change of ground |
+| Break | band | break/photo | A landscape band |
+| Break | split | break/split | A landscape beside one sentence |
 
-Never place the same break twice in a row. Never repeat a photo on a page. Photos keep their own shape.
+Language is site-wide, in the header and the footer. It is not a block.
 
-Templates, each marked as an example in the title only:
+If you name a job and no shape, the template uses its default, the first ID in its recipe.
 
-- Food and drink: `/kit/templates/food/`
-- Wellness and beauty: `/kit/templates/wellness/`
-- Experiences and classes: `/kit/templates/experiences/`
-- Solo service: `/kit/templates/solo/`
-- Hospitality: `/kit/templates/hospitality/`
+Food: hero/band, story/single, menu/stack, benefits/stack, social-proof/ratings, showcase/single, practical/payment, book/row, visit/map, footer/row.
+
+Wellness: hero/split, treatments/stack, story/team, credentials/stack, social-proof/testimonial, cta/band, visit/map, footer/row.
+
+Experiences: hero/single, practical/facts, schedule/dates, social-proof/ratings, showcase/single, book/row, faq/stack, footer/row.
+
+Solo: hero/single, offer/prices, fit/split, practical/area, credentials/stack, social-proof/results, process/stack, cta/single, faq/stack, footer/single.
+
+Hospitality: hero/band, rooms/stack, rooms/amenities, showcase/single, practical/policies, visit/nearby, book/row, cta/single, footer/row.

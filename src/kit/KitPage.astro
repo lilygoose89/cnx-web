@@ -9,12 +9,13 @@ interface Props {
   title: string;
   description: string;
   skin?: string;
+  recipe?: readonly string[];
 }
-const { title, description, skin = 'cnxweb' } = Astro.props;
+const { title, description, skin = 'cnxweb', recipe = [] } = Astro.props;
 ---
 
 <Document title={title} description={description} showPreview={false} bodyClass="kit-site">
-  <main id="main">
+  <main id="main" data-recipe={recipe.join(' ')}>
     <KitShell skin={skin}>
       <div class="kit-wrap">
         <p class="kit-example">

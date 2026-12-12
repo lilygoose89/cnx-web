@@ -1,6 +1,7 @@
 ---
 import '../../../kit/fonts/canal.css';
 import { exampleLinks } from '../../../kit/example-links';
+import { hospitality as recipe } from '../../../kit/recipes';
 import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
@@ -13,7 +14,7 @@ import Cta from '../../../kit/blocks/Cta.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 ---
 
-<KitPage skin="canal" title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
+<KitPage skin="canal" recipe={recipe} title="Example — Canal House Rooms — CNXweb" description="Three rooms in a house by the north moat. Example site.">
     <Header name="Canal House Rooms" links={[{ label: 'Rooms', href: '#rooms' }, { label: 'Nearby', href: '#nearby' }, { label: 'Ask', href: '#ask' }]} />
     <Hero variant="photo" name="Canal House Rooms" line="Three rooms in a family house by the north moat. No front desk. Write before you come." photo="/kit/kit-guest-room.webp" photoAlt="An empty guest bedroom with a made bed" />
     <Rooms anchor="rooms" heading="Rooms" units={[
