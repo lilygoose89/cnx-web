@@ -1,6 +1,5 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import KitShell from '../../../kit/KitShell.astro';
+import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
 import Treatments from '../../../kit/blocks/Treatments.astro';
@@ -12,8 +11,7 @@ import Visit from '../../../kit/blocks/Visit.astro';
 import Footer from '../../../kit/blocks/Footer.astro';
 ---
 
-<BaseLayout title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
-  <KitShell skin="cafe">
+<KitPage skin="grove" title="Example — Palm Lane Massage — CNXweb" description="A two-room massage shop on a lane off Nimman. Example site.">
     <Header name="Palm Lane Massage" links={[{ label: 'Treatments', href: '#treatments' }, { label: 'Book', href: '#book' }, { label: 'Visit', href: '#visit' }]} />
     <Hero variant="split" name="Palm Lane Massage" line="Thai massage in two quiet rooms. Book on LINE, or walk in if a mat is free." photo="/kit/kit-treatment-room.webp" photoAlt="An empty massage room with a floor mat" />
     <Treatments anchor="treatments" heading="Treatments" items={[
@@ -28,7 +26,10 @@ import Footer from '../../../kit/blocks/Footer.astro';
     <Credentials heading="On the wall" items={['Ministry of Public Health massage certificate, both practitioners', 'Shop license, Suthep district', 'You can stop a treatment at any time']} />
     <SocialProof variant="testimonial" quotes={[{ name: 'Elena P.', detail: 'Google, June', text: 'I booked a 60 minute Thai massage at 16:00 and was on the mat at 16:05. The pressure matched what I asked for.' }]} />
     <Cta anchor="book" heading="Book a time" text="LINE is the booking link. Name the treatment and a time between 10:00 and 19:00." label="Message on LINE" href="#visit" />
-    <Visit anchor="visit" heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" />
-    <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." />
-  </KitShell>
-</BaseLayout>
+    <Visit anchor="visit" heading="Visit" hours={['Thu–Tue 10:00–20:00', 'Closed Wednesday']} address="42 Soi 9, Nimmanhaemin, Chiang Mai" mapSrc="/kit/maps/nimman.webp" />
+    <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." columns={[
+      { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
+      { title: 'Book', links: [{ label: 'LINE', href: '#book' }] },
+      { title: 'Treatments', links: [{ label: 'The list', href: '#treatments' }] },
+    ]} />
+</KitPage>

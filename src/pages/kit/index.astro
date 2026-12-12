@@ -25,6 +25,7 @@ import Notice from '../../kit/blocks/Notice.astro';
 import Language from '../../kit/blocks/Language.astro';
 import Form from '../../kit/blocks/Form.astro';
 import Breaks from '../../kit/blocks/Breaks.astro';
+import Specimen from '../../kit/blocks/Specimen.astro';
 
 const skins = ['frame', 'cnxweb', 'cafe'] as const;
 const asked = Astro.url.searchParams.get('skin');
@@ -66,144 +67,288 @@ const photo = '/kit/kit-cafe-room.webp';
       </p>
     </div>
 
-    <h2 class="kit-wrap">Header — bar</h2>
+    <nav class="kit-wrap" aria-label="Jobs">
+      <ul class="kit-jump">
+        <li><a href="#header">Header</a></li>
+        <li><a href="#hero">Hero</a></li>
+        <li><a href="#social">Social proof</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#offer">Offer</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#fit">Fit</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#cta">CTA</a></li>
+        <li><a href="#contact">Contact actions</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#notice">Notice</a></li>
+        <li><a href="#language">Language</a></li>
+        <li><a href="#form">Contact form</a></li>
+        <li><a href="#breaks">Breaks</a></li>
+        <li><a href="#footer">Footer</a></li>
+      </ul>
+    </nav>
+
+    <Specimen job="Header" id="header" variant="Bar">
     <Header name="North Gate Kitchen" links={links} />
-    <h2 class="kit-wrap">Header — stack</h2>
+    </Specimen>
+
+    <Specimen variant="Stack">
     <Header variant="stack" name="North Gate Kitchen" links={links} />
 
-    <h2 class="kit-wrap">Hero — big photo</h2>
+    </Specimen>
+
+    <Specimen job="Hero" id="hero" variant="Big photo">
     <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
-    <h2 class="kit-wrap">Hero — photo and text</h2>
+    </Specimen>
+
+    <Specimen variant="Photo and text">
     <Hero variant="split" name="North Gate Kitchen" line="A six-seat shop north of the old city wall." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
-    <h2 class="kit-wrap">Hero — text only</h2>
+    </Specimen>
+
+    <Specimen variant="Text only">
     <Hero name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." />
 
-    <h2 class="kit-wrap">Social proof — testimonial</h2>
+    </Specimen>
+
+    <Specimen job="Social proof" id="social" variant="Testimonial">
     <SocialProof variant="testimonial" quotes={[quote]} />
-    <h2 class="kit-wrap">Social proof — pull quote</h2>
+    </Specimen>
+
+    <Specimen variant="Pull quote">
     <SocialProof quotes={[quote]} />
-    <h2 class="kit-wrap">Social proof — ratings</h2>
+    </Specimen>
+
+    <Specimen variant="Ratings">
     <SocialProof variant="ratings" ratings={ratings} />
-    <h2 class="kit-wrap">Social proof — press</h2>
+    </Specimen>
+
+    <Specimen variant="Press">
     <SocialProof variant="press" names={['City News', 'Morning Table']} />
-    <h2 class="kit-wrap">Social proof — results</h2>
+    </Specimen>
+
+    <Specimen variant="Results">
     <SocialProof variant="results" results={[{ value: '126', label: 'Google reviews' }, { value: '4.8', label: 'Average score' }]} />
 
-    <h2 class="kit-wrap">Benefits — icon rows</h2>
+    </Specimen>
+
+    <Specimen job="Benefits" id="benefits" variant="Icon rows">
     <Benefits variant="icons" heading="Why people stop in" items={benefits} />
-    <h2 class="kit-wrap">Benefits — photo rows</h2>
+    </Specimen>
+
+    <Specimen variant="Photo rows">
     <Benefits variant="rows" heading="Why people stop in" items={benefits.map((item) => ({ ...item, photo, photoAlt: 'Empty cafe tables' }))} />
-    <h2 class="kit-wrap">Benefits — compact list</h2>
+    </Specimen>
+
+    <Specimen variant="Compact list">
     <Benefits heading="Why people stop in" items={benefits} />
 
-    <h2 class="kit-wrap">Offer — tiers</h2>
+    </Specimen>
+
+    <Specimen job="Offer" id="offer" variant="Tiers">
     <Offer variant="tiers" heading="Lunch" items={prices} />
-    <h2 class="kit-wrap">Offer — price list</h2>
+    </Specimen>
+
+    <Specimen variant="Price list">
     <Offer heading="Lunch" items={prices} />
-    <h2 class="kit-wrap">Offer — from rates</h2>
+    </Specimen>
+
+    <Specimen variant="From rates">
     <Offer variant="from" heading="Rooms" items={[{ name: 'Canal room', price: '฿1,200 (~$35)', lines: [] }]} />
 
-    <h2 class="kit-wrap">Menu — list</h2>
+    </Specimen>
+
+    <Specimen job="Menu" id="menu" variant="List">
     <Menu heading="Today" groups={menu} />
-    <h2 class="kit-wrap">Menu — with photo</h2>
+    </Specimen>
+
+    <Specimen variant="With photo">
     <Menu variant="photo" heading="Today" groups={menu} photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
 
-    <h2 class="kit-wrap">Treatments — list</h2>
+    </Specimen>
+
+    <Specimen job="Treatments" id="treatments" variant="List">
     <Treatments heading="Treatments" items={treatments} />
-    <h2 class="kit-wrap">Treatments — rows</h2>
+    </Specimen>
+
+    <Specimen variant="Rows">
     <Treatments variant="rows" heading="Treatments" items={treatments} />
 
-    <h2 class="kit-wrap">Schedule — dates</h2>
+    </Specimen>
+
+    <Specimen job="Schedule" id="schedule" variant="Dates">
     <Schedule heading="This week" rows={[{ when: 'Sat 14 Dec', what: 'Wheel class, 10:00–12:00' }]} />
-    <h2 class="kit-wrap">Schedule — week</h2>
+    </Specimen>
+
+    <Specimen variant="Week">
     <Schedule variant="week" heading="Weekly" rows={[{ when: 'Mon–Fri', what: 'Walks at 08:00' }]} />
-    <h2 class="kit-wrap">Schedule — itinerary</h2>
+    </Specimen>
+
+    <Specimen variant="Itinerary">
     <Schedule variant="itinerary" heading="The walk" rows={[{ when: '08:00', what: 'Meet at Tha Phae Gate' }]} included={['Guide', 'Water']} bring={['Hat', 'Closed shoes']} meet="Tha Phae Gate, north side" size="8 people" />
 
-    <h2 class="kit-wrap">Rooms — units</h2>
+    </Specimen>
+
+    <Specimen job="Rooms" id="rooms" variant="Units">
     <Rooms heading="Rooms" units={[{ name: 'Canal room', rate: '฿1,200 (~$35)', text: 'One double bed, fan, and a desk.' }]} />
-    <h2 class="kit-wrap">Rooms — amenities</h2>
+    </Specimen>
+
+    <Specimen variant="Amenities">
     <Rooms variant="amenities" heading="In the house" amenities={['Fan', 'Wifi', 'Cold shower']} />
 
-    <h2 class="kit-wrap">Process — stacked</h2>
+    </Specimen>
+
+    <Specimen job="Process" id="process" variant="Stacked">
     <Process heading="How a visit works" steps={['Write on LINE.', 'We confirm a time.', 'You come at that time.']} />
-    <h2 class="kit-wrap">Process — inline</h2>
+    </Specimen>
+
+    <Specimen variant="Inline">
     <Process variant="inline" heading="How a visit works" steps={['Write on LINE.', 'We confirm a time.', 'You come at that time.']} />
 
-    <h2 class="kit-wrap">Showcase — gallery</h2>
+    </Specimen>
+
+    <Specimen job="Showcase" id="showcase" variant="Gallery">
     <Showcase heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }, { src: '/kit/kit-noodle-bowl.webp', alt: 'Noodle soup' }]} />
-    <h2 class="kit-wrap">Showcase — one photo</h2>
+    </Specimen>
+
+    <Specimen variant="One photo">
     <Showcase variant="feature" heading="The room" shots={[{ src: photo, alt: 'Empty cafe tables' }]} />
-    <h2 class="kit-wrap">Showcase — before and after</h2>
+    </Specimen>
+
+    <Specimen variant="Before and after">
     <Showcase variant="compare" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Before the herbs' }, { src: photo, alt: 'After the lunch rush, tables clear' }]} />
 
-    <h2 class="kit-wrap">Story — about</h2>
+    </Specimen>
+
+    <Specimen job="Story" id="story" variant="About">
     <Story heading="The shop" text="Mai opened the shop in 2019. She cooks. Her brother takes the orders." />
-    <h2 class="kit-wrap">Story — owner</h2>
+    </Specimen>
+
+    <Specimen variant="Owner">
     <Story variant="owner" heading="Mai" text="She learned the broth from her aunt in Lamphun." people={[{ name: 'Mai Thong', role: 'Owner and cook', text: 'English and Thai. In the shop Tue–Sun.' }]} />
-    <h2 class="kit-wrap">Story — team</h2>
+    </Specimen>
+
+    <Specimen variant="Team">
     <Story variant="team" heading="Who is here" text="Two people run the room." people={[{ name: 'Mai Thong', role: 'Cook', text: 'Thai and English.' }, { name: 'Anan Thong', role: 'Front', text: 'Thai and English.' }]} />
 
-    <h2 class="kit-wrap">Fit — split</h2>
+    </Specimen>
+
+    <Specimen job="Fit" id="fit" variant="Split">
     <Fit heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
-    <h2 class="kit-wrap">Fit — stacked</h2>
+    </Specimen>
+
+    <Specimen variant="Stacked">
     <Fit variant="stack" heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
 
-    <h2 class="kit-wrap">Credentials — list</h2>
+    </Specimen>
+
+    <Specimen job="Credentials" id="credentials" variant="List">
     <Credentials heading="On the wall" items={['Chiang Mai municipality shop license', 'Food safety check, March 2026']} />
-    <h2 class="kit-wrap">Credentials — row</h2>
+    </Specimen>
+
+    <Specimen variant="Row">
     <Credentials variant="row" heading="On the wall" items={['Shop license', 'Food safety check', 'Cash and transfer']} />
 
-    <h2 class="kit-wrap">CTA — band</h2>
+    </Specimen>
+
+    <Specimen job="CTA" id="cta" variant="Band">
     <Cta heading="Come for lunch" text="Last order is 14:15." label="See hours" />
-    <h2 class="kit-wrap">CTA — inline</h2>
+    </Specimen>
+
+    <Specimen variant="Inline">
     <Cta variant="inline" heading="Come for lunch" text="Last order is 14:15." label="See hours" />
-    <h2 class="kit-wrap">CTA — sticky</h2>
+    </Specimen>
+
+    <Specimen variant="Sticky">
     <Cta variant="sticky" heading="Message us" text="LINE is the fastest reply." label="LINE" />
 
-    <h2 class="kit-wrap">Contact actions — channels</h2>
+    </Specimen>
+
+    <Specimen job="Contact actions" id="contact" variant="Channels">
     <ContactActions heading="Reach the shop" actions={[{ label: 'LINE', href: '#contact' }, { label: 'WhatsApp', href: '#contact' }, { label: 'Messenger', href: '#contact' }, { label: '053 000 221', href: 'tel:+6653000221' }]} />
-    <h2 class="kit-wrap">Contact actions — platforms</h2>
+    </Specimen>
+
+    <Specimen variant="Platforms">
     <ContactActions variant="platforms" heading="Order or book" actions={[{ label: 'Grab', href: '#contact' }, { label: 'LINE MAN', href: '#contact' }, { label: 'foodpanda', href: '#contact' }, { label: 'Fresha', href: '#contact' }]} />
 
-    <h2 class="kit-wrap">Visit — hours and map</h2>
-    <Visit heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
-    <h2 class="kit-wrap">Visit — nearby</h2>
+    </Specimen>
+
+    <Specimen job="Visit" id="visit" variant="Hours and map">
+    <Visit heading="Find the shop" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
+    </Specimen>
+
+    <Specimen variant="Nearby">
     <Visit variant="nearby" heading="Around the shop" hours={['Tue–Sun 11:00–14:30']} address="18 Chang Phuak, Chiang Mai" nearby={['Chang Phuak Gate, 4 minutes on foot', 'Wat Lok Molee, 8 minutes on foot']} />
 
-    <h2 class="kit-wrap">FAQ — stacked</h2>
+    </Specimen>
+
+    <Specimen job="FAQ" id="faq" variant="Stacked">
     <Faq heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Do you take a late table?', a: 'Last order is 14:15.' }] }]} />
-    <h2 class="kit-wrap">FAQ — columns</h2>
+    </Specimen>
+
+    <Specimen variant="Columns">
     <Faq variant="columns" heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Are you open Monday?', a: 'No. Tuesday is the next lunch.' }] }, { name: 'Payment', items: [{ q: 'Do you take a card?', a: 'Cash and Thai bank transfer.' }] }]} />
 
-    <h2 class="kit-wrap">Notice — bar</h2>
+    </Specimen>
+
+    <Specimen job="Notice" id="notice" variant="Bar">
     <Notice text="Closed 13–15 April for Songkran. We reopen 16 April at 11:00." />
-    <h2 class="kit-wrap">Notice — inline</h2>
+    </Specimen>
+
+    <Specimen variant="Inline">
     <Notice variant="inline" text="The Tuesday special is chicken khao soi, ฿80 (~$2)." />
 
-    <h2 class="kit-wrap">Language — buttons</h2>
+    </Specimen>
+
+    <Specimen job="Language" id="language" variant="Buttons">
     <Language />
-    <h2 class="kit-wrap">Language — text</h2>
+    </Specimen>
+
+    <Specimen variant="Text">
     <Language variant="text" />
 
-    <h2 class="kit-wrap">Contact form — short</h2>
+    </Specimen>
+
+    <Specimen job="Contact form" id="form" variant="Short">
     <Form heading="Write to the shop" />
-    <h2 class="kit-wrap">Contact form — with a note</h2>
+    </Specimen>
+
+    <Specimen variant="With a note">
     <Form id="note" variant="note" heading="Write to the shop" note="We reply on LINE the same day, between 11:00 and 14:30." />
 
-    <h2 class="kit-wrap">Break — rule</h2>
+    </Specimen>
+
+    <Specimen job="Breaks" id="breaks" variant="Rule">
     <Breaks />
-    <h2 class="kit-wrap">Break — tint</h2>
+    </Specimen>
+
+    <Specimen variant="Tint">
     <Breaks variant="tint" heading="A pause" text="The next section is a different kind of information." />
-    <h2 class="kit-wrap">Break — photo</h2>
+    </Specimen>
+
+    <Specimen variant="Photo">
     <Breaks variant="photo" heading="The room at 11:00" text="Landscape only. A portrait never gets cropped into this band." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
-    <h2 class="kit-wrap">Break — photo beside text</h2>
+    </Specimen>
+
+    <Specimen variant="Photo beside text">
     <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." photo="/kit/kit-noodle-bowl.webp" photoAlt="A bowl of Thai noodle soup" />
 
-    <h2 class="kit-wrap">Footer — columns</h2>
+    </Specimen>
+
+    <Specimen job="Footer" id="footer" variant="Columns">
     <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
-    <h2 class="kit-wrap">Footer — line</h2>
+    </Specimen>
+
+    <Specimen variant="Line">
     <Footer variant="line" name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+    </Specimen>
+
   </div>
   </KitShell>
 </BaseLayout>

@@ -11,7 +11,7 @@ const { variant = 'stacked', heading, steps } = Astro.props;
 <section class="kit-block">
   <div class="kit-wrap">
     <h2>{heading}</h2>
-    <ol class:list={['kit-plain', variant === 'inline' && 'kit-cols kit-cols--3']}>
+    <ol class:list={['kit-steps', variant === 'inline' && 'kit-cols kit-cols--3']}>
       {steps.map((step) => <li>{step}</li>)}
     </ol>
   </div>

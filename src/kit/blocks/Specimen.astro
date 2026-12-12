@@ -1,0 +1,16 @@
+---
+interface Props {
+  job?: string;
+  variant: string;
+  id?: string;
+}
+const { job, variant, id } = Astro.props;
+---
+
+<div class:list={['kit-specimen', job && 'kit-job']}>
+  <div class="kit-wrap">
+    {job && <h2 id={id}>{job}</h2>}
+    <p class="kit-variant">{variant}</p>
+  </div>
+  <slot />
+</div>

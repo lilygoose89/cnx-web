@@ -1,15 +1,18 @@
 ---
 /** job: Footer */
+interface Link { label: string; href: string }
+interface Col { title: string; links: Link[] }
 interface Props {
   variant?: 'columns' | 'line';
   name: string;
   line: string;
+  columns?: Col[];
 }
 const { variant = 'columns', name, line } = Astro.props;
-const columns = [
-  ['Visit', ['Hours', 'Map', 'Nearby']],
-  ['Write', ['LINE', 'Phone', 'Form']],
-  ['Info', ['FAQ', 'Policies']],
+const columns = Astro.props.columns ?? [
+  { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
+  { title: 'Write', links: [{ label: 'LINE', href: '#contact' }, { label: 'Phone', href: '#contact' }] },
+  { title: 'Info', links: [{ label: 'FAQ', href: '#faq' }] },
 ];
 ---
 
@@ -22,12 +25,12 @@ const columns = [
             <p class="kit-brand">{name}</p>
             <p>{line}</p>
           </div>
-          {columns.map(([title, links]) => (
+          {columns.map((column) => (
             <div>
-              <p class="kit-meta">{title}</p>
+              <p class="kit-meta">{column.title}</p>
               <ul class="kit-plain">
-                {links.map((link) => (
-                  <li><a href="#visit">{link}</a></li>
+                {column.links.map((link) => (
+                  <li><a href={link.href}>{link.label}</a></li>
                 ))}
               </ul>
             </div>

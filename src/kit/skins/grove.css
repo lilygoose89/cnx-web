@@ -1,0 +1,22 @@
+/* Grove. A quiet wellness skin. Serif headings, cool paper, square corners. */
+[data-skin='grove'] {
+  --font-heading: "Source Serif 4", serif;
+  --font-body: "Outfit", sans-serif;
+  --color-dark: #1e2a26;
+  --color-bg: #eef2ef;
+  --color-highlight: #c5d5cb;
+  --color-ink-mid: #3d524a;
+  --color-ink-light: #5c7268;
+  --color-white: #f7faf8;
+  --paper-2: #e0e8e3;
+  --color-border: #1e2a2626;
+  --hair: 1px solid #1e2a2626;
+  --edge: 1px solid #1e2a26;
+  --heavy: 2px solid #1e2a26;
+  --radius-tactile: 2px;
+  --color-primary: #2f4a40;
+  --color-primary-dark: #1e2a26;
+  --color-primary-light: #6d8b7e;
+  --color-accent: #c5d5cb;
+  --color-accent-dark: #8eaa9c;
+}

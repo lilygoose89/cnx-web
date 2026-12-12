@@ -1,5 +1,7 @@
 ---
 /** job: Visit */
+import { u } from '../../lib/url';
+
 interface Props {
   variant?: 'place' | 'nearby';
   heading: string;
@@ -7,8 +9,10 @@ interface Props {
   address: string;
   nearby?: string[];
   anchor?: string;
+  mapSrc?: string;
 }
-const { variant = 'place', heading, hours, address, nearby = [], anchor } = Astro.props;
+const { variant = 'place', heading, hours, address, nearby = [], anchor, mapSrc } = Astro.props;
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 ---
 
 <section class="kit-block" id={anchor}>
@@ -21,14 +25,22 @@ const { variant = 'place', heading, hours, address, nearby = [], anchor } = Astr
         <h3>Address</h3>
         <p>{address}</p>
       </div>
-      {variant === 'place' ? (
-        <div class="kit-map">Map</div>
-      ) : (
-        <div>
-          <h3>Nearby</h3>
-          <ul class="kit-list">{nearby.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      )}
+      {
+        variant === 'place' ? (
+          <figure class="kit-map">
+            {mapSrc && <img src={u(mapSrc)} alt={`Streets around ${address}`} width="720" height="400" />}
+            <figcaption>
+              <a href={maps}>Open in Google Maps</a>
+              {mapSrc && <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>}
+            </figcaption>
+          </figure>
+        ) : (
+          <div>
+            <h3>Nearby</h3>
+            <ul class="kit-list">{nearby.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>

@@ -1,5 +1,9 @@
+@import './skins/cnxweb.css';
 @import './skins/cafe.css';
 @import './skins/frame.css';
+@import './skins/grove.css';
+@import './skins/desk.css';
+@import './skins/canal.css';
 
 .kit {
   color: var(--color-dark);
@@ -12,6 +16,58 @@
 
 body.is-preview .kit {
   padding-top: calc(4rem + var(--preview-h, 2.4rem));
+}
+
+body.kit-site .kit {
+  padding-top: 0;
+  min-height: 100vh;
+}
+
+.kit-example {
+  width: min(100% - 2rem, var(--container-1100));
+  margin: 0 auto;
+  padding-block: 0.55rem;
+  font-size: var(--label-size);
+  line-height: 1.4;
+  border-bottom: var(--hair);
+}
+
+.kit-example a { text-decoration: none; }
+
+.kit-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-jump a {
+  text-decoration: none;
+  border-bottom: var(--hair);
+}
+
+.kit-job {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: var(--hair);
+}
+
+.kit-specimen + .kit-specimen { margin-top: 1.75rem; }
+.kit-job + .kit-specimen { margin-top: 1.75rem; }
+
+.kit-job h2 { scroll-margin-top: 6rem; }
+
+.kit-variant {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-mid);
+  margin: 0;
 }
 
 .kit h1,
@@ -58,6 +114,23 @@ body.is-preview .kit {
 
 .kit-list { margin: 0; padding-left: 1.15rem; }
 .kit-plain { list-style: none; margin: 0; padding: 0; }
+.kit-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kit-step;
+}
+.kit-steps li {
+  counter-increment: kit-step;
+  padding-block: 0.7rem;
+  border-top: var(--hair);
+}
+.kit-steps li:last-child { border-bottom: var(--hair); }
+.kit-steps li::before {
+  content: counter(kit-step) ".";
+  font-family: var(--font-heading);
+  margin-right: 0.4rem;
+}
 .kit-plain li { padding-block: 0.7rem; border-top: var(--hair); }
 .kit-plain li:last-child { border-bottom: var(--hair); }
 
@@ -119,13 +192,27 @@ body.is-preview .kit {
 }
 
 .kit-map {
-  aspect-ratio: 16 / 9;
-  background: var(--paper-2);
-  border-top: var(--hair);
-  border-bottom: var(--hair);
+  margin: 0;
   display: grid;
-  place-items: center;
+  gap: 0.6rem;
+  align-content: start;
 }
+
+.kit-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-tactile);
+}
+
+.kit-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: var(--label-size);
+}
+
+.kit-map a { text-decoration: none; border-bottom: var(--hair); }
 
 .kit-qr {
   width: 7rem;

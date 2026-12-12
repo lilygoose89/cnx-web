@@ -1,0 +1,22 @@
+/* Canal. A house-by-the-water skin. A text serif, a plain sans, sand paper. */
+[data-skin='canal'] {
+  --font-heading: "Lora", serif;
+  --font-body: "Outfit", sans-serif;
+  --color-dark: #1b2838;
+  --color-bg: #f6f1e7;
+  --color-highlight: #e4d3b4;
+  --color-ink-mid: #3e4d5c;
+  --color-ink-light: #6a7886;
+  --color-white: #fffaf3;
+  --paper-2: #ebe3d4;
+  --color-border: #1b283822;
+  --hair: 1px solid #1b283822;
+  --edge: 1px solid #1b2838;
+  --heavy: 2px solid #1b2838;
+  --radius-tactile: 12px;
+  --color-primary: #1b2838;
+  --color-primary-dark: #101820;
+  --color-primary-light: #5d7084;
+  --color-accent: #e4d3b4;
+  --color-accent-dark: #c9b48e;
+}

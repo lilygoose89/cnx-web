@@ -1,6 +1,5 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import KitShell from '../../../kit/KitShell.astro';
+import KitPage from '../../../kit/KitPage.astro';
 import Header from '../../../kit/blocks/Header.astro';
 import Hero from '../../../kit/blocks/Hero.astro';
 import Story from '../../../kit/blocks/Story.astro';
@@ -30,8 +29,7 @@ const groups = [
 ];
 ---
 
-<BaseLayout title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
-  <KitShell>
+<KitPage skin="cafe" title="Example — North Gate Kitchen — CNXweb" description="A lunch shop north of the old city wall. Example site.">
     <Header name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'Order', href: '#order' }]} />
     <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi from 11:00 to 14:30. Closed Tuesday." photo="/kit/kit-cafe-room.webp" photoAlt="Empty wooden tables in a small cafe" />
     <Story heading="A six-seat shop" text="Mai cooks one broth a day. Her brother writes the orders. The shop has been at Chang Phuak since 2019, and the board on the wall is the whole menu." />
@@ -40,7 +38,10 @@ const groups = [
     <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.8', count: '126 reviews' }, { source: 'Facebook', score: '4.7', count: '54 reviews' }]} />
     <Showcase variant="feature" heading="The bowl" shots={[{ src: '/kit/kit-noodle-bowl.webp', alt: 'Chicken noodle soup in a bowl' }]} />
     <ContactActions anchor="order" variant="platforms" heading="Delivery" actions={[{ label: 'Grab', href: '#visit' }, { label: 'LINE MAN', href: '#visit' }, { label: 'foodpanda', href: '#visit' }]} />
-    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" />
-    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
-  </KitShell>
-</BaseLayout>
+    <Visit anchor="visit" heading="Visit" hours={['Wed–Mon 11:00–14:30', 'Closed Tuesday']} address="18 Chang Phuak Soi 2, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
+    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." columns={[
+      { title: 'Visit', links: [{ label: 'Hours', href: '#visit' }, { label: 'Address', href: '#visit' }] },
+      { title: 'Order', links: [{ label: 'Grab', href: '#order' }, { label: 'LINE MAN', href: '#order' }, { label: 'foodpanda', href: '#order' }] },
+      { title: 'Menu', links: [{ label: 'On the board', href: '#menu' }] },
+    ]} />
+</KitPage>
