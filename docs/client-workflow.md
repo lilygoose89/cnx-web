@@ -49,3 +49,6 @@ Rules: prices only after owner confirms. Customer-uploaded Maps photos need owne
 
 ## Basic intake
 The questions for a Basic client, and what to build when an answer is missing, are in [intake-basic.md](intake-basic.md). That note stays inside the repo. It is not linked from the public pages.
+
+## Launch checklist
+What is checked automatically, and what a named person still has to do, is in [launch-checklist.md](launch-checklist.md). That note stays inside the repo. It is not linked from the public pages.

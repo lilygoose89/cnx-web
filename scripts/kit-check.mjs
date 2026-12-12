@@ -290,6 +290,118 @@ if (!headerSrc.includes('aria-expanded')) hits.push('header toggle is missing ar
 const kitCss = await readFile('src/kit/kit.css', 'utf8');
 if (!kitCss.includes(':focus-visible')) hits.push('kit is missing a visible focus style');
 
+const manifest = JSON.parse(await readFile('src/kit/image-manifest.json', 'utf8'));
+const exampleSrc = await readFile('src/kit/example-links.ts', 'utf8');
+const demoChat = new Set([...exampleSrc.matchAll(/'(https?:[^']+|tel:[^']+)'/g)].map((match) => match[1]));
+const businesses = {
+  food: 'North Gate Kitchen',
+  wellness: 'Palm Lane Massage',
+  experiences: 'Old Wall Walks',
+  solo: 'Lantern Visa Desk',
+  hospitality: 'Canal House Rooms',
+};
+const freeTiers = new Set(['food', 'wellness', 'experiences', 'hospitality']);
+const previewHost = /(^|\.)github\.io$|(^|\.)cnxweb\.example$|^localhost$|^127\.0\.0\.1$/;
+
+function kitPath(value) {
+  const clean = value.split('?')[0].split('#')[0];
+  if (!/\.(webp|svg|png|jpe?g|gif)$/i.test(clean)) return '';
+  const at = clean.indexOf('/kit/');
+  return at === -1 ? '' : clean.slice(at);
+}
+
+function realChat(href) {
+  if (/^https:\/\/line\.me\/(?:R\/)?ti\/p\/[^/?#]+/.test(href)) return true;
+  if (/^https:\/\/wa\.me\/(?!6653000221$)\d{8,}\/?$/.test(href)) return true;
+  if (/^tel:\+(?!6653000221$)\d{8,}$/.test(href)) return true;
+  if (/^https:\/\/(?:www\.)?instagram\.com\/[A-Za-z0-9._]{2,}\/?$/.test(href)) return true;
+  if (/^https:\/\/m\.me\/[^/?#]+/.test(href)) return true;
+  return false;
+}
+
+function isChat(href) {
+  return /line\.me|wa\.me|instagram\.com|messenger\.com|^tel:/i.test(href);
+}
+
+for (const file of walkHtml('dist')) {
+  const html = readFileSync(file, 'utf8');
+  const onKit = file.includes(`${path.sep}kit${path.sep}`) || file.includes('/kit/');
+  if (/lorem ipsum|\bTBD\b|\bTODO\b|your name here|\[insert /i.test(html)) {
+    hits.push(`${file}: placeholder text`);
+  }
+  if (/class="kit-qr"(?![^>]*\bsrc=)/.test(html) || /<img\b[^>]*src=""/.test(html)) {
+    hits.push(`${file}: empty image slot`);
+  }
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const local = kitPath(match[1]);
+    if (!local) continue;
+    const record = manifest[local];
+    if (!record?.source || !record?.permission) hits.push(`${file}: ${local} has no image source record`);
+    else if (!['owner', 'licensed', 'demo-only'].includes(record.permission)) hits.push(`${file}: ${local} permission is not owner, licensed, or demo-only`);
+    else if (record.permission === 'demo-only' && !onKit) hits.push(`${file}: demo image ${local} is outside the kit`);
+    const disk = `dist${local}`;
+    if (!existsSync(disk)) hits.push(`${file}: missing image ${local}`);
+  }
+  for (const match of html.matchAll(/href="([^"]+)"/g)) {
+    const href = match[1];
+    if (!isChat(href)) continue;
+    const allowedDemo = onKit && demoChat.has(href);
+    if (!allowedDemo && !realChat(href)) hits.push(`${file}: chat link has no account id (${href})`);
+    if (!onKit && (demoChat.has(href) || /6653000221/.test(href))) hits.push(`${file}: leftover kit demo chat link`);
+  }
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical) {
+    const origin = process.env.PUBLIC_PREVIEW === 'true'
+      ? 'https://lilygoose89.github.io'
+      : (process.env.CNX_SITE || 'https://cnxweb.example');
+    const host = new URL(canonical, origin).host;
+    const preview = previewHost.test(host);
+    const noindex = html.includes('noindex');
+    if (preview && !noindex) hits.push(`${file}: preview host ${host} is missing noindex`);
+    if (!preview && noindex) hits.push(`${file}: production host ${host} still sends noindex`);
+  }
+}
+
+for (const [slug, name] of Object.entries(businesses)) {
+  const home = `dist/kit/templates/${slug}/index.html`;
+  const missing = `dist/kit/templates/${slug}/404/index.html`;
+  if (!existsSync(missing)) hits.push(`${slug}: missing 404 page`);
+  else {
+    const page = readFileSync(missing, 'utf8');
+    if (!page.includes(`/kit/templates/${slug}/`) && !page.includes('Back to')) hits.push(`${slug}: 404 does not link home`);
+  }
+  for (const file of walkHtml(`dist/kit/templates/${slug}`)) {
+    const html = readFileSync(file, 'utf8');
+    const h1 = html.match(/<h1\b/g) || [];
+    if (h1.length !== 1) hits.push(`${file}: ${h1.length} h1 headings`);
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const description = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+    if (!title.includes(name) || !description) hits.push(`${file}: title and description must name ${name}`);
+    if (!html.includes('property="og:image"') || !html.includes('rel="icon"')) {
+      hits.push(`${file}: missing social image or favicon`);
+    }
+    const credited = [...html.matchAll(/Ratings from ([^.<]+)\./g)].map((item) => item[1].trim());
+    const shown = ['Google', 'Facebook', 'GetYourGuide', 'TripAdvisor'].filter((source) => html.includes(`${source} `) && new RegExp(`${source} \\d`).test(html));
+    const embed = html.includes('google.com/maps/embed');
+    for (const source of credited) {
+      if (source === 'Google' && (shown.includes('Google') || embed)) continue;
+      if (!shown.includes(source)) hits.push(`${file}: credit for ${source} but that source is not on the page`);
+    }
+    for (const source of shown) {
+      if (!credited.includes(source)) hits.push(`${file}: ${source} rating has no credit`);
+    }
+    if (/Hours and address from Google|Place details and ratings from Google/.test(html)) {
+      hits.push(`${file}: Google credit does not match the data on the page`);
+    }
+  }
+  if (existsSync(home)) {
+    const html = readFileSync(home, 'utf8');
+    const credit = html.includes('Made by CNXweb');
+    if (freeTiers.has(slug) && !credit) hits.push(`${slug}: a free site must credit CNXweb`);
+    if (slug === 'solo' && credit) hits.push(`${slug}: a Basic site must not credit CNXweb`);
+  }
+}
+
 if (hits.length) {
   console.error('kit-check: failed');
   console.error(hits.join('\n'));
