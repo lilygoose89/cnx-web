@@ -87,3 +87,10 @@
   --heavy: 2px solid #00272b;
 }
 
+[data-skin='cnxweb'] {
+  --heading-case: uppercase;
+  --heading-tracking: 0;
+  --btn-fill: #00272b;
+  --btn-ink: #f5f0e8;
+}
+

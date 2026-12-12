@@ -18,6 +18,17 @@ async function files(dir, out = []) {
   return out;
 }
 
+const familyFromPackage = {
+  outfit: 'Outfit',
+  fredoka: 'Fredoka',
+  'source-serif-4': 'Source Serif 4',
+  fraunces: 'Fraunces',
+  lora: 'Lora',
+  'league-gothic': 'League Gothic',
+  'ibm-plex-sans': 'IBM Plex Sans',
+  'ibm-plex-sans-thai': 'IBM Plex Sans',
+};
+
 function namedFamilies(css) {
   const found = new Set();
   const re = /font-family:\s*([^;]+)/g;
@@ -28,6 +39,18 @@ function namedFamilies(css) {
       if (!name || name.startsWith('var(') || generics.has(name)) continue;
       found.add(name.replace(/ Thai$/, ''));
     }
+  }
+  return found;
+}
+
+function loadedFamilies(css) {
+  const found = new Set();
+  const re = /@fontsource\/([a-z0-9-]+)\//g;
+  let match;
+  while ((match = re.exec(css))) {
+    const name = familyFromPackage[match[1]];
+    if (!name) hits.push(`unknown font package @fontsource/${match[1]}`);
+    else found.add(name);
   }
   return found;
 }
@@ -61,8 +84,20 @@ for (const file of list) {
   }
 
   if (inSkin && file.endsWith('.css')) {
-    const families = namedFamilies(text);
-    if (families.size > 2) hits.push(`${rel}: ${families.size} font families (${[...families].join(', ')})`);
+    const declared = namedFamilies(text);
+    if (declared.size > 2) hits.push(`${rel}: ${declared.size} font families (${[...declared].join(', ')})`);
+    const fontFile = rel.replace('/skins/', '/fonts/');
+    if (fontFile !== rel) {
+      const loaded = loadedFamilies(await readFile(fontFile, 'utf8'));
+      if (loaded.size > 2) hits.push(`${fontFile}: loads ${loaded.size} families (${[...loaded].join(', ')})`);
+      for (const name of declared) {
+        if (!loaded.has(name)) hits.push(`${rel}: declares ${name} but ${fontFile} does not load it`);
+      }
+    }
+  }
+
+  if (rel.startsWith('src/kit/') && !rel.includes('/fonts/') && /@fontsource\//.test(text)) {
+    hits.push(`${rel}: font import belongs in src/kit/fonts`);
   }
 
   const kicker = /class="([^"]*\b(?:label|kicker|eyebrow)\b[^"]*)"/;
@@ -71,6 +106,12 @@ for (const file of list) {
     const whole = className.split(/\s+/).some((name) => /^(?:label|kicker|eyebrow)$/.test(name));
     if (whole) hits.push(`${rel}: eyebrow or kicker class`);
   }
+}
+
+for (const file of list.filter((item) => item.includes(`${path.sep}templates${path.sep}`) && item.endsWith('.astro') && !item.endsWith(`${path.sep}index.astro`))) {
+  const text = await readFile(file, 'utf8');
+  const imports = [...text.matchAll(/kit\/fonts\/([a-z0-9-]+)\.css/g)].map((match) => match[1]);
+  if (imports.length !== 1) hits.push(`${file}: a template loads ${imports.length} skin font files`);
 }
 
 for (const file of list.filter((item) => item.endsWith('.astro'))) {

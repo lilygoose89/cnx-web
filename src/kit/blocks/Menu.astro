@@ -23,7 +23,7 @@ const { variant = 'list', heading, groups, photo, photoAlt = '', anchor } = Astr
       {groups.map((group) => (
         <div>
           <h3>{group.name}</h3>
-          <ul class="kit-plain">
+          <ul class="kit-plain kit-rows">
             {group.items.map((item) => (
               <li>
                 <strong>{item.name}</strong> · {item.price}

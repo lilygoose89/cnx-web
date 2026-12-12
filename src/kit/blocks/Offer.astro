@@ -13,7 +13,7 @@ const { variant = 'prices', heading, items, anchor } = Astro.props;
 <section class="kit-block" id={anchor}>
   <div class="kit-wrap">
     <h2>{heading}</h2>
-    <ul class="kit-plain">
+    <ul class="kit-plain kit-rows">
       {items.map((item) => (
         <li>
           <strong>{item.name}</strong> · {variant === 'from' ? `from ${item.price}` : item.price}

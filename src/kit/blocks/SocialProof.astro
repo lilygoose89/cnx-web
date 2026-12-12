@@ -28,9 +28,21 @@ const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] }
     )}
     {variant === 'ratings' && (
       <ul class="kit-plain">
-        {ratings.map((item) => (
-          <li><span class="kit-stars" aria-hidden="true">★★★★★</span> {item.source} {item.score} · {item.count}</li>
-        ))}
+        {ratings.map((item) => {
+          const score = Number(item.score);
+          return (
+            <li>
+              <span class="kit-stars" aria-label={`${item.score} out of 5`}>
+                {[0, 1, 2, 3, 4].map((index) => {
+                  const fill = score - index;
+                  const kind = fill >= 0.75 ? 'full' : fill >= 0.25 ? 'half' : 'empty';
+                  return <span class={`kit-star kit-star--${kind}`} aria-hidden="true">★</span>;
+                })}
+              </span>
+              {item.source} {item.score} · {item.count}
+            </li>
+          );
+        })}
       </ul>
     )}
     {variant === 'press' && (

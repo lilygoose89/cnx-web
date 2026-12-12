@@ -13,7 +13,7 @@ const { variant = 'text', name, line, photo, photoAlt = '' } = Astro.props;
 ---
 
 <section class="kit-block">
-  <div class:list={['kit-wrap', variant === 'split' && 'kit-split']}>
+  <div class:list={['kit-wrap', variant === 'split' && 'kit-split', variant === 'photo' && 'kit-hero-photo']}>
     {variant !== 'text' && <Photo src={photo} alt={photoAlt} />}
     <div>
       <h1>{name}</h1>

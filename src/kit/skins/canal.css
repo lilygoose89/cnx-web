@@ -2,6 +2,10 @@
 [data-skin='canal'] {
   --font-heading: "Lora", serif;
   --font-body: "Outfit", sans-serif;
+  --heading-case: none;
+  --heading-tracking: 0;
+  --btn-fill: #1b2838;
+  --btn-ink: #f6f1e7;
   --color-dark: #1b2838;
   --color-bg: #f6f1e7;
   --color-highlight: #e4d3b4;

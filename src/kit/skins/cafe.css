@@ -2,6 +2,10 @@
 [data-skin='cafe'] {
   --font-heading: "Outfit", sans-serif;
   --font-body: "Fredoka", sans-serif;
+  --heading-case: none;
+  --heading-tracking: 0;
+  --btn-fill: #3f2a1d;
+  --btn-ink: #fffaf3;
   --color-dark: #3f2a1d;
   --color-bg: #f6ecdc;
   --color-highlight: #e39b4a;

@@ -17,13 +17,13 @@ const { variant = 'channels', heading, actions, anchor } = Astro.props;
       <div class="kit-split">
         <div class="kit-qr" role="img" aria-label="LINE QR code"></div>
         <div class="kit-actions">
-          {actions.map((action) => <a class="kit-btn" href={action.href}>{action.label}</a>)}
+          {actions.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
         </div>
       </div>
     )}
     {variant === 'platforms' && (
       <div class="kit-actions">
-        {actions.map((action) => <a class="kit-btn" href={action.href}>{action.label}</a>)}
+        {actions.map((action) => <a class="kit-btn kit-btn--fill" href={action.href}>{action.label}</a>)}
       </div>
     )}
   </div>

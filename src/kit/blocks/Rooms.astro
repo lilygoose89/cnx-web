@@ -15,7 +15,7 @@ const { variant = 'units', heading, units = [], amenities = [], anchor } = Astro
   <div class="kit-wrap">
     <h2>{heading}</h2>
     {variant === 'units' ? (
-      <ul class="kit-plain">
+      <ul class="kit-plain kit-rows">
         {units.map((unit) => (
           <li>
             <h3>{unit.name}</h3>
