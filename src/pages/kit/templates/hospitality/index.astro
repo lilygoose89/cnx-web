@@ -1,0 +1,35 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { exampleLinks } from '../../../../kit/example-links';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Hero from '../../../../kit/blocks/Hero.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import Rooms from '../../../../kit/blocks/Rooms.astro';
+import Showcase from '../../../../kit/blocks/Showcase.astro';
+import Visit from '../../../../kit/blocks/Visit.astro';
+import Book from '../../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Cta from '../../../../kit/blocks/Cta.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('hospitality');
+---
+
+<KitPage site="hospitality" skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Canal House Rooms — CNXweb" description="Two rooms in a house by the north moat. Example site.">
+    <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
+    <Hero variant="photo" name="Canal House Rooms" line="Two rooms in a family house by the north moat. No front desk. Write before you come." photo="/kit/kit-guest-room.webp" photoAlt="An empty guest bedroom with a made bed" />
+    <Story anchor="story" heading="The house" text="Niran’s family has lived in this lane since 1998. He opened the two rooms in 2018." />
+    <Rooms anchor="rooms" heading="Rooms" units={[
+      { name: 'Canal room', rate: '฿1,200 (~$35) a night', text: 'One double bed, a fan, and a window onto the lane.' },
+      { name: 'Garden room', rate: '฿1,400 (~$41) a night', text: 'One double bed and a small desk. The window faces the courtyard.' },
+    ]} />
+    <Rooms variant="amenities" heading="In the house" amenities={['Fan in every room', 'Wifi', 'Cold shower', 'No breakfast', 'Shoes off upstairs', 'Drinking water in the kitchen']} />
+    <Showcase variant="feature" heading="The courtyard" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard with a wooden table' }]} />
+    <PracticalInfo variant="policies" heading="House rules" items={['Check-in 14:00–18:00', 'Quiet after 22:00', 'Cancel by 15:00 the day before', 'No deposit on a direct note']} />
+    <Visit anchor="nearby" variant="nearby" heading="Around the house" hours={['Check-in 14:00–18:00', 'Check-out by 11:00']} address="9 Soi Wat Lok Molee, Chiang Mai" thai="9 ซอยวัดโลกโมฬี เชียงใหม่" parking="One scooter spot in the lane. Cars use the paid lot by Chang Phuak Gate." nearby={['Chang Phuak Gate, 6 minutes on foot', 'Wat Lok Molee, 3 minutes on foot', 'A morning market on the next soi']} />
+    <Book anchor="ask" heading="Book on a platform" actions={[{ label: 'Airbnb', href: exampleLinks.airbnb, tone: 'secondary' }, { label: 'Booking.com', href: exampleLinks.booking, tone: 'text' }, { label: 'Agoda', href: exampleLinks.agoda, tone: 'text' }]} />
+    <Cta variant="inline" heading="Or ask the house" text={`A direct note on ${decisions.hospitality.replyChannels.join(' or ')} is for dates the platforms do not show. There is no booking engine on this page.`} label="Write" href={exampleLinks.whatsapp} />
+    <SiteFooter site="hospitality" />
+</KitPage>

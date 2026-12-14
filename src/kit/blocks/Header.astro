@@ -1,0 +1,47 @@
+---
+/** job: Header. nav/inline on a wide page. header/compact under 720px. */
+import { u } from '../../lib/url';
+interface Link { label: string; href: string }
+interface Props {
+  variant?: 'responsive' | 'inline' | 'compact' | 'stack';
+  name: string;
+  links: Link[];
+  action?: Link;
+  mark?: string;
+}
+const { variant = 'responsive', name, links, action, mark = '' } = Astro.props;
+const navId = `kit-nav-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${variant}`;
+---
+
+<header class:list={['kit-block', 'kit-header', `kit-header--${variant}`]}>
+  <div class="kit-wrap kit-header-inner">
+    <a class="kit-brand" href={u('/')}>{mark && <img class="kit-mark" src={u(mark)} alt="" width="36" height="36" />}{name}</a>
+    <button class="kit-nav-toggle" type="button" aria-expanded="false" aria-controls={navId}>Menu</button>
+    <nav class="kit-nav-panel" id={navId} aria-label="Primary">
+      <ul class="kit-nav">
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    {action && <a class="kit-btn kit-btn--fill kit-header-action" href={action.href}>{action.label}</a>}
+  </div>
+</header>
+<script>
+  document.documentElement.classList.add('kit-js');
+  if (!window.__kitNav) {
+    window.__kitNav = true;
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('.kit-nav-toggle');
+      if (!button) return;
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (!open) document.getElementById(button.getAttribute('aria-controls'))?.querySelector('a')?.focus();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.kit-nav-toggle[aria-expanded="true"]').forEach((button) => {
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
+      });
+    });
+  }
+</script>

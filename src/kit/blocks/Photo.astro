@@ -1,0 +1,21 @@
+---
+import { u } from '../../lib/url';
+
+interface Props {
+  src?: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  narrow?: boolean;
+}
+
+const { src, alt, width = 1400, height = 788, narrow = false } = Astro.props;
+---
+
+{
+  src ? (
+    <img class:list={['kit-photo', narrow && 'kit-media--narrow']} src={u(src)} alt={alt} width={width} height={height} />
+  ) : (
+    <div class="kit-photo kit-photo--empty" role="img" aria-label={alt} />
+  )
+}

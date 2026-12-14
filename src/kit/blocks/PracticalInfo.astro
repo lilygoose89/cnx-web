@@ -1,0 +1,93 @@
+---
+/** job: Practical info */
+interface Prep { item: string; need: 'required' | 'optional'; note: string; }
+interface Guarantee { covered: string; duration: string; conditions: string; policy: string; claim: string; }
+interface Urgent { channel: string; hours: string; counts: string; surcharge: string; }
+interface Props {
+  variant?: 'facts' | 'payment' | 'policies' | 'area' | 'prepare' | 'guarantee' | 'urgent';
+  heading: string;
+  items?: string[];
+  languages?: readonly string[];
+  anchor?: string;
+  level?: 1 | 2;
+  areas?: string[];
+  exclusions?: string[];
+  travel?: string;
+  prepare?: Prep[];
+  guarantee?: Guarantee;
+  urgent?: Urgent;
+  facts?: { label: string; value: string }[];
+  placeId?: string;
+  lat?: number;
+  lng?: number;
+}
+const { variant = 'facts', heading, items = [], languages = [], anchor, level = 2, areas = [], exclusions = [], travel, prepare = [], guarantee, urgent, facts = [], placeId = '', lat, lng } = Astro.props;
+const factLabels = ['Duration', 'Group', 'Meet', 'Included', 'Bring'];
+const factRows = facts.length ? facts : items.map((value, index) => ({ label: factLabels[index] || 'Note', value }));
+const spoken = variant === 'payment' || variant === 'facts' ? [] : languages;
+const directions = placeId && /^[A-Za-z0-9_-]{8,}$/.test(placeId)
+  ? `https://www.google.com/maps/dir/?api=1&destination_place_id=${encodeURIComponent(placeId)}`
+  : typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+    : '';
+const Title = level === 1 ? 'h1' : 'h2';
+const show = variant !== 'guarantee' && variant !== 'urgent' || (variant === 'guarantee' && guarantee) || (variant === 'urgent' && urgent);
+---
+
+{show && <section class="kit-block" id={anchor} data-variant={variant}>
+  <div class="kit-wrap">
+    <Title>{heading}</Title>
+    {variant === 'facts' ? (
+      <dl class="kit-facts">
+        {factRows.map((row) => (
+          <div>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : items.length > 0 && (
+      <ul class:list={['kit-plain', variant !== 'area' && 'kit-rows']}>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    )}
+    {spoken.length > 0 && <p>Languages spoken: {spoken.join(', ')}.</p>}
+    {directions && <p><a class="kit-link--block" href={directions}>Directions</a></p>}
+    {variant === 'area' && areas.length > 0 && (
+      <>
+        <h3>Areas served</h3>
+        <ul class="kit-list">{areas.map((item) => <li>{item}</li>)}</ul>
+        {exclusions.length > 0 && <h3>Not covered</h3>}
+        {exclusions.length > 0 && <ul class="kit-list">{exclusions.map((item) => <li>{item}</li>)}</ul>}
+        {travel && <p>{travel}</p>}
+      </>
+    )}
+    {variant === 'prepare' && (
+      <ul class="kit-plain kit-rows">
+        {prepare.map((item) => (
+          <li>
+            <strong>{item.item}</strong> · {item.need}
+            <p>{item.note}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+    {variant === 'guarantee' && guarantee && (
+      <>
+        <p>Covered: {guarantee.covered}</p>
+        <p>How long: {guarantee.duration}</p>
+        <p>Conditions: {guarantee.conditions}</p>
+        <p>Policy: {guarantee.policy}</p>
+        <p>How to claim: {guarantee.claim}</p>
+      </>
+    )}
+    {variant === 'urgent' && urgent && (
+      <>
+        <p>After hours: {urgent.channel}</p>
+        <p>Hours covered: {urgent.hours}</p>
+        <p>What counts as urgent: {urgent.counts}</p>
+        <p>Surcharge: {urgent.surcharge}</p>
+      </>
+    )}
+  </div>
+</section>}

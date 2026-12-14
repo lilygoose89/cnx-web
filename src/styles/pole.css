@@ -352,8 +352,12 @@
   background: linear-gradient(180deg, #fff 0%, #fff5fa 100%);
 }
 
+.pole-body .baht {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
 .price-card .baht {
-  font-family: Fredoka, sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
   font-weight: 600;
   font-size: 2rem;
   color: var(--pink);

@@ -1,0 +1,17 @@
+---
+import '../../../../kit/fonts/cnxweb.css';
+import { experiences as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+const bar = placed('experiences');
+---
+
+<KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — About — Old Wall Walks — CNXweb" description="Who leads the Saturday walk.">
+  <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
+  <p class="kit-wrap">Basic and up example. A free site is one page.</p>
+  <Story level={1} variant="owner" heading="Siriwat Pong, who leads the walk" text="Siriwat has led this walk since 2016. He grew up inside the old city and still starts at the north gate, because that corner shows the wall, the moat, and a market lane in one hour. He keeps the group to eight people so everyone can hear him without a speaker." languages={decisions.experiences.languagesSpoken} />
+  <SiteFooter site="experiences" />
+</KitPage>

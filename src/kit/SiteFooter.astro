@@ -1,0 +1,18 @@
+---
+/** The same footer on every page of one template. */
+import Footer from './blocks/Footer.astro';
+import { decisions, type SiteName } from './decisions';
+
+interface Props { site: SiteName; sources?: string[] }
+const { site, sources = [] } = Astro.props;
+const entry = decisions[site];
+---
+
+<Footer
+  name={entry.name}
+  line={entry.line}
+  channel={entry.channel}
+  privacyHref={entry.privacy}
+  credit={entry.credit}
+  sources={sources}
+/>

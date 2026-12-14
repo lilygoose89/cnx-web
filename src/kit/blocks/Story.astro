@@ -1,0 +1,59 @@
+---
+/** job: Story */
+import { u } from '../../lib/url';
+interface Person {
+  name: string;
+  role: string;
+  text: string;
+  qualifications?: string;
+  specialties?: string;
+  experience?: string;
+  languages?: string;
+  bookingHref?: string;
+  bookingLabel?: string;
+  photo?: string;
+  photoAlt?: string;
+}
+interface Props {
+  variant?: 'about' | 'owner' | 'team';
+  heading: string;
+  text: string;
+  people?: Person[];
+  languages?: readonly string[];
+  level?: 1 | 2;
+  anchor?: string;
+}
+const { variant = 'about', heading, text, people = [], languages = [], level = 2, anchor } = Astro.props;
+const Title = level === 1 ? 'h1' : 'h2';
+const Person = level === 1 ? 'h2' : 'h3';
+const sharedLanguages = people.length > 0 && people.every((person) => person.languages && person.languages === people[0].languages)
+  ? people[0].languages
+  : '';
+const blockLanguages = sharedLanguages || (variant !== 'team' && languages.length ? languages.join(', ') : '');
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <Title>{heading}</Title>
+    <p>{text}</p>
+    {variant !== 'about' && people.length > 0 && (
+      <ul class:list={['kit-plain', variant === 'team' && 'kit-cols kit-cols--2']}>
+        {people.map((person) => (
+          <li>
+            {person.photo && <img src={u(person.photo)} alt={person.photoAlt || person.name} width="160" height="160" />}
+            <Person>{person.name}</Person>
+            {person.role && <p>{person.role}</p>}
+            {person.text && <p>{person.text}</p>}
+            <dl class="kit-facts">
+              {person.specialties && <div><dt>Specialty</dt><dd>{person.specialties}</dd></div>}
+              {person.experience && <div><dt>Experience</dt><dd>{person.experience}</dd></div>}
+              {person.languages && !sharedLanguages && <div><dt>Languages</dt><dd>{person.languages}</dd></div>}
+            </dl>
+            {person.bookingHref && <p><a href={person.bookingHref}>{person.bookingLabel || 'Book'}</a></p>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {blockLanguages && <p>Languages spoken: {blockLanguages}.</p>}
+  </div>
+</section>

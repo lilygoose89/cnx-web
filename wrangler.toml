@@ -1,0 +1,7 @@
+# Cloudflare Pages project for the static dist/ build.
+# This file does not deploy anything. There is no account id and no secret.
+# Steps live in the README. Do not run a production deploy from CI.
+
+name = "cnx-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

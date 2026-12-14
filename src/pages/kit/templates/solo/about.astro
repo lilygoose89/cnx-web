@@ -1,0 +1,20 @@
+---
+import '../../../../kit/fonts/desk.css';
+import { solo as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import Credentials from '../../../../kit/blocks/Credentials.astro';
+import Form from '../../../../kit/blocks/Form.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+const bar = placed('solo');
+---
+
+<KitPage site="solo" skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — About — Lantern Visa Desk — CNXweb" description="Who checks the form at Lantern Visa Desk.">
+  <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} mark={bar.mark} />
+  <Story level={1} variant="owner" heading="Mali Chaichana, who runs the desk" text="Mali opened the desk in 2019 after years of sitting with friends over the same forms. She still sees one person at a time, because a missed line costs another trip. She checks the form. She does not speak for an embassy." languages={decisions.solo.languagesSpoken} />
+  <Credentials heading="Credentials" items={[{ text: 'Business registration', issuer: 'Chiang Mai municipality' }]} />
+  <Form id="contact" variant="note" heading="Write to the desk" note={`We reply ${decisions.solo.replyTime}.`} endpoint={decisions.solo.endpoint} replyChannels={decisions.solo.replyChannels} replyTime={decisions.solo.replyTime} demo />
+  <SiteFooter site="solo" />
+</KitPage>

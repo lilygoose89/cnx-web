@@ -1,0 +1,7 @@
+# Local Cloudflare Pages secrets for `wrangler pages dev`.
+# Copy to .dev.vars. Do not commit .dev.vars. Do not put real keys in git.
+
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+BREVO_TO_EMAIL=
+BREVO_SENDER_NAME=CNX Web

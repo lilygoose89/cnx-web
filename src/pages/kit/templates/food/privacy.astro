@@ -1,0 +1,16 @@
+---
+import '../../../../kit/fonts/cafe.css';
+import { food as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import PrivacyNote from '../../../../kit/blocks/PrivacyNote.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('food');
+---
+
+<KitPage site="food" skin="cafe" recipe={recipe} ogImage="/kit/kit-cafe-room.webp" favicon="/kit/marks/food.svg" title="Example — Privacy and terms — North Gate Kitchen — CNXweb" description="How North Gate Kitchen keeps the details you send.">
+  <Header name="North Gate Kitchen" links={bar.links} action={bar.action} />
+  <PrivacyNote site="food" />
+  <SiteFooter site="food" />
+</KitPage>

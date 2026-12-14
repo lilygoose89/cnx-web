@@ -1,0 +1,27 @@
+---
+/** job: Fit */
+interface Props {
+  variant?: 'split' | 'stack';
+  heading: string;
+  yes: string[];
+  no: string[];
+  anchor?: string;
+}
+const { variant = 'split', heading, yes, no, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <div class:list={[variant === 'split' && 'kit-split']}>
+      <div>
+        <h3>Who it is for</h3>
+        <ul class="kit-list">{yes.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Who it is not for</h3>
+        <ul class="kit-list">{no.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import MissingNote from '../../../../kit/blocks/MissingNote.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('hospitality');
+---
+
+<KitPage site="hospitality" skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Page not found — Canal House Rooms — CNXweb" description="That page is not on Canal House Rooms.">
+  <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
+  <MissingNote site="hospitality" />
+  <SiteFooter site="hospitality" />
+</KitPage>

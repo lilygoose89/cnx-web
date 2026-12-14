@@ -1,0 +1,525 @@
+---
+import '../../kit/fonts/cafe.css';
+import '../../kit/fonts/frame.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KitShell from '../../kit/KitShell.astro';
+import { u } from '../../lib/url';
+import { exampleLinks } from '../../kit/example-links';
+import Header from '../../kit/blocks/Header.astro';
+import Footer from '../../kit/blocks/Footer.astro';
+import Hero from '../../kit/blocks/Hero.astro';
+import SocialProof from '../../kit/blocks/SocialProof.astro';
+import Benefits from '../../kit/blocks/Benefits.astro';
+import Offer from '../../kit/blocks/Offer.astro';
+import Menu from '../../kit/blocks/Menu.astro';
+import Treatments from '../../kit/blocks/Treatments.astro';
+import Schedule from '../../kit/blocks/Schedule.astro';
+import Rooms from '../../kit/blocks/Rooms.astro';
+import Process from '../../kit/blocks/Process.astro';
+import Showcase from '../../kit/blocks/Showcase.astro';
+import Story from '../../kit/blocks/Story.astro';
+import Fit from '../../kit/blocks/Fit.astro';
+import Credentials from '../../kit/blocks/Credentials.astro';
+import Cta from '../../kit/blocks/Cta.astro';
+import Chat from '../../kit/blocks/Chat.astro';
+import Book from '../../kit/blocks/Book.astro';
+import PracticalInfo from '../../kit/blocks/PracticalInfo.astro';
+import Visit from '../../kit/blocks/Visit.astro';
+import Faq from '../../kit/blocks/Faq.astro';
+import Notice from '../../kit/blocks/Notice.astro';
+import Form from '../../kit/blocks/Form.astro';
+import Listings from '../../kit/blocks/Listings.astro';
+import { decisions } from '../../kit/decisions';
+import Breaks from '../../kit/blocks/Breaks.astro';
+import Specimen from '../../kit/blocks/Specimen.astro';
+
+const skins = ['frame', 'cnxweb', 'cafe'] as const;
+const asked = Astro.url.searchParams.get('skin');
+const skin = skins.find((item) => item === asked) ?? 'frame';
+const links = [
+  { label: 'Menu', href: '#menu' },
+  { label: 'Visit', href: '#visit' },
+  { label: 'Contact', href: '#form' },
+];
+const quote = { name: 'Nok S.', text: 'The khao soi arrived hot, and the bill matched the board.', detail: 'Lunch, March' };
+const ratings = [
+  { source: 'Google', score: '4.8', count: '126 reviews' },
+  { source: 'TripAdvisor', score: '4.5', count: '40 reviews' },
+];
+const benefits = [
+  { title: 'One pot', text: 'The broth simmers from 06:00 and is finished by 14:30.' },
+  { title: 'Short walk', text: 'Four minutes from Chang Phuak Gate, on the north side.' },
+];
+const prices = [
+  { name: 'Bowl', price: '฿80 (~$2)', lines: ['Noodles, broth, and herbs'] },
+  { name: 'Set', price: '฿140 (~$4)', lines: ['Bowl plus iced tea'] },
+];
+const menu = [{ name: 'Bowls', items: [{ name: 'Khao soi', price: '฿80 (~$2)', note: 'Chicken', tags: ['contains gluten'] }] }];
+const treatments = [{ name: 'Thai massage', duration: '60 min', price: '฿500 (~$15)', text: 'Full body, on a floor mat, with light pressure.' }];
+const photo = '/kit/kit-cafe-room.webp';
+---
+
+<BaseLayout title={`Block library — ${skin} — CNXweb`} description="Unbranded blocks for assembling a client site. Example content.">
+  <KitShell skin={skin}>
+  <div class="kit-page">
+    <div class="kit-wrap kit-block">
+      <h1>Block library</h1>
+      <p>Each block is named for its job. Switch the skin to see the same structure in the wireframe, in CNXweb, or in the cafe demo.</p>
+      <h2>Rules</h2>
+      <ol>
+        <li>R1. One filled button in a section. The header counts on its own. kit:check counts kit-btn--fill.</li>
+        <li>R2. No stand-in text, empty slots, or a sample-domain form endpoint. kit:check.</li>
+        <li>R3. Languages spoken once on a template page, and no heading is named Languages. kit:check.</li>
+        <li>R4. An h3 comes after an h2. kit:check.</li>
+        <li>R5. A showcase photo narrower than 1.5 uses --media-narrow. Wider photos stay full width.</li>
+        <li>R6. A Google credit appears only when that page shows Google data. kit:check.</li>
+        <li>R7. A credential needs an issuer. No ID document. kit:check.</li>
+        <li>R8. Headings stay sentence case. kit:check fails text-transform: uppercase on a heading.</li>
+        <li>R9. No eyebrow above a heading in the kit.</li>
+        <li>R10. At most two font families on a page. kit:check.</li>
+        <li>R11. No children in photos. About pages on these examples use no photo.</li>
+        <li>R12. Free is one page: credit on, no form, no quote/request, and About is an on-page story. Paid is more pages, a form, quote/request, no credit, and the owner directs the choices and the edits. The blocks are the same. kit:check.</li>
+      </ol>
+      <p class="kit-actions">
+        {skins.map((item) => (
+          <a class:list={['kit-btn', item === skin && 'kit-btn--fill']} href={`${u('/kit/')}?skin=${item}`}>{item}</a>
+        ))}
+        <a class="kit-btn" href={u('/kit/templates/')}>Templates</a>
+      </p>
+    </div>
+
+    <nav class="kit-wrap" aria-label="Jobs">
+      <ul class="kit-jump">
+        <li><a href="#header">Header</a></li>
+        <li><a href="#hero">Hero</a></li>
+        <li><a href="#social">Social proof</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#offer">Offer</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#fit">Fit</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#cta">CTA</a></li>
+        <li><a href="#chat">Chat</a></li>
+        <li><a href="#book">Book or order</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#notice">Notice</a></li>
+        <li><a href="#practical">Practical info</a></li>
+        <li><a href="#decisions">Site decisions</a></li>
+        <li><a href="#form">Contact form</a></li>
+        <li><a href="#breaks">Breaks</a></li>
+        <li><a href="#service-blocks">Service blocks</a></li>
+        <li><a href="#footer">Footer</a></li>
+      </ul>
+    </nav>
+
+    <section class="kit-block" id="decisions">
+      <div class="kit-wrap">
+        <h2>Site decisions</h2>
+        <h3>Nav</h3>
+        <p>header/row. Use when there are 2 to 5 links and the row is at least 768px wide. Config: nav, actions. The filled action is not repeated in the list.</p>
+        <Header variant="inline" name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'About', href: '#story' }]} action={{ label: 'Order', href: '#book' }} />
+        <p>header/compact. Use when the row is under 720px. Config: nav, actions.</p>
+        <Header variant="compact" name="North Gate Kitchen" links={[{ label: 'Menu', href: '#menu' }, { label: 'Hours', href: '#visit' }, { label: 'About', href: '#story' }]} action={{ label: 'Order', href: '#book' }} />
+        <h3>Buttons</h3>
+        <p>button/primary. Use when actions.tone is primary. One filled button in the section. Config: actions.tone.</p>
+        <p><a class="kit-btn kit-btn--fill" href="#book">Order</a></p>
+        <p>button/text. Use when actions.tone is text, including every platform link. Config: actions.tone.</p>
+        <p><a class="kit-btn" href={exampleLinks.lineMan}>LINE MAN</a></p>
+        <h3>Footer</h3>
+        <p>footer/row. Use when credit is true. Config: footer/row {'{'}credit: true{'}'}.</p>
+        <Footer name="Palm Lane Massage" line="Two rooms, off Nimman." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/wellness/privacy/" credit />
+        <p>footer/row. Use when credit is false. Config: footer/row {'{'}credit: false{'}'}.</p>
+        <Footer name="Lantern Visa Desk" line="One desk. Form checks, not legal advice." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/solo/privacy/" />
+        <p>footer/row. Use when a rating on the page has source Google. Config: footer/row {'{'}google: true{'}'}.</p>
+        <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." channel={{ label: 'LINE', href: exampleLinks.line }} privacyHref="/kit/templates/food/privacy/" credit google />
+        <h3>Contact</h3>
+        <p>form/stack. Use when tier is basic or custom and form.endpoint is set, or the page is a kit demo. Config: form.endpoint, form.replyChannels.</p>
+        <Form id="decision-form" heading="Write to the desk" demo replyChannels={['Email', 'LINE']} />
+        <p>chat/row. Use when form.endpoint is empty. Config: replyChannels.</p>
+        <Chat variant="row" heading="Message the shop" actions={[{ label: 'LINE', href: exampleLinks.line }, { label: 'WhatsApp', href: exampleLinks.whatsapp }]} />
+        <h3>About</h3>
+        <p>story/single. Use when there is one person and no photo, or the photo is of an adult. Config: heading, text, languagesSpoken.</p>
+        <Story heading="Mali Chaichana, who runs the desk" text="Mali checks the form with you before you file it. This is a form check, not legal advice." languages={['English', 'Thai']} />
+        <p>story/team. Use when people.length is greater than 1. Config: people.</p>
+        <Story variant="team" heading="Who is here" text="Two people work the rooms." people={[{ name: 'Pim Srisuk', role: 'Thai massage', text: 'Twelve years in the shop.', languages: 'Thai and English' }]} />
+        <p>credentials/stack. Use when every item has an issuer. Config: items.</p>
+        <Credentials heading="Credentials" items={[{ text: 'Business registration', issuer: 'Chiang Mai municipality' }]} />
+        <h3>Defaults</h3>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Example</th><th>Tier</th><th>Nav</th><th>Action</th><th>Footer</th><th>Contact</th><th>About</th></tr>
+          </thead>
+          <tbody>
+            {Object.values(decisions).map((site) => (
+              <tr>
+                <td>{site.name}</td>
+                <td>{site.tier === 'free' ? 'Free' : 'Basic'}</td>
+                <td>{site.nav.map((item) => item.label).join(', ')}</td>
+                <td>{site.action.label}</td>
+                <td>{`footer/row {credit:${site.credit}}`}</td>
+                <td>{site.form ? 'form/stack' : 'chat/row'}</td>
+                <td>{site.tier === 'free' ? 'story/single on the home page' : 'story/owner, credentials/stack'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3>Tier limits</h3>
+        <p>Free and paid use the same blocks. Paid work is more pages, a form, quote/request, no “Made by CNXweb” line, and the owner directs the choices and the edits. A mark renders when the client has one. A photo hero renders when a good photo exists. Same blocks on every tier.</p>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Limit</th><th>Free</th><th>Paid</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pages</td><td>1</td><td>Basic is about 5. Custom is scoped with the owner.</td></tr>
+            <tr><td>Form</td><td>No</td><td>Basic and up</td></tr>
+            <tr><td>quote/request</td><td>No</td><td>Basic and up</td></tr>
+            <tr><td>Made by CNXweb</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Direction</td><td>We assemble the page from public data</td><td>The owner directs the choices, and edits</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Specimen job="Header" id="header" variant="row" code="header/row">
+    <Header name="North Gate Kitchen" links={links} />
+    </Specimen>
+
+    <Specimen variant="stack" code="header/stack">
+    <Header variant="stack" name="North Gate Kitchen" links={links} />
+    </Specimen>
+    <Specimen variant="compact" code="header/compact">
+    <Header variant="compact" name="North Gate Kitchen" links={links} action={{ label: 'Order', href: '#book' }} />
+    </Specimen>
+
+    <Specimen job="Hero" id="hero" variant="band" code="hero/band">
+    <Hero variant="photo" name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." photo={photo} photoAlt="Empty cafe tables in warm daylight" />
+    </Specimen>
+
+    <Specimen variant="split" code="hero/split">
+    <Hero variant="split" name="North Gate Kitchen" line="A six-seat shop north of the old city wall." photo="/kit/kit-lane.webp" photoAlt="A quiet lane in daylight" />
+    </Specimen>
+
+    <Specimen variant="single" code="hero/single">
+    <Hero name="North Gate Kitchen" line="Chicken khao soi, 11:00–14:30, closed Tuesday." />
+
+    </Specimen>
+
+    <Specimen job="Social proof" id="social" variant="single, testimonial" code="social-proof/testimonial">
+    <SocialProof variant="testimonial" quotes={[quote]} />
+    </Specimen>
+
+    <Specimen variant="single, quote" code="social-proof/quote">
+    <SocialProof quotes={[quote]} />
+    </Specimen>
+
+    <Specimen variant="row, ratings" code="social-proof/ratings">
+    <SocialProof variant="ratings" ratings={ratings} />
+    </Specimen>
+
+    <Specimen variant="row, press" code="social-proof/press">
+    <SocialProof variant="press" names={['City News', 'Morning Table']} />
+    </Specimen>
+
+    <Specimen variant="row, results" code="social-proof/results">
+    <SocialProof variant="results" results={[{ value: '126', label: 'Google reviews' }, { value: '4.8', label: 'Average score' }]} />
+
+    </Specimen>
+
+    <Specimen job="Benefits" id="benefits" variant="row" code="benefits/row">
+    <Benefits variant="icons" heading="Why people stop in" items={benefits} />
+    </Specimen>
+
+    <Specimen variant="split" code="benefits/split">
+    <Benefits variant="rows" heading="Why people stop in" items={[
+      { ...benefits[0], photo: '/kit/kit-treatment-room.webp', photoAlt: 'An empty treatment room' },
+      { ...benefits[1], photo: '/kit/kit-guest-room.webp', photoAlt: 'An empty guest bedroom' },
+    ]} />
+    </Specimen>
+
+    <Specimen variant="stack" code="benefits/stack">
+    <Benefits heading="Why people stop in" items={benefits} />
+
+    </Specimen>
+
+    <Specimen job="Offer" id="offer" variant="plans" code="offer/plans" use="the customer pays on a repeating period, such as a membership, a school term, or a standing visit." config="plan, price, period, included, limits, trial, minimum, cancel">
+    <Offer variant="plans" heading="Studio membership" plans={[{ name: 'Drop-in', price: '฿400 (~$12)', period: 'per class', included: ['One mat', 'A towel'], limits: 'One class', cancel: 'No charge if you cancel before 18:00 the day before.' }, { name: 'Month', price: '฿2,800 (~$80)', period: 'per month', included: ['8 classes', 'A locker on class day'], limits: '8 classes in the month', trial: 'First class is ฿0', minimum: 'One month', cancel: 'Write before the next billing date. The current month is not refunded.' }]} />
+    </Specimen>
+
+    <Specimen variant="stack, prices" code="offer/prices">
+    <Offer heading="Lunch" items={prices} />
+    </Specimen>
+
+    <Specimen job="Menu" id="menu" variant="stack" code="menu/stack">
+    <Menu heading="Today" groups={menu} />
+    </Specimen>
+
+    <Specimen variant="split" code="menu/split">
+    <Menu variant="photo" heading="Today" groups={menu} photo="/kit/kit-khao-soi.webp" photoAlt="Chicken khao soi in a bowl" />
+
+    </Specimen>
+
+    <Specimen job="Treatments" id="treatments" variant="stack" code="treatments/stack">
+    <Treatments heading="Treatments" items={treatments} />
+    </Specimen>
+
+    <Specimen variant="row" code="treatments/row">
+    <Treatments variant="rows" heading="Treatments" items={treatments} />
+
+    </Specimen>
+
+    <Specimen job="Schedule" id="schedule" variant="stack, dates" code="schedule/dates">
+    <Schedule heading="This week" rows={[{ when: 'Sat 14 Dec', what: 'Wheel class, 10:00–12:00' }]} />
+    </Specimen>
+
+    <Specimen variant="row, week" code="schedule/week">
+    <Schedule variant="week" heading="Weekly" rows={[{ when: 'Mon–Fri', what: 'Walks at 08:00' }]} />
+    </Specimen>
+
+    <Specimen variant="split, itinerary" code="schedule/itinerary">
+    <Schedule variant="itinerary" heading="The walk" rows={[{ when: '08:00', what: 'Meet at Tha Phae Gate' }]} included={['Guide', 'Water']} bring={['Hat', 'Closed shoes']} meet="Tha Phae Gate, north side" size="8 people" />
+
+    </Specimen>
+
+    <Specimen job="Rooms" id="rooms" variant="stack" code="rooms/stack">
+    <Rooms heading="Rooms" units={[{ name: 'Canal room', rate: '฿1,200 (~$35)', text: 'One double bed, fan, and a desk.' }]} />
+    </Specimen>
+
+    <Specimen variant="row, amenities" code="rooms/amenities">
+    <Rooms variant="amenities" heading="In the house" amenities={['Fan', 'Wifi', 'Cold shower']} />
+
+    </Specimen>
+
+    <Specimen job="Process" id="process" variant="stack" code="process/stack">
+    <Process heading="How a visit works" steps={['Write on the channel you use.', 'We confirm a time.', 'You come at that time.']} />
+    </Specimen>
+
+    <Specimen variant="row" code="process/row">
+    <Process variant="inline" heading="How a visit works" steps={['Write on the channel you use.', 'We confirm a time.', 'You come at that time.']} />
+
+    </Specimen>
+
+    <Specimen job="Showcase" id="showcase" variant="row" code="showcase/row">
+    <Showcase heading="The room" shots={[{ src: '/kit/kit-desk.webp', alt: 'An empty writing desk' }, { src: '/kit/kit-old-wall.webp', alt: 'The old city wall and moat' }]} />
+    </Specimen>
+
+    <Specimen variant="single" code="showcase/single">
+    <Showcase variant="feature" heading="The room" shots={[{ src: '/kit/kit-courtyard.webp', alt: 'An empty courtyard' }]} />
+    </Specimen>
+
+    <Specimen variant="split, before and after" code="showcase/before-after">
+    <Showcase variant="compare" heading="The same table" shots={[{ src: '/kit/kit-table-before.webp', alt: 'The table before the bowl' }, { src: '/kit/kit-table-after.webp', alt: 'The same table with khao soi' }]} />
+
+    </Specimen>
+
+    <Specimen job="Story" id="story" variant="single" code="story/single">
+    <Story heading="The shop" text="Mai opened the shop in 2019. She cooks. Her brother takes the orders." />
+    </Specimen>
+
+    <Specimen variant="single, owner" code="story/owner">
+    <Story variant="owner" heading="Mai" text="She learned the broth from her aunt in Lamphun." people={[{ name: 'Mai Thong', role: 'Owner and cook', text: 'English and Thai. In the shop Tue–Sun.' }]} />
+    </Specimen>
+
+    <Specimen variant="row, team" code="story/team">
+    <Story variant="team" heading="Who is here" text="Two people run the room." people={[{ name: 'Mai Thong', role: 'Cook', text: 'Thai and English.' }, { name: 'Anan Thong', role: 'Front', text: 'Thai and English.' }]} />
+
+    </Specimen>
+
+    <Specimen job="Fit" id="fit" variant="split" code="fit/split">
+    <Fit heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
+    </Specimen>
+
+    <Specimen variant="stack" code="fit/stack">
+    <Fit variant="stack" heading="A good fit" yes={['You want a person, not a call center.']} no={['You need a same-day embassy appointment.']} />
+
+    </Specimen>
+
+    <Specimen job="Credentials" id="credentials" variant="stack" code="credentials/stack">
+    <Credentials heading="On the wall" items={[{ text: 'Shop license', issuer: 'Chiang Mai municipality' }, { text: 'Food safety check, March 2026', issuer: 'Chiang Mai municipality' }]} />
+    </Specimen>
+
+    <Specimen variant="row" code="credentials/row">
+    <Credentials variant="row" heading="On the wall" items={[{ text: 'Shop license', issuer: 'Chiang Mai municipality' }, { text: 'Food safety check', issuer: 'Chiang Mai municipality' }]} />
+
+    </Specimen>
+
+    <Specimen job="CTA" id="cta" variant="band" code="cta/band">
+    <Cta heading="Come for lunch" text="Last order is 14:15." label="See hours" />
+    </Specimen>
+
+    <Specimen variant="single" code="cta/single">
+    <Cta variant="inline" heading="Come for lunch" text="Last order is 14:15." label="See hours" />
+    </Specimen>
+
+    <Specimen variant="sticky" code="chat/sticky">
+    <Chat variant="sticky" heading="Message the shop" actions={[{ label: 'LINE', href: exampleLinks.line }]} />
+    </Specimen>
+
+    <Specimen job="Practical info" id="practical" variant="stack, facts" code="practical/facts">
+    <PracticalInfo heading="Key facts" languages={['English', 'Thai']} items={['2 hours', '8 people', 'Meet at the gate']} />
+    </Specimen>
+    <Specimen variant="stack, payment" code="practical/payment">
+    <PracticalInfo variant="payment" heading="How to pay" items={['Cash', 'PromptPay']} />
+    </Specimen>
+    <Specimen variant="stack, policies" code="practical/policies">
+    <PracticalInfo variant="policies" heading="House rules" items={['Quiet after 22:00']} />
+    </Specimen>
+    <Specimen variant="stack, area" code="practical/area">
+    <PracticalInfo variant="area" heading="Where this works" items={['Chiang Mai city']} />
+    </Specimen>
+
+    <Specimen job="Chat" id="chat" variant="split" code="chat/split">
+    <Chat heading="Reach the shop" />
+    </Specimen>
+    <Specimen variant="row" code="chat/row">
+    <Chat variant="row" heading="Reach the shop" />
+    </Specimen>
+
+    <Specimen job="Book or order" id="book" variant="row" code="book/row">
+    <Book heading="Order or book" actions={[{ label: 'Grab', href: exampleLinks.grab }, { label: 'LINE MAN', href: exampleLinks.lineMan }, { label: 'foodpanda', href: exampleLinks.foodpanda }, { label: 'Fresha', href: exampleLinks.fresha }]} />
+    </Specimen>
+    <Specimen variant="stack" code="book/stack">
+    <Book variant="stack" heading="Order or book" actions={[{ label: 'Klook', href: exampleLinks.klook }, { label: 'Viator', href: exampleLinks.viator }]} />
+    </Specimen>
+
+    <Specimen job="Visit" id="visit" variant="split, owner" code="visit/owner">
+    <Visit variant="owner" heading="Visit" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" mapSrc="/kit/maps/chang-phuak.webp" />
+    </Specimen>
+
+    <Specimen variant="split, embed" code="visit/embed">
+    <Visit variant="embed" heading="Visit" hours={['Tue–Sun 11:00–14:30', 'Closed Monday']} address="18 Chang Phuak, Chiang Mai" />
+    </Specimen>
+
+    <Specimen variant="split, nearby" code="visit/nearby">
+    <Visit variant="nearby" heading="Around the shop" hours={['Tue–Sun 11:00–14:30']} address="18 Chang Phuak, Chiang Mai" nearby={['Chang Phuak Gate, 4 minutes on foot', 'Wat Lok Molee, 8 minutes on foot']} />
+
+    </Specimen>
+
+    <Specimen job="FAQ" id="faq" variant="stack" code="faq/stack">
+    <Faq heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Do you take a late table?', a: 'Last order is 14:15.' }] }]} />
+    </Specimen>
+
+    <Specimen variant="split" code="faq/split">
+    <Faq variant="columns" heading="Questions" groups={[{ name: 'Hours', items: [{ q: 'Are you open Monday?', a: 'No. Tuesday is the next lunch.' }] }, { name: 'Payment', items: [{ q: 'Do you take a card?', a: 'Cash and Thai bank transfer.' }] }]} />
+
+    </Specimen>
+
+    <Specimen job="Notice" id="notice" variant="band" code="notice/band">
+    <Notice text="Closed 13–15 April for Songkran. We reopen 16 April at 11:00." />
+    </Specimen>
+
+    <Specimen variant="single" code="notice/single">
+    <Notice variant="inline" text="The Tuesday special is chicken khao soi, ฿80 (~$2)." />
+
+    </Specimen>
+
+    <Specimen job="Contact form" id="form" variant="stack" code="form/stack">
+    <Form heading="Write to the shop" demo replyChannels={['Email', 'LINE']} />
+    </Specimen>
+
+    <Specimen variant="success" code="form/success">
+    <Form variant="success" heading="Message sent" />
+    </Specimen>
+    <Specimen variant="error" code="form/error">
+    <Form id="err" variant="error" heading="Try again" demo replyChannels={['Email', 'LINE']} />
+    </Specimen>
+    <Specimen variant="stack, note" code="form/note">
+    <Form id="note" variant="note" heading="Write to the shop" note="We reply on the channel you chose, the same day, between 11:00 and 14:30." demo replyChannels={['Email', 'LINE']} />
+
+    </Specimen>
+
+    <Specimen job="Breaks" id="breaks" variant="single, rule" code="break/rule">
+    <Breaks />
+    </Specimen>
+
+    <Specimen variant="band, tint" code="break/tint">
+    <Breaks variant="tint" heading="A pause" text="The next section is a different kind of information." />
+    </Specimen>
+
+    <Specimen variant="band, photo" code="break/photo">
+    <Breaks variant="photo" heading="The room at 11:00" text="Landscape only. A portrait never gets cropped into this band." />
+    </Specimen>
+
+    <Specimen variant="split, photo" code="break/split">
+    <Breaks variant="beside" heading="Six seats" text="The photo keeps its own shape beside the sentence." />
+
+    </Specimen>
+
+    <div id="service-blocks">
+    <Specimen job="Service blocks" id="quote" variant="request" code="quote/request" use="the price, or a yes or no, depends on the details of the job. Basic and Custom only. Never on a free site." config="form.endpoint, form.replyChannels, quote.jobTypes, honeypot">
+    <Form id="quote" variant="quote" heading="Ask for a move" demo jobTypes={['Apartment move', 'Office move', 'A single heavy item']} replyChannels={['Email', 'WhatsApp', 'Messenger', 'LINE', 'Phone']} />
+    </Specimen>
+
+    <Specimen variant="range" code="offer/range" use="there is no single fixed price." config="job, from, to, unit, included, raises, callout">
+    <Offer variant="range" heading="Moving" ranges={[{ job: 'Apartment move inside Chiang Mai', from: '฿8,000 (~$230)', to: '฿18,000 (~$520)', unit: 'per home', included: 'A truck, two movers, and stairs up to the third floor.', raises: 'A piano, or a building with no lift above the third floor.', callout: '฿500 (~$15) past the outer ring road.' }]} />
+    </Specimen>
+
+    <Specimen variant="prepare" code="practical/prepare" use="the visit fails if the customer does not bring it." config="item, need, note">
+    <PracticalInfo variant="prepare" heading="Bring to the visa check" prepare={[{ item: 'Passport', need: 'required', note: 'The original. A photo of the page is not enough.' }, { item: 'Photos', need: 'required', note: 'Two prints, 4 cm by 6 cm, taken in the last 6 months.' }, { item: 'Bank statement', need: 'optional', note: 'The last 3 months, if the form asks for funds.' }]} />
+    </Specimen>
+
+    <Specimen variant="guarantee" code="practical/guarantee" use="the owner has a written guarantee or an insurance policy. If they do not, leave this block off the page." config="covered, duration, conditions, policy, claim">
+    <PracticalInfo variant="guarantee" heading="Goods in transit" guarantee={{ covered: 'Household goods while they are on our truck.', duration: 'From the pickup at your door until the last box is inside the new place.', conditions: 'The item is on the written inventory you sign before we load.', policy: 'Thai Sri Insurance, policy CM-2041.', claim: 'Write to us within 7 days, with photos of the damage and the inventory page.' }} />
+    </Specimen>
+
+    <Specimen variant="timetable" code="schedule/timetable" use="the same sessions repeat each week. Use schedule/week for a single line of opening hours." config="day, time, title, level, teacher, spaces, href">
+    <Schedule variant="timetable" heading="This week at Lane Yoga" rows={[{ day: 'Monday', time: '07:00–08:00', title: 'Vinyasa', level: 'All levels', teacher: 'Kwan', spaces: '12 spaces', href: 'https://line.me/R/' }, { day: 'Wednesday', time: '18:00–19:00', title: 'Slow flow', level: 'Beginner', teacher: 'Malee', spaces: '10 spaces', href: 'https://line.me/R/' }]} />
+    </Specimen>
+
+    <Specimen variant="urgent" code="practical/urgent" use="the business really answers after hours. If it does not, leave this block off the page." config="channel, hours, counts, surcharge">
+    <PracticalInfo variant="urgent" heading="After hours" urgent={{ channel: 'LINE, the same number as the daytime desk.', hours: '18:00–08:00, every day.', counts: 'A burst pipe, or no power to a fridge full of stock. A dripping tap waits until 09:00.', surcharge: '฿800 (~$23) on top of the daytime call-out.' }} />
+    </Specimen>
+
+    <Specimen variant="property" code="listings/property" use="the page lists homes for rent, or desks and rooms in a shared office." config="title, area, type, price, size, lease, status, available, beds, baths, furnished, desks, rooms">
+    <Listings heading="Places to rent" items={[{ title: 'Two bedrooms off Nimman Soi 9', area: 'Nimman', type: 'Apartment', price: '฿18,000 (~$520) a month', size: '68 m²', lease: '6 months', status: 'Available', available: '1 February 2027', beds: '2', baths: '1', furnished: 'Furnished' }, { title: 'A desk on the second floor', area: 'Old city, near Chang Phuak', type: 'Coworking', price: '฿3,500 (~$100) a month', size: 'One desk', lease: '1 month', status: 'Available', available: '15 December 2026', desks: '24', rooms: '2' }]} />
+    </Specimen>
+
+    <section class="kit-block">
+      <div class="kit-wrap">
+        <h2>Already defined</h2>
+        <p>story/team, offer/plans, practical/area, and process/stack are defined once, above. A move uses process/stack. Travel limits use practical/area.</p>
+      </div>
+    </section>
+
+    <section class="kit-block">
+      <div class="kit-wrap">
+        <h2>Category starter sets</h2>
+        <table class="kit-table">
+          <thead>
+            <tr><th>Category</th><th>Tier</th><th>Start with, in order</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Movers</td><td>Basic</td><td>quote/request, offer/range, process/stack, practical/area, practical/guarantee</td></tr>
+            <tr><td>Home repair</td><td>Basic</td><td>quote/request, offer/range, practical/urgent, process/stack, practical/area</td></tr>
+            <tr><td>Cleaners</td><td>Basic</td><td>quote/request, offer/range, practical/prepare, practical/area</td></tr>
+            <tr><td>Tutors and schools</td><td>Basic</td><td>schedule/timetable, offer/plans, story/team, practical/prepare</td></tr>
+            <tr><td>Clinics and dentists</td><td>Basic</td><td>story/team, schedule/timetable, practical/prepare, practical/guarantee, process/stack</td></tr>
+            <tr><td>Real estate and rental agents</td><td>Basic</td><td>listings/property, practical/area, quote/request</td></tr>
+            <tr><td>Coworking</td><td>Basic</td><td>listings/property, offer/plans, schedule/timetable</td></tr>
+            <tr><td>Pet care</td><td>Basic</td><td>quote/request, offer/range, practical/prepare, practical/area</td></tr>
+            <tr><td>Visa and legal</td><td>Basic</td><td>quote/request, practical/prepare, process/stack, offer/range</td></tr>
+            <tr><td>Yoga and fitness</td><td>Basic</td><td>schedule/timetable, offer/plans, story/team</td></tr>
+            <tr><td>Food, wellness, walks, rooms</td><td>Free</td><td>One page. story/single on the home page. No form. No quote/request. footer/row with credit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+    <Specimen job="Footer" id="footer" variant="row" code="footer/row">
+    <Footer name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+    </Specimen>
+
+    <Specimen variant="single" code="footer/single">
+    <Footer variant="line" name="North Gate Kitchen" line="Chicken khao soi, north of the old city." />
+    </Specimen>
+
+  </div>
+  </KitShell>
+</BaseLayout>

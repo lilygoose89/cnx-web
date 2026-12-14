@@ -1,0 +1,16 @@
+---
+import '../../../../kit/fonts/desk.css';
+import { solo as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import PrivacyNote from '../../../../kit/blocks/PrivacyNote.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('solo');
+---
+
+<KitPage site="solo" skin="desk" recipe={recipe} ogImage="/kit/kit-desk.webp" favicon="/kit/marks/solo.svg" title="Example — Privacy and terms — Lantern Visa Desk — CNXweb" description="How Lantern Visa Desk keeps the details you send.">
+  <Header name="Lantern Visa Desk" links={bar.links} action={bar.action} mark={bar.mark} />
+  <PrivacyNote site="solo" />
+  <SiteFooter site="solo" />
+</KitPage>

@@ -1,0 +1,16 @@
+---
+import '../../../../kit/fonts/cnxweb.css';
+import { experiences as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import PrivacyNote from '../../../../kit/blocks/PrivacyNote.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('experiences');
+---
+
+<KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Privacy and terms — Old Wall Walks — CNXweb" description="How Old Wall Walks keeps the details you send.">
+  <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
+  <PrivacyNote site="experiences" />
+  <SiteFooter site="experiences" />
+</KitPage>

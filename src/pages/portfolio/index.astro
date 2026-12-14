@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import { pastClients, studioLabel, work } from '../../data/work';
+import { u } from '../../lib/url';
+
+const pole = work.find((item) => item.slug === 'cnxpole');
+---
+
+<BaseLayout
+  title="Portfolio — CNXweb"
+  description="Sites built for Chiang Mai businesses since 2017. CNX Pole is our own studio."
+>
+  <section class="section section--hero page-work">
+    <div class="section-inner stack stack--hero">
+      <h1 class="hero-title">Your site should look like you.</h1>
+      <p class="lead">
+        CNX Pole is our own studio. These are sites built for Chiang Mai businesses since 2017.
+      </p>
+    </div>
+  </section>
+
+  <section class="section page-work">
+    <div class="section-inner stack">
+      {
+        pole && (
+          <article class="work-entry">
+            <p class="label">{studioLabel}</p>
+            <div class="work-entry-main">
+              <DeviceFrame
+                src={pole.desktop}
+                phone={pole.phone}
+                alt="Screenshot of the CNX Pole site"
+                address={pole.frameAddress}
+                href={pole.liveHref}
+              />
+              <dl class="ledger">
+                <div>
+                  <dt>Business</dt>
+                  <dd>Pole dance studio, Chiang Mai. Classes on the 2nd floor of the Chiang Mai Night Bazaar.</dd>
+                </div>
+                <div>
+                  <dt>What we built</dt>
+                  <dd>One long page: the schedule, the prices, and how to visit.</dd>
+                </div>
+                <div>
+                  <dt>Relationship</dt>
+                  <dd>Lily's own studio.</dd>
+                </div>
+              </dl>
+            </div>
+            <p>
+              <a href={u('/portfolio/cnxpole/')}>See the case study</a>
+              {' · '}
+              <a href={u(pole.liveHref)}>Open the site</a>
+            </p>
+          </article>
+        )
+      }
+      <h2>Sites we built</h2>
+      <div class="cells">
+        {
+          pastClients.map((item) => (
+            <article class="work-card">
+              <DeviceFrame
+                src={item.image}
+                avif={item.avif}
+                alt={`Screenshot of the ${item.name} site`}
+                address={item.address}
+                width={1280}
+                height={1800}
+              />
+              <h3>{item.name}</h3>
+              <p>{item.facts}</p>
+              <p>{item.pages}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

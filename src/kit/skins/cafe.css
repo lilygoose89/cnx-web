@@ -1,0 +1,25 @@
+/* Demo skin. A warm, serif-free cafe. Same block structure, different tokens. */
+[data-skin='cafe'] {
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Fredoka", sans-serif;
+  --heading-tracking: 0;
+  --btn-fill: #3f2a1d;
+  --on-primary: #fffaf3;
+  --color-dark: #3f2a1d;
+  --color-bg: #f6ecdc;
+  --color-highlight: #e39b4a;
+  --color-ink-mid: #6b4a32;
+  --color-ink-light: #8a6550;
+  --color-white: #fffaf3;
+  --paper-2: #ead7bf;
+  --color-border: #3f2a1d22;
+  --hair: 1px solid #3f2a1d22;
+  --edge: 1px solid #3f2a1d;
+  --heavy: 2px solid #3f2a1d;
+  --radius-tactile: 18px;
+  --color-primary: #8a4b2a;
+  --color-primary-dark: #6b351c;
+  --color-primary-light: #c4784a;
+  --color-accent: #e39b4a;
+  --color-accent-dark: #c47d30;
+}

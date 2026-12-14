@@ -1,0 +1,33 @@
+---
+/** job: FAQ */
+interface Item { q: string; a: string; }
+interface Group { name: string; items: Item[]; }
+interface Props {
+  variant?: 'stacked' | 'columns';
+  heading: string;
+  groups: Group[];
+  anchor?: string;
+}
+const { variant = 'stacked', heading, groups, anchor } = Astro.props;
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    <div class:list={[variant === 'columns' && 'kit-split']}>
+      {groups.map((group) => (
+        <div>
+          <h3>{group.name}</h3>
+          <ul class="kit-plain kit-rows">
+            {group.items.map((item) => (
+              <li>
+                <strong>{item.q}</strong>
+                <p>{item.a}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
