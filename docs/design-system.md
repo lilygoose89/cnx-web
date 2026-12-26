@@ -22,6 +22,21 @@ Sources: `docs/design-playbook.md`, `docs/block-library.md`, the token files `sr
 - **References teach, they don't supply CSS.** Study reference sites for information architecture, layout, and what each styling is used for. Never copy their CSS, colors, shadows or fonts.
 - **Revisions stay recognizable.** A revision refines the draft the owner liked; it does not start a new direction. "Don't overuse X" means refine X, never strip it.
 
+## Anti-slop UI rules
+
+Standing UI craft rules, approved by the owner on Dec 26 2026. Adapted from @gkurttech's "How to unslop your UI, part 1".
+
+- **No colored left borders.** No colored left borders on cards or list rows.
+- **Delete extra text.** Remove redundant helper or explanatory lines under obvious labels, inputs, and buttons.
+- **Never nest modals.** Use inline popovers or dropdowns instead of stacking popups.
+- **Write plain copy.** Use literal UI labels ("Files", "Backups") instead of clever marketing slogans.
+- **Critique it, then delete more.** Cut filler greetings and decorative summary metric cards that crowd out the main content.
+- **Badges are for exceptions.** Omit badges for normal states ("Delivered", "On time") and badge only anomalies ("Delayed").
+- **No layout shift.** Reserve explicit width/height or aspect-ratio space for images and media before load.
+- **Make the full row clickable.** Use full-row hover and a subtle chevron instead of tiny "View" buttons on list rows.
+- **Study real apps.** Follow proven structural patterns (for example, a sticky footer for totals and primary submit actions).
+- **Use one skeleton.** Match loading placeholders to the actual content shape instead of generic boxes.
+
 ## Tokens as they are in the code
 
 The studio stylesheet `src/styles/app.css` starts with `@import '../kit/skins/cnxweb.css';`, so the tokens live in the skin file, plus a few added in `app.css`.
