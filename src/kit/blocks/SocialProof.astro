@@ -1,0 +1,64 @@
+---
+/** job: Social proof */
+interface Quote { name: string; text: string; detail?: string; }
+interface Rating { source: string; score: string; count: string; }
+interface Result { value: string; label: string; }
+interface Props {
+  variant?: 'testimonial' | 'quote' | 'ratings' | 'press' | 'results';
+  quotes?: Quote[];
+  ratings?: Rating[];
+  names?: string[];
+  results?: Result[];
+}
+const { variant = 'quote', quotes = [], ratings = [], names = [], results = [] } = Astro.props;
+const shownResults = results.filter((item) => !/^(people|person|languages)$/i.test(item.label));
+---
+
+<section class="kit-block kit-block--join">
+  <div class="kit-wrap">
+    {variant === 'testimonial' && quotes[0] && (
+      <blockquote>
+        <p>{quotes[0].text}</p>
+        <p><strong>{quotes[0].name}</strong>{quotes[0].detail ? ` · ${quotes[0].detail}` : ''}</p>
+      </blockquote>
+    )}
+    {variant === 'quote' && quotes[0] && (
+      <blockquote>
+        <p>{quotes[0].text}</p>
+      </blockquote>
+    )}
+    {variant === 'ratings' && (
+      <>
+      <ul class="kit-plain">
+        {ratings.map((item) => {
+          const score = Number(item.score);
+          return (
+            <li>
+              <span class="kit-stars" aria-label={`${item.score} out of 5`}>
+                {[0, 1, 2, 3, 4].map((index) => {
+                  const fill = score - index;
+                  const kind = fill >= 0.75 ? 'full' : fill >= 0.25 ? 'half' : 'empty';
+                  return <span class={`kit-star kit-star--${kind}`} aria-hidden="true">★</span>;
+                })}
+              </span>
+              {item.source} {item.score} · {item.count}
+            </li>
+          );
+        })}
+      </ul>
+      </>
+    )}
+    {variant === 'press' && (
+      <ul class="kit-nav">
+        {names.map((name) => <li>{name}</li>)}
+      </ul>
+    )}
+    {variant === 'results' && (
+      <ul class="kit-cols kit-cols--3 kit-plain">
+        {shownResults.map((item) => (
+          <li><strong>{item.value}</strong><br />{item.label}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

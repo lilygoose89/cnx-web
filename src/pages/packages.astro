@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { u } from '../lib/url';
+---
+
+<BaseLayout
+  title="Packages — CNXweb"
+  description="Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000). Care is from ฿3,400 (~$100) a month."
+  showCta
+>
+  <section class="section section--hero">
+    <div class="section-inner stack stack--hero">
+      <h1 class="hero-title">Websites, in three shapes.</h1>
+      <p class="lead">Free is ฿0. Basic is from ฿30,000 (~$880). Custom is from ฿135,000 (~$4,000).</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="offer-list">
+        <article class="offer-row">
+          <div class="stack">
+            <h2>Free</h2>
+            <p class="price">฿0</p>
+            <p>One business a month gets a one-page site built from your Google Maps listing. It lives on the CNXweb domain. We renew it every 12 months while your Google listing stays open and verified. If the listing closes, the page comes down with 30 days’ notice through the contact channel you chose.</p>
+            <p>You own the words and photos you give us. We hold the web address (URL), because it is on our domain.</p>
+            <p>Leaving a free site? We send an export of your page (text and photos) within 7 days and redirect your free page to your new site for 12 months.</p>
+            <a class="btn btn--primary" href={u('/free/')}>Claim a free website</a>
+          </div>
+          <div class="offer-split">
+            <div>
+              <p><strong>Included</strong></p>
+              <ul>
+                <li>One page, built from your Google Maps listing</li>
+                <li>An address on the CNXweb domain</li>
+                <li>The contact links you prefer: email, WhatsApp, Messenger, LINE, or phone</li>
+                <li>A person checks it before it goes live</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Not included</strong></p>
+              <ul>
+                <li>More than one page</li>
+                <li>Thai and English</li>
+                <li>Someone else looking after it once it is live</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="offer-row">
+          <div class="stack">
+            <h2>Basic</h2>
+            <p class="price">from ฿30,000 (~$880)</p>
+            <p>A site in Thai and English, with about five pages, for a business that needs more than the free page. The page list is fixed before we start, with a content deadline and two rounds of revisions. The domain is registered in your name.</p>
+            <p>Founding rate for our first five Basic clients: ฿15,000 (~$440).</p>
+            <p>Your free page becomes your Basic site, and the old link redirects to it.</p>
+            <a class="btn" href={u('/contact/')}>Contact us</a>
+          </div>
+          <div class="offer-split">
+            <div>
+              <p><strong>Included</strong></p>
+              <ul>
+                <li>About five pages</li>
+                <li>Thai and English</li>
+                <li>A person checks it before it goes live</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Not included</strong></p>
+              <ul>
+                <li>As many pages as a custom job requires</li>
+                <li>Managed care in the build price</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="offer-row">
+          <div class="stack">
+            <h2>Custom</h2>
+            <p class="price">from ฿135,000 (~$4,000)</p>
+            <p>A different kind of engagement. We scope it with you, then we send a fixed quote. It is not the monthly free site and not the five-page Basic layout. The domain is registered in your name.</p>
+            <p>Managed hosting and care from ฿3,400 (~$100) a month.</p>
+            <a class="btn" href={u('/custom/')}>Ask about a custom build</a>
+          </div>
+          <div class="offer-split">
+            <div>
+              <p><strong>Included</strong></p>
+              <ul>
+                <li>A scope we write with you, then a fixed quote</li>
+                <li>As many pages as the job requires</li>
+                <li>A person checks it before it goes live</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Not included</strong></p>
+              <ul>
+                <li>The monthly free site. A custom job is its own quote, and it can follow a free or Basic site</li>
+                <li>The five-page Basic layout</li>
+                <li>Managed care in the project price</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner section-inner--reading stack">
+      <h2>How a launch works</h2>
+      <ol class="launch-steps">
+        <li>We start from your Google Maps listing and what you send.</li>
+        <li>We build a first version from that.</li>
+        <li>We follow up for feedback and details such as your menu.</li>
+        <li>A person checks it. When you are happy with that version, it goes live.</li>
+      </ol>
+    </div>
+  </section>
+
+</BaseLayout>

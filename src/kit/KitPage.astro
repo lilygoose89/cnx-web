@@ -1,0 +1,48 @@
+---
+import '../styles/showcase.css';
+import '../styles/app.css';
+import Document from '../layouts/Document.astro';
+import KitShell from './KitShell.astro';
+import { u } from '../lib/url';
+import { decisions, type SiteName } from './decisions';
+
+interface Props {
+  title: string;
+  description: string;
+  skin?: string;
+  recipe?: readonly string[];
+  ogImage?: string;
+  favicon?: string;
+  site?: SiteName;
+}
+const { title, description, skin = 'cnxweb', recipe = [], ogImage, favicon, site } = Astro.props;
+const entry = site ? decisions[site] : undefined;
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+const jsonLd = entry && {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: entry.name,
+  description,
+  url: pageUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: entry.address,
+    addressLocality: 'Chiang Mai',
+    addressCountry: 'TH',
+  },
+};
+---
+
+<Document title={title} description={description} showPreview={false} bodyClass="kit-site" ogImage={ogImage} favicon={favicon ?? '/favicon.svg'}>
+  <main id="main" data-recipe={recipe.join(' ')}>
+    <KitShell skin={skin}>
+      <div class="kit-wrap">
+        <p class="kit-example">
+          <a href={u('/kit/')}>Example built with the CNXweb kit, back to the library</a>
+        </p>
+      </div>
+      <slot />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    </KitShell>
+  </main>
+</Document>

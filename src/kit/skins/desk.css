@@ -1,0 +1,25 @@
+/* Desk. A solo-practice skin. Sharp corners, a serif heading, a plain sans body. */
+[data-skin='desk'] {
+  --font-heading: "Fraunces", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --heading-tracking: 0;
+  --btn-fill: #161616;
+  --on-primary: #f4f3f1;
+  --color-dark: #161616;
+  --color-bg: #f4f3f1;
+  --color-highlight: #e4ddd2;
+  --color-ink-mid: #3a3a3a;
+  --color-ink-light: #5c5c5c;
+  --color-white: #fffcf8;
+  --paper-2: #e7e4de;
+  --color-border: #16161622;
+  --hair: 1px solid #16161622;
+  --edge: 1px solid #161616;
+  --heavy: 2px solid #161616;
+  --radius-tactile: 0;
+  --color-primary: #161616;
+  --color-primary-dark: #000;
+  --color-primary-light: #5c5c5c;
+  --color-accent: #e4ddd2;
+  --color-accent-dark: #cfc6b8;
+}

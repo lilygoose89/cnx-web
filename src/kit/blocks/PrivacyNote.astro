@@ -1,0 +1,21 @@
+---
+/** Privacy copy built only from features that are on. */
+import { decisions, type SiteName } from '../decisions';
+interface Props { site: SiteName }
+const { site } = Astro.props;
+const entry = decisions[site];
+const processor = entry.endpoint ? new URL(entry.endpoint).host : '';
+---
+
+<section class="kit-block" data-features={[entry.endpoint && 'form', entry.analytics && 'analytics', entry.replyChannels.length && 'chat', entry.embed && 'embed', entry.platforms.length && 'platforms'].filter(Boolean).join(' ')}>
+  <div class="kit-wrap">
+    <h1>Privacy and terms</h1>
+    <p>{entry.owner} is responsible for this notice for the {entry.noun}. Contact {entry.owner} on {entry.channel.label}. Last updated {entry.updated}.</p>
+    <p>{entry.name} keeps the messages you send so the {entry.noun} can reply. Those details are not sold.</p>
+    {processor && <p>The form sends messages to {processor}.</p>}
+    {entry.analytics && <p>A visit counter runs on this site. It does not use a cookie.</p>}
+    {entry.replyChannels.length > 0 && <p>You can also reach the {entry.noun} on {entry.replyChannels.join(', ')}.</p>}
+    {entry.embed && <p>A map on this site is embedded from Google.</p>}
+    {entry.platforms.length > 0 && <p>Some links leave this site for {entry.platforms.join(', ')}. Those services keep their own records.</p>}
+  </div>
+</section>

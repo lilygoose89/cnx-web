@@ -1,0 +1,20 @@
+{
+  "/kit/kit-cafe-room.webp": { "source": "Kit demo photo of an empty cafe", "permission": "demo-only" },
+  "/kit/kit-khao-soi.webp": { "source": "Kit demo photo of a bowl of khao soi", "permission": "demo-only" },
+  "/kit/kit-noodle-bowl.webp": { "source": "Kit demo photo of a noodle bowl", "permission": "demo-only" },
+  "/kit/kit-lane.webp": { "source": "Kit demo photo of a lane", "permission": "demo-only" },
+  "/kit/kit-desk.webp": { "source": "Kit demo photo of a desk", "permission": "demo-only" },
+  "/kit/kit-old-wall.webp": { "source": "Kit demo photo of the old city wall", "permission": "demo-only" },
+  "/kit/kit-table-before.webp": { "source": "Kit demo photo, table before", "permission": "demo-only" },
+  "/kit/kit-table-after.webp": { "source": "Kit demo photo, table after", "permission": "demo-only" },
+  "/kit/kit-courtyard.webp": { "source": "Kit demo photo of an empty courtyard", "permission": "demo-only" },
+  "/kit/kit-guest-room.webp": { "source": "Kit demo photo of an empty guest room", "permission": "demo-only" },
+  "/kit/kit-treatment-room.webp": { "source": "Kit demo photo of an empty treatment room", "permission": "demo-only" },
+  "/kit/maps/chang-phuak.webp": { "source": "Kit demo map image, OpenStreetMap", "permission": "demo-only" },
+  "/kit/maps/nimman.webp": { "source": "Kit demo map image, OpenStreetMap", "permission": "demo-only" },
+  "/kit/marks/food.svg": { "source": "Kit mark drawn for North Gate Kitchen", "permission": "demo-only" },
+  "/kit/marks/rooms.svg": { "source": "Kit mark drawn for Canal House Rooms", "permission": "demo-only" },
+  "/kit/marks/solo.svg": { "source": "Kit mark drawn for Lantern Visa Desk", "permission": "demo-only" },
+  "/kit/marks/walks.svg": { "source": "Kit mark drawn for Old Wall Walks", "permission": "demo-only" },
+  "/kit/marks/wellness.svg": { "source": "Kit mark drawn for Palm Lane Massage", "permission": "demo-only" }
+}

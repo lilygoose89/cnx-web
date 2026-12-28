@@ -1,0 +1,29 @@
+---
+import './kit.css';
+
+interface Props {
+  skin?: string;
+}
+const { skin = 'cnxweb' } = Astro.props;
+---
+
+<div class="kit" data-skin={skin}>
+  <script is:inline>
+    (function () {
+      var skin = new URLSearchParams(location.search).get('skin');
+      if (skin !== 'frame' && skin !== 'cnxweb' && skin !== 'cafe') return;
+      var root = document.currentScript.parentElement;
+      if (root) root.setAttribute('data-skin', skin);
+    })();
+  </script>
+  <slot />
+  <script is:inline>
+    (function () {
+      var skin = new URLSearchParams(location.search).get('skin');
+      if (skin !== 'frame' && skin !== 'cnxweb' && skin !== 'cafe') return;
+      document.querySelectorAll('a.kit-btn[href*="skin="]').forEach(function (link) {
+        link.classList.toggle('kit-btn--fill', link.getAttribute('href').indexOf('skin=' + skin) !== -1);
+      });
+    })();
+  </script>
+</div>

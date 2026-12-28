@@ -1,16 +1,55 @@
 ---
+/**
+ * Shell for a hosted sample or draft client site.
+ * No CNX Web header, nav, or footer. A one-line credit only.
+ * The client's own CSS starts underneath the bar.
+ */
+import '../styles/showcase.css';
+import '../styles/client-reset.css';
 import Document from './Document.astro';
+import { u } from '../lib/url';
 
 interface Props {
   title: string;
   description: string;
+  bodyClass: string;
+  themeColor?: string;
+  credit: string;
+  caseHref: string;
+  ogImage?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, bodyClass, themeColor = '#f5f0e8', credit, caseHref, ogImage } = Astro.props;
 ---
 
-<Document title={title} description={description}>
-  <main id="main" tabindex="-1" class="sample">
-    <slot />
-  </main>
+<Document title={title} description={description} bodyClass={bodyClass} themeColor={themeColor} ogImage={ogImage}>
+  <div class="built-by">
+    <p>
+      <span>{credit}</span>
+      <a href={u(caseHref)}>Built by CNXweb</a>
+    </p>
+  </div>
+  <slot />
 </Document>
+
+<script>
+  document.querySelectorAll('[data-bilingual]').forEach((root) => {
+    const setLang = (lang: string) => {
+      root.querySelectorAll<HTMLElement>('[data-lang]').forEach((el) => {
+        el.hidden = el.getAttribute('data-lang') !== lang;
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+      });
+      document.documentElement.lang = lang === 'th' ? 'th' : 'en';
+    };
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest('[data-set-lang]');
+      if (!button) return;
+      const lang = button.getAttribute('data-set-lang');
+      if (lang) setLang(lang);
+    });
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+/** A missing page, built from the same nav, action, and first channel. */
+import { placed, type SiteName } from '../decisions';
+interface Props { site: SiteName }
+const { site } = Astro.props;
+const bar = placed(site);
+---
+
+<section class="kit-block">
+  <div class="kit-wrap">
+    <h1>That page is not on this site.</h1>
+    <ul>
+      {bar.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+    <p><a href={bar.action.href}>{bar.action.label}</a></p>
+    {bar.channel.href && <p><a href={bar.channel.href}>{bar.channel.label}</a></p>}
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import '../../../../kit/fonts/cnxweb.css';
+import { exampleLinks } from '../../../../kit/example-links';
+import { experiences as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Hero from '../../../../kit/blocks/Hero.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import Schedule from '../../../../kit/blocks/Schedule.astro';
+import SocialProof from '../../../../kit/blocks/SocialProof.astro';
+import Showcase from '../../../../kit/blocks/Showcase.astro';
+import Book from '../../../../kit/blocks/Book.astro';
+import PracticalInfo from '../../../../kit/blocks/PracticalInfo.astro';
+import Faq from '../../../../kit/blocks/Faq.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('experiences');
+---
+
+<KitPage site="experiences" skin="cnxweb" recipe={recipe} ogImage="/kit/kit-old-wall.webp" favicon="/kit/marks/walks.svg" title="Example — Old Wall Walks — CNXweb" description="A small walking tour of the old city wall. Example site.">
+    <Header name="Old Wall Walks" links={bar.links} action={bar.action} />
+    <Hero variant="text" name="Old Wall Walks" line="A two-hour walk along the north wall. Eight people, one guide, no temple tickets." />
+    <Story anchor="story" heading="The guide" text="Siriwat has led this walk since 2016. He keeps the group small so everyone can hear him without a speaker." />
+    <PracticalInfo anchor="facts" variant="facts" heading="Key facts" facts={[{ label: 'Duration', value: '2 hours' }, { label: 'Group', value: '8 people' }, { label: 'Included', value: 'A guide, water, and a map you keep' }, { label: 'Bring', value: 'Closed shoes, a hat, and cash for a drink' }, { label: 'Language', value: 'English and Thai' }]} lat={18.796} lng={98.985} />
+    <Schedule anchor="schedule" variant="itinerary" heading="Saturday walk" meet="Chang Phuak Gate, north side" rows={[
+      { when: '08:00', what: 'Start' },
+      { when: '08:20', what: 'The moat, the corner bastion, and one market lane.' },
+      { when: '10:00', what: 'End at Wat Lok Molee. You leave from there.' },
+    ]} />
+    <SocialProof variant="ratings" ratings={[{ source: 'Google', score: '4.9', count: '38 reviews' }, { source: 'GetYourGuide', score: '4.8', count: '22 reviews' }]} />
+    <Showcase variant="feature" heading="The wall" shots={[{ src: '/kit/kit-old-wall.webp', alt: 'The old city wall beside the moat' }]} />
+    <Book anchor="book" heading="Book the walk" actions={[{ label: 'Klook', href: exampleLinks.klook, tone: 'secondary' }, { label: 'GetYourGuide', href: exampleLinks.getYourGuide, tone: 'text' }, { label: 'Viator', href: exampleLinks.viator, tone: 'text' }]} />
+    <Faq anchor="faq" heading="Before you book" groups={[
+      { name: 'The walk', items: [{ q: 'Is it step-free?', a: 'No. There are two short flights of steps at the bastion.' }, { q: 'What if it rains?', a: 'We walk in light rain. A storm moves the walk to the next morning at 08:00.' }] },
+      { name: 'Payment', items: [{ q: 'Can I pay the guide?', a: 'Pay on the platform when you book. The guide does not take cash for the walk.' }] },
+    ]} />
+    <SiteFooter site="experiences" sources={['Google', 'GetYourGuide']} />
+</KitPage>

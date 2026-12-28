@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import KitShell from '../../../kit/KitShell.astro';
+import { u } from '../../../lib/url';
+
+const pages = [
+  ['/kit/templates/food/', 'Food and drink', 'North Gate Kitchen'],
+  ['/kit/templates/wellness/', 'Wellness and beauty', 'Palm Lane Massage'],
+  ['/kit/templates/experiences/', 'Experiences and classes', 'Old Wall Walks'],
+  ['/kit/templates/solo/', 'Solo service', 'Lantern Visa Desk'],
+  ['/kit/templates/hospitality/', 'Hospitality', 'Canal House Rooms'],
+];
+---
+
+<BaseLayout title="Example templates — CNXweb" description="Five example sites built from the block library.">
+  <KitShell>
+    <div class="kit-wrap kit-block">
+      <h1>Templates</h1>
+      <p>Each page is a default sequence for one kind of business. The businesses are examples.</p>
+      <ul class="kit-plain">
+        {pages.map(([href, job, name]) => (
+          <li><a href={u(href)}>{job}</a> · {name}</li>
+        ))}
+      </ul>
+      <p><a href={u('/kit/')}>Back to the block library</a></p>
+    </div>
+  </KitShell>
+</BaseLayout>

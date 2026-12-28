@@ -1,0 +1,57 @@
+---
+/** job: Footer */
+import { u } from '../../lib/url';
+interface Link { label: string; href: string }
+interface Col { title: string; links: Link[] }
+interface Props {
+  variant?: 'recipe' | 'columns' | 'line';
+  name: string;
+  line: string;
+  channel?: Link;
+  columns?: Col[];
+  privacyHref?: string;
+  credit?: boolean;
+  google?: boolean;
+  sources?: string[];
+}
+const { variant = 'recipe', name, line, channel, privacyHref, credit = false, google = false, sources = [] } = Astro.props;
+const credits = sources.length ? sources : google ? ['Google'] : [];
+const columns = Astro.props.columns ?? [];
+const recipe = variant === 'recipe' || variant === 'line';
+---
+
+<footer class="kit-block kit-footer">
+  <div class="kit-wrap kit-footer-row">
+    {variant === 'columns' && columns.length > 0 && (
+      <div class="kit-cols kit-cols--4">
+        <div>
+          <p class="kit-brand">{name}</p>
+          <p>{line}</p>
+          {channel && <p><a href={channel.href}>{channel.label}</a></p>}
+        </div>
+        {columns.map((column) => (
+          <div>
+            <p class="kit-meta">{column.title}</p>
+            <ul class="kit-plain">
+              {column.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
+    {recipe && (
+      <div class="kit-footer-id">
+        <p class="kit-brand">{name}</p>
+        <p>{line}</p>
+        {channel && <p><a href={channel.href}>{channel.label}</a></p>}
+      </div>
+    )}
+    <div class="kit-footer-links">
+      {privacyHref && <p><a href={privacyHref.startsWith('http') ? privacyHref : u(privacyHref)}>Privacy and terms</a></p>}
+      {credits.map((source) => <p class="kit-credit">Ratings from {source}.</p>)}
+      {credit && <p class="kit-credit">Made by CNXweb</p>}
+    </div>
+  </div>
+</footer>

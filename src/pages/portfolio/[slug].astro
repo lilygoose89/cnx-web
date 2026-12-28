@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import MapsCard from '../../components/MapsCard.astro';
+import { studioLabel, tierLabel, work, type WorkItem } from '../../data/work';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return work.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: WorkItem;
+}
+
+const { item } = Astro.props;
+const pole = item.slug === 'cnxpole';
+---
+
+<BaseLayout title={`${item.name} — CNXweb`} description={item.summary} ogImage={item.desktop}>
+  <section class:list={['section', 'section--hero', pole && 'page-case']}>
+    <div class="section-inner stack stack--hero">
+      <h1 class="hero-title">{item.name}</h1>
+      {pole && <p class="label">{studioLabel}</p>}
+      <p class="lead">{item.summary}</p>
+      <div class="case-cta">
+        <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
+        <a class="btn" href={u(item.liveHref)}>Open the site</a>
+      </div>
+      <div class={pole ? 'case-frames' : 'before-after'}>
+        <div class="stack">
+          <p class="label">Before · the listing</p>
+          <MapsCard
+            name={item.name}
+            category={item.trade}
+            hours={item.mapsHours}
+            address={item.mapsAddress}
+            photo={item.photo}
+          />
+        </div>
+        <div class="stack">
+          <p class="label">After · on a phone</p>
+          <figure class:list={['phone', 'card', 'card--edge']}>
+            {!pole && <span>Phone</span>}
+            <img src={u(item.phone)} alt={`Phone screenshot of ${item.name}`} width="390" height="844" />
+          </figure>
+        </div>
+      </div>
+      {
+        pole && (
+          <div class="stack">
+            <h2>Who</h2>
+            <p>Lily Szabo, owner. This is Lily's own studio.</p>
+          </div>
+        )
+      }
+      <div class="case-stage">
+        <DeviceFrame
+          src={item.desktop}
+          alt={`Screenshot of ${item.name}`}
+          address={item.frameAddress}
+          href={item.liveHref}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner stack">
+      <h2>What you get</h2>
+      <dl class="ledger">
+        {
+          !pole && (
+            <div>
+              <dt>Tier</dt>
+              <dd>{tierLabel[item.tier]}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Pages</dt>
+          <dd>{item.pages}</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>{item.languages}</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>{item.address}</dd>
+        </div>
+        <div>
+          <dt>In your brand</dt>
+          <dd>{item.youGet}</dd>
+        </div>
+      </dl>
+      <a class="btn btn--primary" href={u(item.cta.href)}>{item.cta.label}</a>
+    </div>
+  </section>
+</BaseLayout>

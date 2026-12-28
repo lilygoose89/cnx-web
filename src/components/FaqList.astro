@@ -1,45 +1,127 @@
 ---
+import { u } from '../lib/url';
+
+interface Props {
+  only?: string[];
+  grouped?: boolean;
+}
+
+const { only, grouped = false } = Astro.props;
+
 const items = [
   {
+    id: 'lasts',
+    group: 'The free site',
+    q: 'How long does a free site last?',
+    html: `A free site lasts 12 months. We renew it every 12 months while your Google listing stays open and verified. If the listing closes, the page comes down with 30 days’ notice through the contact channel you chose.`,
+  },
+  {
+    id: 'basic-scope',
+    group: 'Pricing',
+    q: 'What does a Basic build include?',
+    html: `Basic is a fixed page list agreed up front, a content deadline, and two rounds of revisions, in Thai and English. Founding rate for our first five Basic clients: <strong>฿15,000 (~$440)</strong>. The listed price stays from <strong>฿30,000 (~$880)</strong>.`,
+  },
+  {
+    id: 'catch',
+    group: 'Pricing',
     q: 'What’s the catch with a free website?',
-    open: true,
-    html: `A free site is a one-time build. The business then maintains it. For an upcharge, CNX Web manages it for a year. That upcharge is not priced yet (฿—). The address looks like yourbusiness.[our-domain], and the site sits alongside a CNXlocal directory listing. It is free because automation makes each site cheap to build, so CNX Web gives one away each month to meet local businesses. One business is chosen each month. <span class="placeholder-flag">Placeholder: any other condition is not set yet.</span>`,
+    html: `A free site is <strong>฿0</strong>. One business a month gets a one-page site on the CNXweb domain, built from the Google Maps listing.`,
   },
   {
-    q: 'Do I own it? Can I leave? Who holds the domain?',
-    open: true,
-    html: `<span class="placeholder-flag">Placeholder: ownership, leaving, and whose name a domain is registered in are not decided yet.</span> A free address is written here as yourbusiness.[our-domain]. Basic includes a custom domain. This draft does not promise that you can export the site, or that CNX Web will not hold a login.`,
+    id: 'own',
+    group: 'After launch',
+    q: 'Do I own it? Can I leave?',
+    html: `You own the words and photos you give us. A Basic or Custom domain is registered in your name. A free site lives on the CNXweb domain. Leaving a free site? We send an export of your page (text and photos) within 7 days and redirect your free page to your new site for 12 months.`,
   },
   {
-    q: 'How does this use Google and my Maps listing?',
-    open: false,
-    html: `The Google Maps listing is the content source. The site also brings the business’s Facebook, Instagram, WhatsApp, and LINE together in one place. <span class="placeholder-flag">Placeholder: this draft does not promise a Google ranking, or that later edits on Maps update the site.</span>`,
+    id: 'maps',
+    group: 'Process',
+    q: 'How does this use my Google Maps listing?',
+    html: `The site is built from your Google Maps listing: the name, the place, the hours, and the photos on the listing. We do not promise a Google ranking.`,
   },
   {
+    id: 'languages',
+    group: 'Pricing',
     q: 'Will it be in Thai and English?',
-    open: false,
-    html: `Basic includes multilingual. <span class="placeholder-flag">Placeholder: which languages, and who writes or checks the Thai, are not set.</span> This marketing site is English-first. Thai text is given extra line-height so vowel and tone marks are not clipped when it is added.`,
+    html: `A Basic site is in Thai and English. A free site is one English page. <a href="${u('/portfolio/')}">See the portfolio</a>.`,
   },
   {
+    id: 'later',
+    group: 'After launch',
     q: 'Can I change things later?',
-    open: false,
-    html: `On a free site, the business maintains it. For an upcharge, CNX Web manages it for a year (฿—). <span class="placeholder-flag">Placeholder: how you send a change, and how soon it is done, are not set.</span> LINE is the contact we expect to list first. The LINE account is still a placeholder.`,
+    html: `Managed care, when you want it, is from <strong>฿3,400 (~$100)</strong> a month.`,
   },
   {
+    id: 'facebook',
+    group: 'The free site',
     q: 'Why a website if I already have Facebook or LINE?',
-    open: false,
-    html: `Facebook and LINE stay. The site is a page built from the Maps listing, with those links in one place, sitting alongside a CNXlocal directory listing. <span class="placeholder-flag">Placeholder: this draft does not claim the site replaces those apps.</span>`,
+    html: `Keep Facebook and LINE. The site does not replace them. It is one page for the business, with those links in one place. Someone who is not on Facebook can still open it.`,
+  },
+  {
+    id: 'nominate',
+    group: 'The free site',
+    q: 'Can I nominate someone else’s business?',
+    html: `Yes. Say so on the form, and add your contact and a way to reach the owner. We check with the owner before we build.`,
+  },
+  {
+    id: 'choose',
+    group: 'The free site',
+    q: 'How do you choose the free business?',
+    html: `We read every entry and pick one Chiang Mai business that a one-page site would actually help. Lily decides. There is no draw. If nothing fits, we do not pick anyone that month.`,
+  },
+  {
+    id: 'draw',
+    group: 'The free site',
+    q: 'Is this a lottery or a prize draw?',
+    html: `No. There is no draw and nothing is left to chance. We choose a business for stated reasons, and we tell you what those reasons are. Applying costs nothing, and you don't have to like, follow, or share anything.`,
+  },
+  {
+    id: 'give',
+    group: 'Process',
+    q: "What do I give back if I'm chosen?",
+    html: `You send what the form asks for, and you look after the page once it is live.`,
+  },
+  {
+    id: 'miss',
+    group: 'The free site',
+    q: "What if I'm not chosen?",
+    html: `We write to you either way. You can enter again next month, or ask about a paid site.`,
+  },
+  {
+    id: 'again',
+    group: 'The free site',
+    q: 'Can I apply every month?',
+    html: `Yes. Each month starts fresh. We don't carry applications over, so please apply again.`,
+  },
+  {
+    id: 'real',
+    group: 'The work',
+    q: 'Are the sites in Portfolio real clients?',
+    html: `Yes. These are real sites built for real businesses. Some have since moved on or been redesigned. <a href="${u('/portfolio/cnxpole/')}">CNX Pole</a> is our own studio.`,
   },
 ];
+
+const visible = items.filter((item) => !only || only.includes(item.id));
+const groupOrder = ['Pricing', 'The free site', 'Process', 'After launch', 'The work'];
+const groups = grouped
+  ? groupOrder
+      .map((name) => ({ name, items: visible.filter((item) => item.group === name) }))
+      .filter((group) => group.items.length > 0)
+  : [{ name: '', items: visible }];
 ---
 
-<div>
-  {
-    items.map((item) => (
-      <details class="faq" open={item.open}>
-        <summary>{item.q}</summary>
-        <p set:html={item.html} />
-      </details>
-    ))
-  }
-</div>
+{
+  groups.map((group) => (
+    <div class="faq-group">
+      {grouped && <h2>{group.name}</h2>}
+      <div class="ledger faq-ledger">
+        {group.items.map((item) => (
+          <div id={item.id}>
+            <h3>{item.q}</h3>
+            <p set:html={item.html} />
+          </div>
+        ))}
+      </div>
+    </div>
+  ))
+}

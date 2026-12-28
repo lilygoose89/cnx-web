@@ -1,0 +1,68 @@
+# Publishes the GitHub Pages preview. Does not deploy to Cloudflare,
+# does not change DNS, and does not push to master.
+name: pages-preview
+
+on:
+  push:
+    branches:
+      - main
+      - 'cursor/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Style recipes (report only)
+        continue-on-error: true
+        run: |
+          pnpm exec stylelint "src/styles/app.css" "src/styles/showcase.css" || true
+          bash scripts/design-gate.sh || true
+      - name: Build the /cnx-web/ preview
+        run: pnpm build:preview
+      - name: Publish pages-preview
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: pages-preview
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: 'Publish GitHub Pages preview'
+      - name: Serve pages-preview on GitHub Pages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repo="${{ github.repository }}"
+          if gh api "repos/${repo}/pages" >/dev/null 2>&1; then
+            gh api -X PUT "repos/${repo}/pages" --input - <<'EOF'
+          {"source":{"branch":"pages-preview","path":"/"}}
+          EOF
+          else
+            gh api -X POST "repos/${repo}/pages" --input - <<'EOF'
+          {"build_type":"legacy","source":{"branch":"pages-preview","path":"/"}}
+          EOF
+          fi
+          echo "If this step failed with 403, the token cannot turn Pages on. In the repo settings, set Pages to branch pages-preview and folder / (root)."

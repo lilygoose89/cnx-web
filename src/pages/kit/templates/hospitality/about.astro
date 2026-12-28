@@ -1,0 +1,17 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import { decisions, placed } from '../../../../kit/decisions';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import Story from '../../../../kit/blocks/Story.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+const bar = placed('hospitality');
+---
+
+<KitPage site="hospitality" skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — About — Canal House Rooms — CNXweb" description="The family who runs Canal House.">
+  <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
+  <p class="kit-wrap">Basic and up example. A free site is one page.</p>
+  <Story level={1} variant="owner" heading="Niran Wong, who keeps the house" text="Niran’s family has lived in this lane since 1998. He opened two rooms to guests in 2018, after his parents moved downstairs. He writes back himself, on WhatsApp or email, because there is no front desk and he would rather know who is coming." languages={decisions.hospitality.languagesSpoken} />
+  <SiteFooter site="hospitality" />
+</KitPage>

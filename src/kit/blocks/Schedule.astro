@@ -1,0 +1,64 @@
+---
+/** job: Schedule */
+interface Row { when: string; what: string; day?: string; time?: string; title?: string; level?: string; teacher?: string; spaces?: string; href?: string; }
+interface Props {
+  variant?: 'dates' | 'week' | 'itinerary' | 'timetable';
+  heading: string;
+  rows?: Row[];
+  included?: string[];
+  bring?: string[];
+  meet?: string;
+  size?: string;
+  anchor?: string;
+}
+const { variant = 'dates', heading, rows = [], included = [], bring = [], meet, size, anchor } = Astro.props;
+const timed = (variant === 'itinerary' || variant === 'dates') && meet
+  ? rows.map((row, index) => (index === 0 ? { ...row, what: meet } : row))
+  : rows;
+const clock = (value = '') => value.replace(/\.$/, '');
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <h2>{heading}</h2>
+    {variant === 'timetable' ? (
+      <ul class="kit-plain kit-time">
+        {rows.map((row) => (
+          <li>
+            <time>{clock(row.time)}</time>
+            <span>{row.day} {row.title}. {row.level}. {row.teacher}. {row.spaces}.{row.href && <> <a href={row.href}>Book</a></>}</span>
+          </li>
+        ))}
+      </ul>
+    ) : variant === 'itinerary' || variant === 'dates' ? (
+      <ul class="kit-plain kit-time">
+        {timed.map((row) => (
+          <li>
+            <time>{clock(row.when)}</time>
+            <span>{row.what}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+    <ul class="kit-plain kit-rows">
+      {rows.map((row) => (
+        <li><strong>{clock(row.when)}</strong> {row.what}</li>
+      ))}
+    </ul>
+    )}
+    {variant === 'itinerary' && (
+      <div class="kit-split">
+        <div>
+          <h3>Included</h3>
+          <ul class="kit-list">{included.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>What to bring</h3>
+          <ul class="kit-list">{bring.map((item) => <li>{item}</li>)}</ul>
+          {meet && <p>Meeting point: {meet}</p>}
+          {size && <p>Group size: {size}</p>}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

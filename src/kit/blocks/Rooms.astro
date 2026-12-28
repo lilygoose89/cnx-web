@@ -1,0 +1,32 @@
+---
+/** job: Rooms */
+import PricedRow from './PricedRow.astro';
+interface Unit { name: string; rate: string; text: string; }
+interface Props {
+  variant?: 'units' | 'amenities';
+  heading: string;
+  units?: Unit[];
+  amenities?: string[];
+  anchor?: string;
+  level?: 1 | 2;
+}
+const { variant = 'units', heading, units = [], amenities = [], anchor, level = 2 } = Astro.props;
+const Title = level === 1 ? 'h1' : 'h2';
+---
+
+<section class="kit-block" id={anchor}>
+  <div class="kit-wrap">
+    <Title>{heading}</Title>
+    {variant === 'units' ? (
+      <ul class="kit-plain kit-rows">
+        {units.map((unit) => (
+          <PricedRow name={unit.name} detail={`from ${unit.rate}`} text={unit.text} />
+        ))}
+      </ul>
+    ) : (
+      <ul class="kit-cols kit-cols--3 kit-plain kit-cols--tight">
+        {amenities.map((item) => <li>{item}</li>)}
+      </ul>
+    )}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import '../../../../kit/fonts/canal.css';
+import { hospitality as recipe } from '../../../../kit/recipes';
+import KitPage from '../../../../kit/KitPage.astro';
+import Header from '../../../../kit/blocks/Header.astro';
+import SiteFooter from '../../../../kit/SiteFooter.astro';
+import PrivacyNote from '../../../../kit/blocks/PrivacyNote.astro';
+import { decisions, placed } from '../../../../kit/decisions';
+const bar = placed('hospitality');
+---
+
+<KitPage site="hospitality" skin="canal" recipe={recipe} ogImage="/kit/kit-guest-room.webp" favicon="/kit/marks/rooms.svg" title="Example — Privacy and terms — Canal House Rooms — CNXweb" description="How Canal House Rooms keeps the details you send.">
+  <Header name="Canal House Rooms" links={bar.links} action={bar.action} />
+  <PrivacyNote site="hospitality" />
+  <SiteFooter site="hospitality" />
+</KitPage>
