@@ -94,7 +94,7 @@ Feedback applies to its place and its purpose, not to the whole site. “Don’t
 
 ## Pre-send checklist
 
-Run at 1440 and at 390.
+On-demand only (when Lily asks). Run at 1440 and at 390 only when she explicitly asks for a check.
 
 - Every section serves that page’s job.
 - Everything on the page comes from a recipe.

@@ -16,7 +16,7 @@ The owner set this order on Dec 4 2026.
 1. **Frame first.** Build the empty site frame from the block kit: every page, container and section in place with real content, but style-less. Structure, spacing scale and type roles only, no brand flourish.
 2. **Pick one flourish reference.** Browse a curated one-page gallery such as [One Page Love](https://onepagelove.com/), filtered by a category or style close to the client's trade and mood. Shortlist two or three, then choose the one whose flourish best fits the client's job, audience and assets. Write one line on why it fits.
 3. **Layer the flourish on top.** Translate what makes that site special (palette mood, type pairing feel, a signature motif, image treatment, motion) into the site's own tokens and named recipes in its playbook. Never copy its CSS, code, images or copy.
-4. Then work page by page (below) and run the QA checklist.
+4. Then work page by page (below). The QA checklist is on-demand only (when Lily asks).
 
 Every site gets a design playbook in its repo: tokens, recipes, page jobs, rules and the pre-send checklist. Read it before any design work, and update it after any feedback.
 
@@ -26,7 +26,7 @@ Every site gets a design playbook in its repo: tokens, recipes, page jobs, rules
 2. **Content and assets.** List what you have. Check existing sites and files before calling anything missing.
 3. **References.** Study two or three reference sites for information architecture, layout, and what each styling is used for. Write down the lesson ("the work itself is the highlight"), not the style. Never copy their CSS.
 4. **Compose from recipes.** Build only from the playbook's tokens and recipes. If no recipe fits a real purpose, add a new recipe to the playbook first, with its name, purpose, when to use it, when not to use it, and constraints. Never improvise one-off styling.
-5. **Pre-send checklist.** Run it at desktop and phone widths before showing anyone.
+5. **Pre-send checklist.** On-demand only: run it at desktop and phone widths only when Lily explicitly asks for a check. Otherwise send her 1–2 quick screenshots.
 
 ### Page jobs on the studio site
 
@@ -76,7 +76,9 @@ Method only; see [client-workflow.md](client-workflow.md), [intake-basic.md](int
 
 ## QA checklist
 
-### Pre-send (every page, at 1440px and 390px)
+**On-demand only (when Lily asks).** Nothing in this section runs on every turn or before every draft. Default work is the plain Astro build plus 1–2 quick screenshots for Lily. The deeper checks are kept here, and in the opt-in `on-demand-site-qa` skill, for when she explicitly asks.
+
+### Pre-send (every page, at 1440px and 390px) — on-demand only (when Lily asks)
 
 - Does every section serve the page's job? Is the page a menu, an offer, or proof, and not two at once?
 - Is everything built from recipes, with no one-offs and nothing copied from a reference?
@@ -91,7 +93,7 @@ Method only; see [client-workflow.md](client-workflow.md), [intake-basic.md](int
 
 ### Build checks
 
-`pnpm build` runs five checks after the Astro build:
+Since Dec 28 2026, `pnpm build` and `pnpm build:preview` run only the Astro build. The five checks below are kept as optional scripts and run only when Lily explicitly asks for a check: `pnpm qa:gates` runs all five, or run one with `pnpm qa:content`, `pnpm qa:bleed`, `pnpm qa:kicker`, `pnpm qa:type` or `pnpm qa:kit`. Each one fails (exits non-zero) on a problem, so never chain them onto a default build:
 
 | Check | What it does |
 | --- | --- |
@@ -101,7 +103,7 @@ Method only; see [client-workflow.md](client-workflow.md), [intake-basic.md](int
 | `scripts/type-gate.mjs` | Fails when a CNXweb page uses a font other than League Gothic or IBM Plex Sans (Thai fallback allowed); client sites are exempt |
 | `scripts/kit-check.mjs` | Fails when a kit block breaks the assembly rules (`src/kit` and `src/pages/kit` only) |
 
-`pnpm design:check` runs stylelint (`stylelint.config.mjs`: borders must use `--hair`, `--edge` or `--heavy`; shadows must be `none` or one of the four shadow tokens) and `scripts/design-gate.sh`. The design gate is report-only: it flags labels smaller than 0.75rem, inline `style=` on marketing pages, and studio tokens leaking into client styles. In the preview workflow it does not block.
+`pnpm design:check` (also `pnpm qa:design`), on-demand only, runs stylelint (`stylelint.config.mjs`: borders must use `--hair`, `--edge` or `--heavy`; shadows must be `none` or one of the four shadow tokens) and `scripts/design-gate.sh`. The design gate is report-only: it flags labels smaller than 0.75rem, inline `style=` on marketing pages, and studio tokens leaking into client styles. In the preview workflow it does not block.
 
 ### Before launch
 

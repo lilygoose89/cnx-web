@@ -26,6 +26,6 @@ Existing reference files in this folder, which these docs summarize and link to 
 4. Build the style-less frame first, then layer one chosen reference's flourish on top, translated into the site's own tokens and recipes. Never copy a reference's CSS.
 5. Record every correction in the playbook so it never has to be said twice.
 6. Copy is go-live ready from the first draft.
-7. Check every page at 1440px and 390px, and run the build checks, before showing it to anyone.
+7. On-demand only (when Lily asks): check every page at 1440px and 390px, and run the optional build checks (`pnpm qa:gates`). By default, send her 1–2 quick screenshots.
 
 Business context (offer, pricing and strategy) is kept outside this public repository.

@@ -2,6 +2,8 @@
 
 Auto = kit:check gate that blocks deploy. Manual = named person.
 
+**On-demand only (when Lily asks), Dec 28 2026:** this checklist is not run on every turn or before every draft. Since Dec 28 2026 the default `pnpm build` / `pnpm build:preview` run only the Astro build; the kit and style checks are optional (`pnpm qa:gates`, `pnpm qa:design`) and run only when Lily explicitly asks for a check. The 1440/390 inspection (item 24) is likewise on-demand only.
+
 ## Content truth
 1. Auto: every price, hours line, language, credential and team name renders from the owner-confirmed record; nothing typed into templates.
 2. Auto: no placeholder text, empty slots (e.g. QR box with no image), missing images or leftover kit demo content (demo photos, demo phone numbers, bare chat links).
@@ -30,7 +32,7 @@ Auto = kit:check gate that blocks deploy. Manual = named person.
 21. Auto: tier rules hold on the deployed site (Free footer credit; Basic no credit; upgraded free address redirects).
 22. Manual (us + owner): test message from the live form; owner confirms it arrived on their channel. DNS cutover blocked until confirmed.
 23. Manual (us): tap every chat and booking button on a real phone; check each opens the right account.
-24. Manual (us): every template inspected at 390 and 1440 (nav, overflow, image cropping).
+24. Manual (us), on-demand only (when Lily asks): every template inspected at 390 and 1440 (nav, overflow, image cropping).
 25. Auto: the build is reproducible from the repo and the previous version can be redeployed in one step.
 
 ## Sign-off and after

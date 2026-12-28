@@ -35,7 +35,8 @@ Not deployed. The README describes a future Cloudflare Pages deploy of `dist/` w
 ```bash
 pnpm install
 pnpm dev             # http://127.0.0.1:4477
-pnpm build           # root-domain build into dist/, then the five build checks
+pnpm build           # root-domain build into dist/ (Astro only)
+pnpm qa:gates        # optional: the five checks, on-demand only (when Lily asks)
 pnpm build:preview   # GitHub Pages build with base /cnx-web and the draft preview bar
 pnpm preview
 pnpm design:check    # stylelint plus the report-only design gate
